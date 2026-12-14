@@ -14,6 +14,15 @@ canvas{width:480px;height:270px;image-rendering:pixelated;image-rendering:crisp-
 @media (max-width:560px){
   canvas{width:100vw !important;height:auto !important}
 }
+/* 竖屏手机上横向文字会缩得很小，给一句提示；fixed 定位不参与 body 的 flex 居中 */
+@media (max-width:560px) and (orientation:portrait){
+  body::after{
+    content:"↻ 横屏看更清楚 · 接键盘才能操作";
+    position:fixed;left:0;right:0;bottom:20px;
+    text-align:center;font:12px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;
+    color:#6b7d68;letter-spacing:.08em;pointer-events:none;
+  }
+}
 </style>
 </head>
 <body>
