@@ -443,5 +443,24 @@ function boot() {
 }
 boot();
 </script>
+<script id="__mobile_adapt_js">
+(function(){
+  function touch(){
+    try{ return matchMedia('(pointer: coarse)').matches || window.innerWidth <= 760; }
+    catch(e){ return window.innerWidth <= 760; }
+  }
+  function adapt(){
+    if (!touch()) return;
+    var sub = document.querySelector('.sub');
+    if (sub) sub.textContent = '六处校园鸟瞰 · 拖动环视 · 双指缩放';
+    var hint = document.querySelector('.hint');
+    if (hint) hint.textContent = '左右滑动切换 · 双指缩放';
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', adapt);
+  } else { adapt(); }
+  window.addEventListener('resize', adapt);
+})();
+</script>
 </body>
 </html>
