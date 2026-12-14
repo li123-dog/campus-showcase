@@ -193,6 +193,11 @@
     white-space:nowrap;
   }
   .kind.ext{color:var(--gold);background:rgba(232,182,76,.11);border-color:rgba(232,182,76,.24)}
+  .kind.dead{color:var(--txt-mute);background:rgba(120,140,160,.10);border-color:rgba(120,140,160,.22)}
+  .card.is-dead{cursor:default}
+  .card.is-dead:hover{transform:none;border-color:var(--line);box-shadow:none}
+  .card.is-dead:hover::before{opacity:0}
+  .card.is-dead .go{color:var(--txt-mute)}
 
   .card h3{
     font-size:17px;
@@ -499,17 +504,16 @@
     <div class="group-head">
       <span class="idx">05</span>
       <h2>外部平台直达</h2>
-      <p>需登录的应用，需在原平台打开</p>
+      <p>已失效的第三方入口，仅留档说明</p>
     </div>
     <div class="grid">
 
-      <a class="card" href="https://4mppfx2v2jxn0.doubaoapps.com/app/app" target="_blank" rel="noopener">
-        <div class="card-top"><span class="num">A1</span><span class="kind ext">外部 · 需登录</span></div>
+      <div class="card is-dead">
+        <div class="card-top"><span class="num">A1</span><span class="kind dead">外部 · 链接已失效</span></div>
         <h3>豆包应用 · 空间采集工具</h3>
-        <p>部署在豆包应用平台的在线版本，需要登录豆包账号访问，无法静态镜像。</p>
-        <div class="card-foot"><span class="size">豆包应用平台</span><span class="go">前往查看
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      </a>
+        <p>原部署在豆包应用平台的在线版本，需登录豆包账号。经核验该分享地址现已被服务端重定向至「页面不存在」，为避免点进去空转，此处仅留档说明，不再提供跳转。</p>
+        <div class="card-foot"><span class="size">豆包应用平台 · 已失效</span><span class="go">仅作存档</span></div>
+      </div>
 
     </div>
 
@@ -519,9 +523,9 @@
         <li>01–09 号作品原为 WorkBuddy 分享页，已抓到源文件本地化，<strong>零外部依赖</strong>，可离线双击打开。</li>
         <li>10–12 号文档原存于 WorkBuddy 资料库：两份在线文档已完整转为静态网页，一份 Excel 采集表已按「字段清单 + 填表说明」重组呈现，<strong>正文内容无删减</strong>。</li>
         <li>13 号为协作过程的记录重建（含完整建模数据与验收结果），<strong>已剔除本地路径、账号标识与内部推理</strong>，仅保留结论与工具调用统计。</li>
-        <li>A1 属于需登录的运行时应用，无法静态镜像，仅提供原平台入口。</li>
+        <li>A1 原本是部署在豆包应用平台的运行时应用，需登录且无法静态镜像；核验时该地址已重定向至「页面不存在」，故只保留存档说明，不做跳转。</li>
         <li>站点托管于 GitHub Pages，纯静态，不含任何后端或数据收集逻辑。</li>
-        <li>三维与全景场景建议使用桌面端 Chrome / Edge 浏览器，开启硬件加速以获得流畅体验。</li>
+        <li>三维与全景场景在手机上同样可打开（已做窄屏适配：面板缩放、触屏文案替换、侧栏收起）；若条件允许，桌面端 Chrome / Edge 旋转缩放更顺手。</li>
       </ul>
     </div>
 
