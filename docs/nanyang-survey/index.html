@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南洋小街 · 空间采集表　填表说明 · 数字化校园档案</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#141c25;--line:#22303d;--txt:#e9eff5;--dim:#9aabbc;--mute:#6b7f92;--sun:#ff7a45;--sea:#3fa9f5;--gold:#e8b64c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  .top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;padding:13px 28px;background:rgba(11,15,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top a{color:var(--dim);text-decoration:none;font-size:13.5px}
+  .top a:hover{color:var(--sun)}
+  .top .sep{color:var(--line)}
+  .top .tag{margin-left:auto;font-size:11.5px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(232,182,76,.28);background:rgba(232,182,76,.1);padding:3px 10px;border-radius:100px}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 28px 90px}
+  h1{font-size:28px;margin:0 0 .5em;padding-bottom:.55em;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+  h2{font-size:20px;margin:2.1em 0 .8em;padding-left:13px;border-left:3px solid var(--sun);line-height:1.4}
+  p{margin:.85em 0;color:#d3dde6}
+  .lede{padding:15px 20px;border-left:2px solid var(--sun);background:rgba(255,122,69,.06);border-radius:0 8px 8px 0;color:var(--dim);font-size:14.5px}
+  strong{color:#fff}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.075);padding:1.5px 6px;border-radius:4px;color:#f0b95f}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:1.2em 0 1.6em}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:13px;color:#cfdae5}
+  .chip b{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--sun);font-weight:600}
+  .table-wrap{margin:1.1em 0 1.8em;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:11px 16px;text-align:left;vertical-align:top;color:#cbd7e2}
+  th{background:rgba(255,255,255,.045);font-weight:650;color:#fff;white-space:nowrap;width:132px;font-size:13.5px}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:rgba(255,255,255,.022)}
+  .foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--dim);text-decoration:none}
+  .foot a:hover{color:var(--sun)}
+  @media(max-width:640px){.wrap{padding:26px 16px 70px}h1{font-size:22px}h2{font-size:18px}th{width:96px;padding:9px 11px}td{padding:9px 11px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../../index.html">← 返回档案首页</a>
+  <span class="sep">/</span><a href="../../index.html">文档</a>
+  <span class="tag">数据表</span>
+</div>
+<div class="wrap">
+<h1>南洋小街 · 空间采集表　填表说明</h1>
+<p class="lede">19 个字段 · 逐间铺面一行 · 照片与草图以文件名为准，Excel 内只写字不留图。紫底＝照片/草图列，蓝底＝长文本列，绿底＝互查列。</p>
+<h2>19 个字段 · 采集表结构</h2>
+<p>原表共 <strong>19</strong> 个字段，数据区预留 <strong>120</strong> 行（A1:S121），当前为空白模板。逐间铺面一行，照片与草图以文件名为准，Excel 内只写字不留图。</p>
+<div class="chips">
+<span class="chip"><b>01</b>空间编号</span>
+<span class="chip"><b>02</b>采集人</span>
+<span class="chip"><b>03</b>楼栋（几层）</span>
+<span class="chip"><b>04</b>店名或空间名称</span>
+<span class="chip"><b>05</b>类别</span>
+<span class="chip"><b>06</b>相对位置</span>
+<span class="chip"><b>07</b>采集时状态</span>
+<span class="chip"><b>08</b>采集日期时间</span>
+<span class="chip"><b>09</b>信息来源</span>
+<span class="chip"><b>10</b>档口全貌照片</span>
+<span class="chip"><b>11</b>招牌照片</span>
+<span class="chip"><b>12</b>左侧关系照片</span>
+<span class="chip"><b>13</b>右侧及通道照片</span>
+<span class="chip"><b>14</b>菜单照片</span>
+<span class="chip"><b>15</b>菜单转文字</span>
+<span class="chip"><b>16</b>测量草图</span>
+<span class="chip"><b>17</b>原CAD里档口名称</span>
+<span class="chip"><b>18</b>小组互查情况</span>
+<span class="chip"><b>19</b>互查人</span>
+</div>
+<h2>一、编号规则（空间编号）</h2>
+<div class="table-wrap"><table>
+<tr><th>格式</th><td>NX - 栋位 - 楼层 - 序号　例：NX-N1-003</td></tr>
+<tr><th>栋位</th><td>N = 北栋　S = 南栋　C = 中庭 / 连廊</td></tr>
+<tr><th>楼层</th><td>1 / 2 / 3，对应 1F / 2F / 3F</td></tr>
+<tr><th>序号</th><td>两位数，按「从入口往里的行走顺序」编，不要按门牌号跳号</td></tr>
+<tr><th>原则</th><td>一个编号对应一个物理铺面。一个商户占两间铺面 → 编两个号；一间铺面隔成两个档口 → 编两个号（可加 -a / -b 后缀）。</td></tr>
+<tr><th>为什么这样编</th><td>现场按行走顺序编号，采集时不用回头找；后期按编号排序即得动线图，可直接用于分析。</td></tr>
+</table></div>
+<h2>二、19 个字段怎么填</h2>
+<div class="table-wrap"><table>
+<tr><th>1 空间编号</th><td>必填，唯一。全表的索引，后面所有表都靠它关联。</td></tr>
+<tr><th>2 采集人</th><td>填姓名。多人分头采集时必须区分，否则出问题找不到源头。</td></tr>
+<tr><th>3 楼栋（几层）</th><td>下拉选择，如「北栋1F」。不确定栋位时先按方位记，回来再核。</td></tr>
+<tr><th>4 店名或空间名称</th><td>以门头招牌为准，照抄不改写。无招牌的空铺填「北栋1F东侧第5间（空）」，不要空着。</td></tr>
+<tr><th>5 类别</th><td>下拉。拿不准时按「主营收入来源」判：奶茶为主→饮品烘焙；盒饭为主→餐饮。</td></tr>
+<tr><th>6 相对位置</th><td>用参照物描述，不要写「中间」「里面」这种模糊词。写法：「北栋1F东侧入口第3间，西邻兰州牛肉面」。这条是后期画图对位的关键。</td></tr>
+<tr><th>7 采集时状态</th><td>下拉。营业中 / 临时停业 / 装修中 / 空置 / 未开放。空置同样是重要信息，不要跳过。</td></tr>
+<tr><th>8 采集日期时间</th><td>精确到分钟，格式 12-08 14:30。同一天分批采集的，时间能帮你还原当时的光线与客流。</td></tr>
+<tr><th>9 信息来源</th><td>下拉。店面信息是自己看的还是别人说的，必须分清，直接影响数据可信度。</td></tr>
+<tr><th>10 档口全貌照片</th><td>填文件名，不插图。站在通道正对铺面拍，尽量拍到整个开间宽度。</td></tr>
+<tr><th>11 招牌照片</th><td>单独一张，要能看清店名与门牌号。后期核对店名全靠这张。</td></tr>
+<tr><th>12 左侧关系照片</th><td>站在店门口面向店内，拍左手边相邻的铺面。用途：判断左右邻居是谁、有无共用隔墙。</td></tr>
+<tr><th>13 右侧及通道照片</th><td>同上，拍右手边 + 通道净宽。用途：外摆占用与通行宽度的证据。</td></tr>
+<tr><th>14 菜单照片</th><td>价目表或菜单墙，正面拍清楚价格数字。没有菜单的（便利店、理发店）拍主要价目牌或空着注明「无价目表」。</td></tr>
+<tr><th>15 菜单转文字</th><td>把价目表逐项抄成文字，「品名 价格」换行罗列。不要用「见照片」代替——照片后期没法统计，文字才能算客单价。</td></tr>
+<tr><th>16 测量草图</th><td>填草图文件名。草图须标：面宽、进深、净高、门洞位置与宽度、柱位、操作区与就餐区分界、外摆范围。手画拍照也行，但尺寸必须量不要估。</td></tr>
+<tr><th>17 原CAD里档口名称</th><td>填图纸上原来的标注名。和现场店名对不上是常态（换了好几手），这一列就是用来记录差异的。无图纸标注的填「CAD无标注」。</td></tr>
+<tr><th>18 小组互查情况</th><td>由第二个人填，不是采集人自己填。见第四节。</td></tr>
+<tr><th>19 互查人</th><td>填复核者姓名，与第 2 列区分开。</td></tr>
+</table></div>
+<h2>三、照片与文件的命名</h2>
+<div class="table-wrap"><table>
+<tr><th>命名格式</th><td>P_空间编号_序号.jpg　例：P_NX-N1-003_02.jpg</td></tr>
+<tr><th>序号对应</th><td>01 档口全貌　02 招牌　03 左侧关系　04 右侧及通道　05 菜单　06 测量草图</td></tr>
+<tr><th>存放结构</th><td>南洋小街 / &lt;空间编号&gt; / 全部照片放在该编号文件夹内，文件夹名与 Excel 空间编号完全一致</td></tr>
+<tr><th>好处</th><td>这样 Excel 里只写文件名，照片单独归档；后期做汇报图、拼版、核对都不会乱。整包几百 MB 的照片也不会把表格撑爆。</td></tr>
+</table></div>
+<h2>四、互查机制（第 18—19 列）</h2>
+<div class="table-wrap"><table>
+<tr><th>抽样比例</th><td>每 10 间抽 3 间，由第二人独立复核</td></tr>
+<tr><th>复核四件事</th><td>① 空间编号与现场位置对不对得上　② 面积尺寸是否量错　③ 五张照片是否漏拍、拍糊　④ 菜单文字与照片是否一致</td></tr>
+<tr><th>判定</th><td>一致 → 「已互查—一致」；发现错误 → 「已互查—已修正」并在备注外单独记下错在哪；无法判定 → 「待复测」</td></tr>
+<tr><th>为什么必须做</th><td>现场采集最常见的失效不是漏填，而是「编号贴错了一间」，后面整条动线的数据全错位。互查是唯一能提前发现的办法。</td></tr>
+</table></div>
+<h2>五、现场采集顺序建议</h2>
+<div class="table-wrap"><table>
+<tr><th>第一遍</th><td>只编号、只拍照，不做访谈。走得快，30 分钟能过完一层。</td></tr>
+<tr><th>第二遍</th><td>回到有疑问的铺面量尺寸、画草图。带着卷尺和测距仪专做这一件事。</td></tr>
+<tr><th>第三遍</th><td>单独去聊菜单和经营情况，避开 11:30—13:00、17:30—19:00 两个高峰。</td></tr>
+<tr><th>为什么不一次做完</th><td>一次做完会因为「手里同时拿着卷尺、相机、表格」而处处漏项。分三遍反而更快，且每遍只带一件工具，不容易乱。</td></tr>
+</table></div>
+<div class="foot">
+  <span>原始文件：海口经济学院南洋小街_空间采集表.xlsx</span>
+  <span>海口经济学院 · 数字化校园档案</span>
+</div>
+</div>
+</body>
+</html>

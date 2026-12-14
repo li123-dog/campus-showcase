@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东苑 · TvTjs 评估与落地方案 · 数字化校园档案</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#141c25;--line:#22303d;--txt:#e9eff5;--dim:#9aabbc;--mute:#6b7f92;--sun:#ff7a45;--sea:#3fa9f5;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  .top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:14px;padding:13px 28px;background:rgba(11,15,20,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top a{color:var(--dim);text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+  .top a:hover{color:var(--sun)}
+  .top .sep{color:var(--line)}
+  .top .tag{margin-left:auto;font-size:11.5px;letter-spacing:.08em;color:var(--sea);border:1px solid rgba(63,169,245,.28);background:rgba(63,169,245,.1);padding:3px 10px;border-radius:100px}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 28px 90px}
+  h1,h2,h3,h4{line-height:1.4;letter-spacing:-.01em;margin:1.9em 0 .7em;font-weight:650}
+  h1{font-size:29px;margin-top:.3em;padding-bottom:.5em;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;padding-left:13px;border-left:3px solid var(--sun)}
+  h3{font-size:17.5px;color:#d4e2ef}
+  h4{font-size:15.5px;color:var(--dim)}
+  p{margin:.85em 0;color:#d3dde6}
+  strong{color:#fff;font-weight:650}
+  a{color:var(--sea)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.075);padding:1.5px 6px;border-radius:4px;color:#f0b95f}
+  pre{margin:1.2em 0;padding:18px 20px;background:#0e141a;border:1px solid var(--line);border-radius:10px;overflow-x:auto;line-height:1.6}
+  pre code{background:none;padding:0;color:#c9d6e2;font-size:13px}
+  blockquote{margin:1.2em 0;padding:14px 20px;border-left:2px solid var(--sun);background:rgba(255,122,69,.06);border-radius:0 8px 8px 0}
+  blockquote p{margin:.3em 0;color:var(--dim);font-size:14.5px}
+  hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+  ul,ol{margin:.9em 0 .9em 1.4em;color:#d3dde6}
+  li{margin:.42em 0;padding-left:.15em}
+  li::marker{color:var(--sun)}
+  li.todo{list-style:none;position:relative;padding-left:26px}
+  li.todo .tick{position:absolute;left:0;top:.42em;width:13px;height:13px;border:1.5px solid var(--mute);border-radius:3px;display:inline-block}
+  .table-wrap{margin:1.4em 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13.8px}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top;color:#cbd7e2}
+  td p,th p{margin:0}
+  th,tr.header td{background:rgba(255,255,255,.045);font-weight:650;color:#fff;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:last-child,th:last-child{border-right:0}
+  tbody tr:hover td{background:rgba(255,255,255,.022)}
+  .foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot a{color:var(--dim);text-decoration:none}
+  .foot a:hover{color:var(--sun)}
+  @media(max-width:640px){.wrap{padding:28px 18px 70px}h1{font-size:23px}h2{font-size:19px}body{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../../index.html">← 返回档案首页</a>
+  <span class="sep">/</span>
+  <a href="../../index.html">文档</a>
+  <span class="tag">调研文档</span>
+</div>
+<div class="wrap">
+<h1>东苑食堂一层 × TvT.js（three-vue-tres）技术评估与落地方案</h1><blockquote><p>调研日期：2026-11-25 ｜ 结合资产：<code>东苑1层/</code>（20 份 DWG）＋ <code>东苑食堂1F三维模型.html</code>（733 KB）<br>用途：判断「档口信息面板 / 菜单卡片 / 点击查询」要不要迁到 TvT.js 体系上做</p></blockquote><hr><h2>0. 一句话结论</h2><p>TvT.js 不是"一个更好看的 three.js"，而是<strong>把三维场景变成 Vue 组件树</strong>：模型、档口、面板、卡片都是响应式数据渲出来的东西。<br>对东苑这套需求（数据面板 + 卡片 + 点选查询），<strong>它的价值有 80% 来自「Vue 声明式 + 组件化」，只有 20% 来自编辑器和小程序</strong>。<br>所以建议：<strong>先按 TvT.js 的写法写组件（1 周见效），容器后选</strong>——自建 vite 工程 或 搬进 TvT 插件目录，业务代码一字不改。</p><hr><h2>1. 项目画像</h2><div class="table-wrap"><table><tr class="header"><td><p>项</p></td><td><p>实测值</p></td></tr><tr><td><p>仓库</p></td><td><p><code>github.com/hawk86104/three-vue-tres</code>（作者：地虎降天龙 / ICEGL 团队）</p></td></tr><tr><td><p>活跃度</p></td><td><p>1386 次提交，最近一次 2026-11-18，约 4.3k star</p></td></tr><tr><td><p>许可</p></td><td><p><strong>Apache-2.0，永久免费商用</strong>；但二次开发不得删除源码头部署名与出处</p></td></tr><tr><td><p>技术栈</p></td><td><p>Vue <code>3.5.21</code> · three <code>0.180.0</code> · <code>@tresjs/core</code> <code>5.2.1</code> · <code>@tresjs/cientos</code> <code>5.2.1</code> · Fes.js <code>4.0.0-beta.1</code>（构建/路由/布局）</p></td></tr><tr><td><p>运行环境</p></td><td><p>Node ≥ 18.18（README 建议 20.18+），yarn 1.22，Windows 可用</p></td></tr><tr><td><p>全端</p></td><td><p>Web / 微信小程序（uni-app）/ App / qiankun 微前端</p></td></tr><tr><td><p>官方入口</p></td><td><p>预览站 <code>opensource.icegl.cn</code> · 文档 <code>docs.icegl.cn</code> · 插件市场 <code>icegl.cn/tvtstore</code> · 三维编辑器 <code>editor.icegl.cn</code> · 场景编辑器 <code>zone3deditor.icegl.cn</code></p></td></tr></table></div><p><strong>一句话定位</strong>：Vue 生态里唯一同时具备「声明式 3D + 插件化 + 可视化编辑器 + 国产化适配 + 小程序端」的开源框架。</p><h3>⚠ 调研中发现的实况（要提前知道）</h3><ul><li>文档站<strong>部分路径 404</strong>（<code>/guide/introduce.html</code>、<code>/editor/zone3deditor.html</code> 均打不开），真正的"事实源"是 <strong>README + 源码案例 + openspec 目录</strong>。</li><li>核心依赖里有 <strong>beta 版</strong>（Fes 4.0.0-beta.1），构建期可能需要 8 GB 内存（<code>pre.build</code> 内置 <code>--max-old-space-size=8088</code>）。</li><li>仓库内含 38 个插件与大量素材，首次 <code>yarn</code> 装 echarts / naive-ui / mqtt / postprocessing 等全套依赖，<strong>耗时不短、体积不小</strong>。</li></ul><hr><h2>2. 它能做什么（能力 × 产出）</h2><h3>2.1 开发范式：像写页面一样写三维</h3><pre><code class="lang-vue">&lt;TresCanvas clear-color="#eef1f4" window-size shadows&gt;
+&lt;TresPerspectiveCamera :position="[18, 16, 18]" /&gt;
+&lt;OrbitControls enable-damping /&gt;
+&lt;TresAmbientLight :intensity="1.2" /&gt;
+
+&lt;TresMesh v-for="w in walls" :key="w.id" :position="w.pos"&gt;
+&lt;TresBoxGeometry :args="[w.l, w.h, w.t]" /&gt;
+&lt;TresMeshStandardMaterial color="#e8e4dc" /&gt;</code></pre>&lt;/TresCanvas&gt;```<p>不用手写渲染循环、相机更新、内存回收——数据变了场景自己变。<strong>这正是"档口面板/卡片"最需要的能力</strong>：面板一改，3D 立刻跟着变。</p><h3>2.2 十项能直接用的能力</h3><div class="table-wrap"><table><tr class="header"><td><p>能力</p></td><td><p>对应组件/机制</p></td><td><p>对东苑的用途</p></td></tr><tr><td><p>声明式几何/材质</p></td><td><p><code>TresMesh</code> <code>TresShapeGeometry</code> …</p></td><td><p>墙体、楼板、家具由数组渲染</p></td></tr><tr><td><p>加载外部模型</p></td><td><p><code>useGLTF</code>（返回 <code>nodes</code> 按节点名取值）</p></td><td><p>导入 SketchUp/Blender 导出的 GLB，按节点点选</p></td></tr><tr><td><p>DOM 挂进 3D</p></td><td><p><code>&lt;Html&gt;</code>（cientos）</p></td><td><p>档口悬浮名牌、价签，<strong>用 Vue 写样式</strong></p></td></tr><tr><td><p>点击拾取</p></td><td><p>mesh 事件 / Raycaster</p></td><td><p>点档口 → 弹面板</p></td></tr><tr><td><p>显隐/图层</p></td><td><p><code>v-if</code>、<code>v-show</code></p></td><td><p>20 张图纸的图层开关（天花/灯具/插座/给排水/燃气/排风）</p></td></tr><tr><td><p>UI 面板</p></td><td><p>Fes Design / Naive UI / VChart、ECharts</p></td><td><p>档口信息面板、营业数据看板</p></td></tr><tr><td><p>后期特效</p></td><td><p><code>@tresjs/post-processing</code>、发光/描边</p></td><td><p>选中高亮、档口轮廓</p></td></tr><tr><td><p>资源与压缩</p></td><td><p>draco / basis、<code>resourceManager</code> 插件</p></td><td><p>模型体积、首屏速度</p></td></tr><tr><td><p>插件化</p></td><td><p><code>src/plugins/&lt;名&gt;/</code>，路由自动生成</p></td><td><p>一层/三层/室外拆成独立模块，答辩时分开展示</p></td></tr><tr><td><p>编辑器</p></td><td><p>threejs 原生编辑器镜像 + zone3Deditor</p></td><td><p>拖拽摆场、导出源码 zip + <code>app.json</code> 再导入</p></td></tr></table></div><h3>2.3 能产出什么</h3><ol><li><strong>可发布的 Web 三维站</strong>（静态部署，直接给老师/企业看）</li><li><strong>微信小程序版</strong>（同一套代码，食堂扫码看档口的场景直接成立）</li><li><strong>插件包 / 源码包</strong>（编辑器导出、单插件 <code>yarn pre.build.one</code> 交付）</li><li><strong>动态组件</strong>（<code>dcser.icegl.cn</code>，远程加载、独立迭代）</li></ol><hr><h2>3. 怎么用（三条可执行入口）</h2><h3>入口 A：跑起来看案例（评估阶段必做，约 30 分钟）</h3><pre><code class="lang-bash">git clone https://github.com/hawk86104/three-vue-tres.git
+cd three-vue-tres
+yarn
+yarn pre.dev        # 预览全部案例（含 38 个插件）
+yarn both           # 同时跑自己的项目 + 对照案例</code></pre><h3>入口 B：新建自己的插件（真正开发时用）</h3><pre><code>src/plugins/dongyuan/
+├── config.js        # 插件元信息 + 预览中心入口（必须有）
+├── index.js         # 对外导出组件，供 PLS/dongyuan 引用
+├── pages/index.vue  # 路由页面 → /#/plugins/dongyuan/index
+├── components/      # 面板、卡片、场景
+├── common/          # zones.js 档口数据、坐标换算
+public/plugins/dongyuan/preview/index.webp   # 预览封面</code></pre><p><code>config.js</code> 最小写法（照 <code>floorplan3D</code> 的真实格式）：</p><pre><code class="lang-js">export default {
+name: 'dongyuan',
+title: '东苑食堂一层',
+intro: '档口信息面板 / 菜单卡片 / 点击查询',
+version: '0.1.0',
+author: '李岩松',
+state: 'active',
+creatTime: '2026-11-25',
+updateTime: '2026-11-25',
+require: ['basic'],            // 复用 PLS/basic 里的 useGLTF
+preview: [{
+name: 'index',
+title: '东苑食堂 · 一层',
+catalog: { type: 'scene', category: 'industry', tags: ['食堂', '档口', '查询'] },
+src: 'plugins/dongyuan/preview/index.webp',
+type: 'img'
+}]
+}</code></pre><h3>入口 C：编辑器出场景 → 导源码（不想写代码时用）</h3><ol><li><code>editor.icegl.cn</code>（threejs 编辑器国内镜像）拖模型、摆灯、调材质</li><li>「项目 → 发布」导出 zip（含 <code>app.json</code>）</li><li>按官方 <code>导出 TvT 插件包</code> 流程导入项目，变成可继续改的 Vue 插件</li></ol><hr><h2>4. 对你最有参考价值的四个官方案例</h2><div class="table-wrap"><table><tr class="header"><td><p>案例</p></td><td><p>为什么值得抄</p></td></tr><tr><td><p><strong><code>floorplan3D</code> 户型设计工坊</strong></p></td><td><p><strong>最贴近东苑</strong>：SVG 二维平面 + 三维预览同源，参数化墙体/门窗/家具，导出 JSON + PNG + <strong>GLB</strong>。文件拆分（<code>Plan2D</code> / <code>SceneView</code> / <code>common/model.js</code> / <code>common/export.js</code>）就是你应该抄的架构</p></td></tr><tr><td><p><strong><code>basic</code> 插件</strong></p></td><td><p><code>useGLTF</code> 的用法样板：<code>const { nodes } = await useGLTF(url)</code>，靠 <strong>节点名</strong>（如 <code>Cube016__0</code>）定位模型零件——点选查询的地基</p></td></tr><tr><td><p><strong><code>basic/pages/htmls/component3UI.vue</code></strong></p></td><td><p>20 行的 <code>&lt;Html&gt;</code> 示例：把 fes/naive 按钮挂到 3D 物体上。<strong>档口悬浮名牌就是它</strong></p></td></tr><tr><td><p><strong><code>floor</code> 插件（27 个地面案例）</strong></p></td><td><p>地砖、水磨石、反射地面现成组件；食堂地面质感直接抄</p></td></tr></table></div><p>另外 <code>industry4</code>（工业数字孪生）、<code>digitalPark</code>（园区）、<code>goView</code>（2D 大屏）可作为"数据面板"的成熟参考实现。</p><hr><h2>5. 东苑现状盘点：我们手上其实已经有 80% 的数据</h2><p><strong>已有资产</strong></p><ul><li><code>东苑1层/</code>：20 份分图层 DWG（平面、家具、天花、灯具、开关、插座、给排水、燃气、排风、音响监控…）</li><li><code>东苑食堂1F三维模型.html</code>：733 KB 单文件，程序化 three.js 场景，数据对象 <code>D</code> 含<li><code>slab</code> 楼板轮廓、<code>walls</code> 墙体（含洞口）、<code>wins</code> 窗、<code>rooms</code> <strong>32 条带坐标的房间标签</strong></li><li><code>area: 2020 ㎡</code>，<code>seat: 142</code>，<code>el: 420</code>（电气点位）</li></li><li><code>rooms</code> 里已经是真档口名：<strong>茶饮 / 炸鸡 薯条 / F+牛肉粉 / 广府烧腊 / 热卤 / 铁板炒饭 / 浏阳蒸菜 / 水果·甜品 / 饭堂超市 / 每日优选×4 / 特色档口 13·14·16</strong>，外加主食库、副食库、面点间、售餐间、粗加工、洗碗间、水吧等后厨区</li></ul><p><strong>真正的缺口（不是模型，是"语义层"）</strong></p><div class="table-wrap"><table><tr class="header"><td><p>缺口</p></td><td><p>现状</p></td><td><p>后果</p></td></tr><tr><td><p>没有档口实体</p></td><td><p>只有一个"房间名文字 + 坐标"</p></td><td><p>点不中、点中也不知道查什么</p></td></tr><tr><td><p>没有数据源</p></td><td><p>菜单、价格、营业时间、排队数全无</p></td><td><p>面板只能是硬编码静态字</p></td></tr><tr><td><p>没有组件化</p></td><td><p>逻辑全在一个 700 KB 生成文件里</p></td><td><p>加一个功能 = 改生成器 + 重新生成，改一次崩一次</p></td></tr><tr><td><p>没有图层体系</p></td><td><p>20 张图纸只在 CAD 里</p></td><td><p>专业点位查询、答辩讲图纸都用不上</p></td></tr></table></div><blockquote><p><strong>结论：数据已经够用了，缺的是"把数据变成可点、可查、可渲染的实体"这一层。这正是 TvT.js / Vue 的强项。</strong></p></blockquote><hr><h2>6. 三套方案对比</h2><div class="table-wrap"><table><tr class="header"><td><p>维度</p></td><td><p>A. 全量 TvT.js 插件</p></td><td><p>B. 自建 Vue3 + TresJS 轻量工程</p></td><td><p>C. 现有 HTML 增量加面板</p></td></tr><tr><td><p>上手成本</p></td><td><p>高（clone 全仓 + 装全套依赖 + 学插件规范）</p></td><td><p>低（3 个包：<code>vue</code> <code>three</code> <code>@tresjs/core</code> <code>@tresjs/cientos</code>）</p></td><td><p>最低（直接改 HTML）</p></td></tr><tr><td><p>档口面板/卡片</p></td><td><p>强（Vue + Fes/Naive UI + Html）</p></td><td><p>强（同左，组件一样）</p></td><td><p>弱（原生 DOM 手写，无响应式）</p></td></tr><tr><td><p>点击查询</p></td><td><p>强</p></td><td><p>强</p></td><td><p>能实现，但每次改都要动大文件</p></td></tr><tr><td><p>编辑器/小程序/多端</p></td><td><p><strong>有</strong></p></td><td><p>无</p></td><td><p>无</p></td></tr><tr><td><p>现成素材（地面/特效/标签）</p></td><td><p><strong>可直接抄</strong></p></td><td><p>需自己写</p></td><td><p>无</p></td></tr><tr><td><p>答辩/作品集体量</p></td><td><p>高（"用了开源框架做二次开发"）</p></td><td><p>中</p></td><td><p>低</p></td></tr><tr><td><p>风险</p></td><td><p>beta 依赖、构建内存、仓库体积</p></td><td><p>极小</p></td><td><p>越做越难维护</p></td></tr></table></div><p><strong>推荐路线：B 打底 → A 收口（"组件先行、容器后选"）</strong></p><p>理由：面板、卡片、点选这三件事，代码在 A 和 B 里<strong>是同一种东西——Vue 单文件组件</strong>。<br>先用轻量工程把业务跑通（1 周能看到效果），需要小程序 / 编辑器 / 插件化时，把这些 <code>.vue</code> 文件原样搬进 <code>src/plugins/dongyuan/</code>，<strong>业务代码零改动</strong>，只换外壳。<br>C 只作为"一周内要交东西"的应急方案。</p><hr><h2>7. 落地方案：档口面板 / 菜单卡片 / 点击查询</h2><h3>7.1 数据模型（关键：把 <code>rooms</code> 升级成 <code>zones</code>）</h3><pre><code class="lang-js">// common/zones.js
+export const zones = [
+{
+id: 'Z08',
+name: '茶饮',
+room: '茶饮',            // 对应 D.rooms[].t，用于坐标对位
+x: 12.3, z: -4.2,        // 米制，由 rooms 的毫米坐标换算
+w: 4.5, d: 3.2, h: 2.2,  // 点选热区尺寸
+area: 17, seats: 0,
+hours: '10:00–21:00',
+status: 'open',          // open | busy | closed
+menu: [
+{ id: 't1', name: '鲜柠茉莉', desc: '现打柠檬 + 茉莉绿茶', price: 8, tag: '热销' },
+{ id: 't2', name: '杨枝甘露', desc: '芒果 / 西柚 / 西米', price: 12 }
+]
+},
+{ id: 'Z09', name: '炸鸡 薯条', /* ... */ }
+]</code></pre><p>坐标换算沿用现有 HTML 里的 <code>V2(x, y) =&gt; Vector2(x/1000, y/1000)</code>，<strong>注意 CAD 的 y 轴在 three 里是 z 轴且方向相反</strong>（<code>z = -y/1000</code>），否则名牌会跟房间错位。</p><h3>7.2 组件拆分（三件套）</h3><div class="table-wrap"><table><tr class="header"><td><p>组件</p></td><td><p>职责</p></td><td><p>复杂度</p></td></tr><tr><td><p><code>SceneDongYuan.vue</code></p></td><td><p><code>TresCanvas</code> + 墙体/楼板/家具 + 相机 + 灯光</p></td><td><p>中（几何可先复用现有 <code>D</code>）</p></td></tr><tr><td><p><code>ZoneHotspots.vue</code></p></td><td><p>每档口一块透明热区 + <code>&lt;Html&gt;</code> 名牌</p></td><td><p>低（约 60 行）</p></td></tr><tr><td><p><code>ZonePanel.vue</code></p></td><td><p>右滑面板：档口信息 + 菜单卡片列表</p></td><td><p>低（纯 Vue + CSS）</p></td></tr></table></div><h3>7.3 点击查询的最小实现</h3><pre><code class="lang-vue">&lt;!-- 透明热区：比直接点模型稳，且不挡视觉 --&gt;
+&lt;TresMesh
+v-for="z in zones" :key="z.id"
+:position="[z.x, z.h / 2, z.z]"
+@click.stop="selected = z"
+@pointer-enter="hoverId = z.id"
+@pointer-leave="hoverId = null"
+&gt;
+&lt;TresBoxGeometry :args="[z.w, z.h, z.d]" /&gt;
+&lt;TresMeshBasicMaterial
+:transparent="true"
+:opacity="hoverId === z.id ? 0.16 : 0"
+:depth-write="false"
+color="#0e7490" /&gt;</code></pre>&lt;!-- 3D 空间里的档口名牌（真 DOM，Vue 样式直出） --&gt;&lt;Htmlv-for="z in zones" :key="'h' + z.id":position="[z.x, z.h + 0.35, z.z]"center :distance-factor="11"&gt;&lt;div class="tag" :class="{ on: selected?.id === z.id }" @click="selected = z"&gt;{{ z.name }}&lt;i v-if="z.status === 'busy'"&gt;忙&lt;/i&gt;&lt;/div&gt;&lt;/Html&gt;```<pre><code class="lang-vue">&lt;!-- 面板：数据一变，3D 与卡片同步 --&gt;
+&lt;aside class="panel" v-if="selected"&gt;
+&lt;header&gt;&lt;h3&gt;{{ selected.name }}&lt;/h3&gt;&lt;button @click="selected = null"&gt;×&lt;/button&gt;&lt;/header&gt;
+&lt;p class="meta"&gt;{{ selected.area }} ㎡ ｜ {{ selected.hours }} ｜ 共 {{ selected.menu.length }} 款&lt;/p&gt;
+&lt;ul class="menu"&gt;
+&lt;li v-for="m in selected.menu" :key="m.id"&gt;
+&lt;b&gt;{{ m.name }}&lt;/b&gt;&lt;small&gt;{{ m.desc }}&lt;/small&gt;&lt;em&gt;¥{{ m.price }}&lt;/em&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/aside&gt;</code></pre><h3>7.4 分阶段任务（可直接排期）</h3><p><strong>阶段一：语义化（1–2 天，收益最大）</strong></p><ul><li class="todo"><span class="tick"></span>从现有 <code>D.rooms</code> 抽出 32 条房间 → 生成 <code>zones.js</code> 骨架（id / 名称 / 中心坐标 / 面积）</li><li class="todo"><span class="tick"></span>手工补 10 个真档口的菜单、价格、营业时间（先 3 款/档口，够演示）</li><li class="todo"><span class="tick"></span>坐标换算脚本：CAD 毫米 → three 米，<code>z = -y/1000</code></li></ul><p><strong>阶段二：三件套（3–4 天）</strong></p><ul><li class="todo"><span class="tick"></span><code>SceneDongYuan.vue</code>：先把现有 <code>D</code> 的墙体/楼板搬成 <code>v-for</code> 渲染</li><li class="todo"><span class="tick"></span><code>ZoneHotspots.vue</code> 透明热区 + <code>&lt;Html&gt;</code> 名牌</li><li class="todo"><span class="tick"></span><code>ZonePanel.vue</code> 面板与菜单卡片（做 hover 高亮、选中描边）</li><li class="todo"><span class="tick"></span>全局搜索框（输入"烧腊"直接定位并高亮档口）</li></ul><p><strong>阶段三：加分项（按时间取舍）</strong></p><ul><li class="todo"><span class="tick"></span>20 份 DWG 图层开关（天花/灯具/插座/给排水/燃气）——答辩讲"一张图 20 个专业"</li><li class="todo"><span class="tick"></span>设施点位查询：点灯具看型号回路、点插座看回路编号（数据来自 06/12 图纸）</li><li class="todo"><span class="tick"></span>客流/营业数据看板（VChart 或 ECharts，参考 <code>goView</code> 插件）</li><li class="todo"><span class="tick"></span>打包成 TvT 插件 → 顺手拿到小程序端 + 编辑器摆场能力</li></ul><p><strong>阶段四：交付</strong></p><ul><li class="todo"><span class="tick"></span><code>yarn build</code> 静态部署（可挂到现有作品集站的一个子页面）</li><li class="todo"><span class="tick"></span>一段 60 秒录屏（点档口 → 弹菜单 → 搜索定位），直接进作品集</li></ul><hr><h2>8. 风险与坑（照坑清单执行，能省两天）</h2><ol><li><strong>别一上来 clone 全仓</strong>。先确定要不要小程序/编辑器；不需要就 <code>npm create vite</code> + 四个包，半小时起工程。</li><li><strong>模型进 GLB 还是保程序化？</strong> 你现在的模型是"参数化生成"的（墙体来自 <code>D.walls</code>），<strong>建议保持参数化</strong>：改数据即改模型，比导 GLB 再回改灵活。只有要进 <code>zone3Deditor</code> 摆场或对外交付模型时，才用 <code>GLTFExporter</code> 导一份 GLB。</li><li><strong>点选别直接点模型</strong>。墙、桌椅面片多且共面，容易点穿；用一块透明 <code>Box</code> 热区包住档口，稳定且好调。</li><li><strong><code>&lt;Html&gt;</code> 数量要控</strong>。32 个名牌可以，但记得开 <code>distance-factor</code> 和透明度分级，否则拉远全是字、拉近全糊。</li><li><strong>TresJS 版本对齐</strong>：<code>three</code> 与 <code>@tresjs/core</code> 版本必须匹配（官方锁定 three 0.180 + core 5.2.1），自己升级 three 容易炸。</li><li><strong>License 合规</strong>：Apache-2.0 可商用，但<strong>不能删源码头部署名</strong>；作品集里注明"基于 TvT.js 二次开发"即可，反而加分。</li><li><strong>文档 404 是常态</strong>，遇到问题直接读 <code>src/plugins/</code> 下同类案例源码，比查文档快。</li></ol><hr><h2>9. 一页版结论（可直接进 PPT）</h2><blockquote><p><strong>它是什么</strong>：基于 Vue3 + Three.js + TresJS 的声明式三维开发框架，插件化 + 可视化编辑器 + 小程序全端，Apache-2.0 免费商用。<br><strong>它能给我什么</strong>：把"档口"从一堆线段变成一个<strong>可点、可查、可换数据的对象</strong>；面板和卡片就是普通 Vue 组件。<br><strong>我怎么用</strong>：先写组件（轻量工程 1 周见效），再搬进 <code>src/plugins/dongyuan</code> 插件（白拿编辑器 + 小程序 + 现成素材）。<br><strong>我产出什么</strong>：可发布的三维查询站 + 小程序版 + 插件源码 + 一段演示视频。<br><strong>我不做什么</strong>：不上来就吞整个仓库，不为"用了框架"而迁移——迁移只发生在业务代码已经跑通之后。</p></blockquote>KS_DOC_REVIEWS	SWbM0kPt6xJyIDIswJOtyL	60974	https://www.workbuddy.cn/space/d/SWbM0kPt6xJyIDIswJOtyL
+<div class="foot">
+  <span>东苑 · TvTjs 评估与落地方案</span>
+  <span>海口经济学院 · 数字化校园档案</span>
+</div>
+</div>
+</body>
+</html>
