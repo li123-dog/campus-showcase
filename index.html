@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海口经济学院 · 数字化校园档案 | Digital Campus Archive</title>
+<meta name="description" content="海口经济学院雅和设计工程学院城乡规划专业——三维校园模型、720°全景、调研工具与空间采集研究的作品集合。">
+<meta property="og:title" content="海口经济学院 · 数字化校园档案">
+<meta property="og:description" content="三维重现 · 全景影像 · 调研工具 —— 城乡规划专业的数字化校园作品集合">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg-soft:#111820;
+    --panel:#141c25;
+    --panel-hi:#1a2430;
+    --line:#22303d;
+    --line-hi:#2f4356;
+    --txt:#e9eff5;
+    --txt-dim:#9aabbc;
+    --txt-mute:#6b7f92;
+    --sun:#ff7a45;
+    --sun-soft:rgba(255,122,69,.13);
+    --sea:#3fa9f5;
+    --sea-soft:rgba(63,169,245,.12);
+    --gold:#e8b64c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- 顶部落日氛围 ---------- */
+  .hero{
+    position:relative;
+    padding:88px 32px 64px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-320px;left:50%;
+    transform:translateX(-50%);
+    width:1100px;height:720px;
+    background:radial-gradient(circle at 50% 50%,rgba(255,122,69,.30) 0%,rgba(255,122,69,.10) 32%,rgba(63,169,245,.07) 55%,transparent 72%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 75%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto;z-index:2}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;
+    border:1px solid var(--line-hi);
+    border-radius:100px;
+    font-size:12.5px;letter-spacing:.06em;
+    color:var(--txt-dim);
+    background:rgba(20,28,37,.6);
+    backdrop-filter:blur(8px);
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px var(--sun)}
+  h1{
+    margin:26px 0 0;
+    font-size:clamp(32px,5.2vw,54px);
+    line-height:1.16;
+    letter-spacing:-.02em;
+    font-weight:700;
+  }
+  h1 .thin{
+    display:block;
+    font-size:clamp(15px,2vw,19px);
+    font-weight:400;
+    letter-spacing:.24em;
+    color:var(--txt-mute);
+    margin-top:16px;
+    text-transform:uppercase;
+  }
+  .lede{
+    margin-top:26px;
+    max-width:660px;
+    font-size:16px;
+    color:var(--txt-dim);
+  }
+  .lede strong{color:var(--txt);font-weight:600}
+
+  .stats{
+    display:flex;flex-wrap:wrap;gap:12px;
+    margin-top:36px;
+  }
+  .stat{
+    padding:14px 20px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:linear-gradient(180deg,var(--panel),var(--bg-soft));
+    min-width:104px;
+  }
+  .stat b{display:block;font-size:24px;line-height:1.2;color:var(--sun);font-weight:700;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--txt-mute);letter-spacing:.08em}
+
+  /* ---------- 主体 ---------- */
+  main{max-width:1180px;margin:0 auto;padding:0 32px 40px}
+
+  .group{padding-top:64px}
+  .group-head{
+    display:flex;align-items:baseline;gap:16px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .group-head h2{
+    font-size:19px;font-weight:600;letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  .group-head .idx{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;color:var(--sun);
+    letter-spacing:.1em;
+  }
+  .group-head p{font-size:13.5px;color:var(--txt-mute);margin-left:auto;text-align:right}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(324px,1fr));
+    gap:18px;
+  }
+  .card{
+    position:relative;
+    display:flex;flex-direction:column;
+    padding:24px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:linear-gradient(165deg,var(--panel) 0%,var(--bg-soft) 100%);
+    text-decoration:none;
+    color:inherit;
+    transition:transform .22s cubic-bezier(.2,.7,.3,1),border-color .22s,box-shadow .22s;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 100% 0%,var(--sun-soft) 0%,transparent 55%);
+    opacity:0;transition:opacity .3s;
+    pointer-events:none;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:var(--line-hi);
+    box-shadow:0 14px 40px -14px rgba(0,0,0,.75);
+  }
+  .card:hover::before{opacity:1}
+
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .num{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;
+    color:var(--txt-mute);
+    letter-spacing:.12em;
+    padding:3px 9px;
+    border:1px solid var(--line);
+    border-radius:6px;
+  }
+  .kind{
+    font-size:11.5px;
+    letter-spacing:.06em;
+    padding:3px 10px;
+    border-radius:100px;
+    color:var(--sea);
+    background:var(--sea-soft);
+    border:1px solid rgba(63,169,245,.22);
+    white-space:nowrap;
+  }
+  .kind.ext{color:var(--gold);background:rgba(232,182,76,.11);border-color:rgba(232,182,76,.24)}
+
+  .card h3{
+    font-size:17px;
+    font-weight:600;
+    line-height:1.45;
+    letter-spacing:-.005em;
+  }
+  .card p{
+    margin-top:10px;
+    font-size:13.5px;
+    color:var(--txt-dim);
+    flex:1;
+  }
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:20px;padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--txt-mute);
+  }
+  .card-foot .size{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .go{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--sun);font-weight:600;font-size:12.5px;
+    letter-spacing:.04em;
+  }
+  .go svg{transition:transform .22s}
+  .card:hover .go svg{transform:translateX(3px)}
+
+  /* ---------- 说明 ---------- */
+  .note{
+    margin-top:72px;
+    padding:26px 28px;
+    border:1px solid var(--line);
+    border-left:2px solid var(--sun);
+    border-radius:0 12px 12px 0;
+    background:var(--bg-soft);
+    font-size:13.5px;
+    color:var(--txt-dim);
+  }
+  .note h4{font-size:14px;color:var(--txt);margin-bottom:10px;font-weight:600;letter-spacing:.02em}
+  .note ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .note li{padding-left:15px;position:relative}
+  .note li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--txt-mute)}
+  .note code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;
+    padding:1px 6px;
+    border-radius:4px;
+    background:rgba(255,255,255,.06);
+    color:var(--gold);
+  }
+
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:44px 32px 64px;
+    border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:space-between;align-items:center;
+    font-size:12.5px;color:var(--txt-mute);
+  }
+  footer a{color:var(--txt-dim);text-decoration:none;border-bottom:1px solid var(--line-hi);padding-bottom:1px}
+  footer a:hover{color:var(--sun);border-color:var(--sun)}
+
+  @media (max-width:640px){
+    .hero{padding:60px 20px 44px}
+    main{padding:0 20px 32px}
+    footer{padding:36px 20px 48px}
+    .group-head{flex-wrap:wrap;gap:6px}
+    .group-head p{margin-left:0;text-align:left;width:100%;white-space:normal}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge"><span class="dot"></span>HAIKOU COLLEGE OF ECONOMICS · 2026</div>
+    <h1>
+      海口经济学院 · 数字化校园档案
+      <span class="thin">Digital Campus Archive</span>
+    </h1>
+    <p class="lede">
+      把校园搬进浏览器——从<strong>三维体块复原</strong>、<strong>720° 全景图册</strong>，到<strong>食堂空间调研工具</strong>与<strong>三维重建技术笔记</strong>。
+      由雅和设计工程学院城乡规划专业整理，全部作品均为单文件网页，双击即开，无需安装。
+    </p>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>在线作品</span></div>
+      <div class="stat"><b>4</b><span>三维模型</span></div>
+      <div class="stat"><b>3</b><span>研究文档</span></div>
+      <div class="stat"><b>0</b><span>外部依赖</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 三维建模 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="idx">01</span>
+      <h2>三维建模与空间复原</h2>
+      <p>卫星影像 + 平面图 → 可交互体块模型</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="works/campus-3d/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">01</span><span class="kind">三维 · 大场景</span></div>
+        <h3>海口经济学院 · 三维校园模型</h3>
+        <p>全校范围体块重建：光影调制、分区筛选、图纸对照、点击查看建筑信息。整个校园压缩进一个 HTML 文件。</p>
+        <div class="card-foot">
+          <span class="size">1.39 MB</span>
+          <span class="go">打开模型
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="works/canteen-3d/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">02</span><span class="kind">三维 · 建筑单体</span></div>
+        <h3>东苑食堂 · 一层三维复原</h3>
+        <p>依据平面测绘复原一层空间关系，含餐桌、档口、通道等要素，可自由漫游观察流线与视线。</p>
+        <div class="card-foot">
+          <span class="size">2.10 MB</span>
+          <span class="go">打开模型
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="works/canteen-designer/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">03</span><span class="kind">交互 · 设计工具</span></div>
+        <h3>东苑食堂 · 一层装修设计器</h3>
+        <p>可实时摆放与调整家具、材质与布局的三维设计器。把"改造方案"变成可以当场演示的东西。</p>
+        <div class="card-foot">
+          <span class="size">2.38 MB</span>
+          <span class="go">进入设计器
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="works/canteen-3d-b/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">04</span><span class="kind">三维 · 轻量版</span></div>
+        <h3>东苑食堂 · 一层三维模型（轻量）</h3>
+        <p>同一空间的精简版本，加载更快、移动端更友好，适合现场汇报时快速调取。</p>
+        <div class="card-foot">
+          <span class="size">689 KB</span>
+          <span class="go">打开模型
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 全景 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="idx">02</span>
+      <h2>全景影像</h2>
+      <p>离线可用的 720° 漫游</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="works/pano-720/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">05</span><span class="kind">全景 · 720°</span></div>
+        <h3>海口经济学院 · 720° 全景图册</h3>
+        <p>等距圆柱全景拼接，支持鼠标拖拽环视与场景切换。断网也能看，不需要任何插件。</p>
+        <div class="card-foot">
+          <span class="size">7.07 MB</span>
+          <span class="go">进入全景
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="idx">03</span>
+      <h2>调研工具与小实验</h2>
+      <p>把田野工作做成能用的界面</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="works/survey-collector/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">06</span><span class="kind">工具 · 调研</span></div>
+        <h3>食堂调研采集器</h3>
+        <p>面向食堂空间使用行为的现场记录工具：人流、座位占用、时段分布，边看边录，导出即用。</p>
+        <div class="card-foot">
+          <span class="size">71 KB</span>
+          <span class="go">打开工具
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="works/gesture-duel/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">07</span><span class="kind">实验 · 交互</span></div>
+        <h3>手势猜拳 · GESTURE DUEL</h3>
+        <p>摄像头手势识别的交互实验：用真实手势与电脑对战，验证浏览器端视觉识别在展示场景中的可行性。</p>
+        <div class="card-foot">
+          <span class="size">64 KB</span>
+          <span class="go">试一下
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 研究 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="idx">04</span>
+      <h2>研究笔记与资源库</h2>
+      <p>技术路径的来龙去脉</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="works/potree-notes/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">08</span><span class="kind">笔记 · 技术</span></div>
+        <h3>Potree 三维点云模板 · 自学笔记</h3>
+        <p>从模板跑通到东苑食堂一层落地的完整记录：环境配置、数据格式、常见坑与解决办法，附效果预览。</p>
+        <div class="card-foot">
+          <span class="size">34 KB + 预览图</span>
+          <span class="go">阅读笔记
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="works/nav-cases/" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">09</span><span class="kind">导航 · 案例库</span></div>
+        <h3>三维校园 / 大场景 · 案例与开源项目导航</h3>
+        <p>国内外三维校园、城市级大场景的典型案例与开源项目清单，做方案前先看一眼别人怎么做的。</p>
+        <div class="card-foot">
+          <span class="size">63 KB</span>
+          <span class="go">查看清单
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 外部链接 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="idx">05</span>
+      <h2>原始平台文档</h2>
+      <p>存于 WorkBuddy 资料库 / 豆包应用，需登录原平台查看</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="https://www.workbuddy.cn/space/d/SWbM0kPt6xJyIDIswJOtyL" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">A1</span><span class="kind ext">外部 · 需登录</span></div>
+        <h3>东苑 · TvTjs 评估与落地方案</h3>
+        <p>技术选型评估与实施路径的原始文档，含方案对比与落地步骤。</p>
+        <div class="card-foot"><span class="size">WorkBuddy 资料库</span><span class="go">前往查看
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="card" href="https://www.workbuddy.cn/space/d/5JJu6A5VB8sVnBb5xzWoBV" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">A2</span><span class="kind ext">外部 · 需登录</span></div>
+        <h3>01 · 数据采集字段清单</h3>
+        <p>调研采集器的字段设计表：采集对象、字段名、类型与填写规则。</p>
+        <div class="card-foot"><span class="size">WorkBuddy 资料库</span><span class="go">前往查看
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="card" href="https://www.workbuddy.cn/space/d/W72p04G4Uk974UaF1ij96y" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">A3</span><span class="kind ext">外部 · 需登录</span></div>
+        <h3>海口经济学院南洋小街 · 空间采集表</h3>
+        <p>南洋小街现场空间采集的原始记录表。</p>
+        <div class="card-foot"><span class="size">WorkBuddy 资料库</span><span class="go">前往查看
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="card" href="https://workbuddy.link/p/yRfvhxKWSD69GEbfawQ4gj" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">A4</span><span class="kind ext">外部 · 对话记录</span></div>
+        <h3>使用开源 Skill 生成东苑食堂三维模型</h3>
+        <p>完整对话过程回放：如何用开源技能从零装配出这个三维模型。</p>
+        <div class="card-foot"><span class="size">WorkBuddy 分享</span><span class="go">前往查看
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+      <a class="card" href="https://4mppfx2v2jxn0.doubaoapps.com/app/app" target="_blank" rel="noopener">
+        <div class="card-top"><span class="num">A5</span><span class="kind ext">外部 · 需登录</span></div>
+        <h3>豆包应用 · 空间采集工具</h3>
+        <p>部署在豆包应用平台的在线版本，需要登录豆包账号访问。</p>
+        <div class="card-foot"><span class="size">豆包应用平台</span><span class="go">前往查看
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+
+    </div>
+
+    <div class="note">
+      <h4>关于部署与可用性</h4>
+      <ul>
+        <li>01–09 号作品已完整迁移到本站，源码是 <code>works/</code> 目录下的独立 HTML 文件，<strong>零外部依赖</strong>，可离线双击打开。</li>
+        <li>A1–A5 属于原平台内容：文档存在WorkBuddy 资料库、应用部署在豆包平台，均需登录原账号，本站仅提供直达入口，不镜像其内容。</li>
+        <li>站点托管于 GitHub Pages，纯静态，不含任何后端或数据收集逻辑。</li>
+        <li>三维与全景场景建议使用桌面端 Chrome / Edge 浏览器，开启硬件加速以获得流畅体验。</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>海口经济学院 · 雅和设计工程学院 · 城乡规划 · 2026</span>
+  <span>Built as static HTML · Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></span>
+</footer>
+
+</body>
+</html>

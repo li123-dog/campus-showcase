@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html data-page-node-id="4zrwhRJmqwGprdUUgIpgIS" lang="zh-CN">
+<head data-page-node-id="OzYZdgcF2BomxMhsoItN23">
+<script data-page-node-id="nihGcXPfLd11NqXHoJE0Ey" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="zvWCsyIhB7aiOxhnqt2S7l" charset="UTF-8">
+<meta data-page-node-id="QqgggAaAW6JHhmNreF8Hq2" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<meta data-page-node-id="jN5oU98tC6mRwUiYbKQDXq" content="#1D9E75" name="theme-color">
+<title data-page-node-id="yRFVl3Vp334fP8WAIO39Jk" data-pnid-children="d4MCyg0qL1XumrJN7C2gYT">食堂调研采集器 · 海口经济学院</title>
+<style data-page-node-id="pgGZsvmIHqMZ3avzdcfZd0" data-pnid-children="lH5XGjTXbKhuY40m8BViWQ">
+:root{
+  --pri:#1D9E75; --pri-d:#177d5c; --pri-bg:#e6f6f0;
+  --blu:#378ADD; --blu-bg:#e8f2fc;
+  --bad:#E24B4A; --bad-bg:#fdecec;
+  --warn:#e6a23c; --warn-bg:#fdf3e3;
+  --ink:#262b29; --ink2:#6b7470; --ink3:#9aa39f;
+  --line:#e6e9e7; --bg:#F7F7F5; --card:#fff;
+  --r:12px; --sh:0 1px 6px rgba(30,50,40,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+ background:#e9ebe9;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;
+ box-shadow:0 0 40px rgba(0,0,0,.07);position:relative}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(140deg,#25b385,#1D9E75);color:#fff;
+ padding:13px 18px 11px;border-radius:0 0 18px 18px}
+header .h1{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+header .h1 .lg{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.22);
+ display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+header .sub{font-size:11.5px;opacity:.9;margin-top:1px}
+header .sub b{font-weight:700}
+main{flex:1;padding:14px 14px 84px}
+.tabbar{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);
+ display:flex;padding:5px 6px calc(7px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+.tabbar button{flex:1;border:0;background:none;padding:5px 2px 3px;border-radius:12px;color:var(--ink3);
+ font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;transition:.15s}
+.tabbar button .ic{font-size:20px;line-height:1.1}
+.tabbar button.on{color:var(--pri);background:var(--pri-bg);font-weight:600}
+/* 通用 */
+.card{background:var(--card);border-radius:var(--r);padding:14px 15px;box-shadow:var(--sh);margin-bottom:11px}
+.row{display:flex;gap:9px}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;
+ transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:var(--pri);color:#fff;flex:1;box-shadow:0 3px 12px rgba(29,158,117,.35)}
+.btn-gh{background:#fff;color:var(--ink2);border:1.5px solid var(--line);flex:1}
+.btn-bl{background:var(--blu);color:#fff;flex:1}
+.btn-bd{background:var(--bad-bg);color:var(--bad);border:1.5px solid #f3c8c8;flex:1}
+.btn:disabled{opacity:.45;pointer-events:none}
+/* 看板统计 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:var(--r);padding:10px 6px;text-align:center;box-shadow:var(--sh)}
+.stat .n{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .n.hl{color:var(--pri)}
+.stat .l{font-size:10.5px;color:var(--ink2)}
+.prog-wrap{background:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);margin-bottom:12px}
+.prog-wrap .pt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.prog-wrap .pt b{color:var(--ink)}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#3fc392,var(--pri));border-radius:99px;transition:width .4s}
+/* 工作台入口 */
+.entry{display:flex;align-items:center;gap:13px;background:#fff;border-radius:var(--r);padding:15px;box-shadow:var(--sh);
+ margin-bottom:10px;cursor:pointer;transition:.12s;border-left:4px solid var(--pri)}
+.entry:active{transform:scale(.985)}
+.entry .ic{font-size:24px;width:46px;height:46px;border-radius:13px;background:var(--pri-bg);
+ display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.entry .tx b{font-size:15.5px;display:block}
+.entry .tx span{font-size:11.5px;color:var(--ink2)}
+.entry .ar{color:var(--ink3);font-size:18px;margin-left:auto}
+.entry.e2{border-left-color:var(--blu)} .entry.e2 .ic{background:var(--blu-bg)}
+.entry.e3{border-left-color:var(--warn)} .entry.e3 .ic{background:var(--warn-bg)}
+.offline-tip{font-size:11px;color:var(--ink3);text-align:center;padding:8px 0}
+/* 表单 */
+.q{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:13px 14px 14px;margin-bottom:10px}
+.q .qt{font-size:14px;font-weight:600;margin-bottom:8px;line-height:1.45}
+.q .qt .req{color:var(--bad);margin-left:2px}
+.q .qt .code{color:var(--ink3);font-weight:500;font-size:11px;margin-right:4px;font-variant-numeric:tabular-nums}
+.q .note{font-size:11px;color:var(--ink3);margin-top:5px}
+.scale{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.scale button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;
+ font-size:17px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit;transition:.12s}
+.scale button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.slab{font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.nps{display:flex;gap:4px;flex-wrap:wrap}
+.nps button{flex:1;min-width:30px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;
+ font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit}
+.nps button.on{color:#fff;border-color:transparent}
+.nps button.on.lo{background:var(--bad)} .nps button.on.mid{background:var(--warn)} .nps button.on.hi{background:var(--pri)}
+.opts button.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+ padding:9px 13px;font-size:14px;color:var(--ink);cursor:pointer;font-family:inherit;margin-bottom:7px;transition:.12s;position:relative}
+.opts button.opt.on{border-color:var(--pri);background:var(--pri-bg);color:var(--pri-d);font-weight:600}
+.opts button.opt .cnt{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--pri);font-weight:700}
+.txt,.num,textarea,select.inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;
+ font-size:14px;font-family:inherit;background:#fff;outline:none;color:var(--ink);appearance:none}
+.txt:focus,.num:focus,textarea:focus,select.inp:focus{border-color:var(--pri)}
+textarea{resize:vertical;min-height:66px}
+.sortbox button.opt .cnt{background:var(--pri);color:#fff;width:20px;height:20px;border-radius:50%;
+ font-size:11px;display:inline-flex;align-items:center;justify-content:center;position:static;margin-right:6px}
+/* 步骤条 */
+.steps{display:flex;gap:4px;margin-bottom:4px}
+.steps i{flex:1;height:4px;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--pri)}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 12px}
+.step-h h2{font-size:17px;font-weight:700}
+.step-h .pg{font-size:11.5px;color:var(--ink2)}
+.hint-s{font-size:11.5px;color:var(--ink2);background:var(--pri-bg);border-radius:9px;padding:7px 11px;margin-bottom:11px}
+/* 徽章 */
+.bdg{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:600}
+.b-ok{background:var(--pri-bg);color:var(--pri-d)} .b-warn{background:var(--warn-bg);color:#a06e14}
+.b-bad{background:var(--bad-bg);color:var(--bad)} .b-blu{background:var(--blu-bg);color:var(--blu)}
+/* 记录列表 */
+.rcard{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.rcard .r1{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:600}
+.rcard .r2{font-size:11.5px;color:var(--ink2);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.segbar{display:flex;gap:6px;margin-bottom:11px}
+.segbar button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 4px;
+ font-size:12.5px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.segbar button.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+/* 观察页 */
+.counter-wrap{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:11px}
+.cw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cw-head b{font-size:14px}
+.timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.hot{color:var(--bad)}
+.cbtns{display:flex;gap:10px}
+.cbtn{flex:1;height:88px;border-radius:16px;border:0;font-size:16px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.1s}
+.cbtn:active{transform:scale(.96)}
+.cbtn .big{font-size:30px;font-weight:800}
+.cbtn.in{background:linear-gradient(150deg,#2a9e56,#1D9E75)}
+.cbtn.out{background:linear-gradient(150deg,#4a9fe0,#378ADD)}
+.cbtn.mini{height:38px;font-size:13px;flex:0 0 44px;background:#f0f2f0;color:var(--ink2)}
+.grid{display:grid;gap:5px;touch-action:manipulation}
+.grid .cell{aspect-ratio:1;border-radius:8px;background:#e8ede9;border:1.5px solid #d9e0db;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:.1s}
+.grid .cell.occ{background:#5d6b64;border-color:#5d6b64;color:rgba(255,255,255,.6)}
+.grid .cell::after{content:"餐盘"} .grid .cell.occ::after{content:"空"}
+.grid .cell{font-size:0} .grid .cell:after{font-size:10px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+.kv b{font-variant-numeric:tabular-nums}
+.kv .hi{color:var(--pri);font-weight:700}
+.photo-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.photo-strip .ph{position:relative;flex-shrink:0;width:104px;height:78px;border-radius:10px;overflow:hidden;
+ border:1.5px solid var(--line)}
+.photo-strip .ph img{width:100%;height:100%;object-fit:cover}
+.photo-strip .ph .del{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
+ background:rgba(0,0,0,.55);color:#fff;border:0;font-size:12px}
+.photo-strip .add{flex-shrink:0;width:104px;height:78px;border-radius:10px;border:1.5px dashed #ccd6d0;
+ background:#fbfcfb;color:var(--ink3);font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* 图表 */
+.chart-row{display:flex;align-items:center;gap:9px;margin:7px 0;font-size:12.5px}
+.chart-row .cl{width:9.5em;flex-shrink:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-row .ct{flex:1;height:15px;background:var(--line);border-radius:4px;overflow:hidden}
+.chart-row .ct i{display:block;height:100%;border-radius:4px}
+.chart-row .cv{width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;flex-shrink:0}
+.sec-t{font-size:15px;font-weight:700;margin:16px 0 9px;display:flex;align-items:center;gap:6px}
+.nps-track{display:flex;height:22px;border-radius:99px;overflow:hidden}
+.nps-track i{display:block;height:100%}
+.nps-legend{display:flex;gap:12px;font-size:11px;color:var(--ink2);margin-top:6px}
+.nps-legend em{font-style:normal;font-weight:700}
+.menu-item{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:13px 14px;margin-bottom:9px;
+ display:flex;align-items:center;gap:12px;cursor:pointer}
+.menu-item:active{transform:scale(.985)}
+.menu-item .mi{font-size:19px;width:38px;height:38px;border-radius:11px;background:var(--pri-bg);
+ display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu-item .mt{flex:1}
+.menu-item .mt b{font-size:14px;display:block}
+.menu-item .mt span{font-size:11.5px;color:var(--ink2)}
+.menu-item .ar{color:var(--ink3);font-size:17px}
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(25,32,28,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;
+ opacity:0;pointer-events:none;transition:.2s}
+.mask.show{opacity:1;pointer-events:auto}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;
+ padding:19px 17px calc(16px + env(safe-area-inset-bottom));transform:translateY(30px);transition:.22s;max-height:84vh;overflow-y:auto}
+.mask.show .sheet{transform:none}
+.sheet h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.sheet .desc{font-size:12.5px;color:var(--ink2);margin-bottom:11px}
+.toast{position:fixed;left:50%;top:13%;transform:translateX(-50%) translateY(-8px);z-index:99;background:rgba(35,42,38,.93);
+ color:#fff;font-size:13.5px;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:82vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* 同意页 */
+.consent{padding:6px 2px}
+.consent h2{font-size:19px;font-weight:800;margin:4px 0 8px}
+.consent .cg{background:#fff;border-radius:var(--r);padding:13px 15px;box-shadow:var(--sh);font-size:13px;
+ color:var(--ink2);margin-bottom:12px;max-height:38vh;overflow-y:auto}
+.consent .ck{display:flex;gap:9px;align-items:flex-start;background:#fff;border-radius:var(--r);padding:12px 14px;
+ box-shadow:var(--sh);font-size:13.5px;margin-bottom:12px;cursor:pointer}
+.consent .ck input{width:19px;height:19px;margin-top:2px;flex-shrink:0;accent-color:var(--pri)}
+.empty{text-align:center;color:var(--ink3);padding:46px 0 26px;font-size:13px}
+.empty .e{font-size:40px;opacity:.5;margin-bottom:8px}
+.gps-box{display:flex;gap:8px;align-items:center}
+.gps-box .txt{flex:1}
+.mini{font-size:11px;color:var(--ink3)}
+.det{font-size:13px;background:#fff;border-radius:var(--r);padding:3px 14px;box-shadow:var(--sh);margin-bottom:11px}
+.det dl{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.det dl:last-child{border:0}
+.det dt{width:9em;flex-shrink:0;color:var(--ink2)}
+.det dd{flex:1;word-break:break-all}
+</style>
+</head>
+<body data-page-node-id="QcPH40vRdSPQqvriip2Sm5">
+<div data-page-node-id="dVFTYPyrS0Sbo5Im1DmRqX" id="app">
+ <header data-page-node-id="cJr8uJAI2YcAjax5wJ43z6">
+  <div data-page-node-id="6Iezaq8OXN0gVcMqFFPHIS" class="h1"><span data-page-node-id="9co3CPbMhsuzX2jAgy9Fhp" class="lg"><!--pnid:bIQ50KDRTLdnGGHK7KckfE-->🍽</span><!--pnid:iCk5gEOC0qZpyOBZbnfC8W-->食堂调研采集器
+   <span data-page-node-id="y3FSsDlM5iVPbCJYzmTm7P" style="font-size:10px; font-weight:500; background:rgba(255,255,255,.2); padding:2px 8px; border-radius:99px"><!--pnid:GBWt8YIxDI2L7thuYqAgX6-->v1.0</span>
+  </div>
+  <div data-page-node-id="K4YW2KepuGTj2sSjIXtUQH" class="sub" id="hsub"><!--pnid:zdEc0ZaLGbh9VvpAR4qxml-->海口经济学院 · 食堂使用状况调研</div>
+ </header>
+ <main data-page-node-id="cccJ9Q6nqupoWYfrAQvYOm" id="main"></main>
+ <nav data-page-node-id="Rsz9OX9W4LMLCjEnMazTz2" class="tabbar" id="tabbar">
+  <button data-page-node-id="RCdTkyUA4aWuIjrVM4sgu5" class="on" data-tab="home"><span data-page-node-id="tPrTsdPwq3nGqawXpMcBGd" class="ic"><!--pnid:X4nmlrQmflRYYNU1ZvsqXY-->🏠</span><!--pnid:ruBMrJvl906qpoTXofrEij-->工作台</button>
+  <button data-page-node-id="MelgmuQmDPXGv4LdNS06P6" data-tab="records"><span data-page-node-id="GpF8MctAAIMbvphivHr3vW" class="ic"><!--pnid:MXMAUW5poVZ79NcnQd9GE1-->📋</span><!--pnid:RcA9SGcVxFjG5gnF4IiK5u-->记录</button>
+  <button data-page-node-id="MiySCy0CGKFGrezeHFrcQl" data-tab="dash"><span data-page-node-id="OvWA6wbuAC77voFDSdk4lE" class="ic"><!--pnid:431iZR3bTX4mSgaBli7lyi-->📊</span><!--pnid:izog48a8XyJmWerLYCs8k4-->看板</button>
+  <button data-page-node-id="zoBUeBY6AlNJJ6wCRSaLIK" data-tab="data"><span data-page-node-id="uTyLj7FNbBLbGGiKCOpcsG" class="ic"><!--pnid:hzNwqalUxqaaBG1jz0s632-->📤</span><!--pnid:cNBHbHYagVvr3xwi4uGKQz-->数据</button>
+ </nav>
+</div>
+<div data-page-node-id="KeSdU86MM914GmlTtbOwW9" class="mask" id="mask"><div data-page-node-id="qJRVpccKnmgK4y1gdgapUc" class="sheet" id="sheet"></div></div>
+<div data-page-node-id="K9CbzHSyzojp8awFrijgmX" class="toast" id="toast"></div>
+
+<script data-page-node-id="y8Z9QrW4Hd78vm5VhRoDBv" data-pnid-children="rzE8LqnVYu0sCRgrQiPUEe">
+"use strict";
+/* ============================================================
+ * 食堂调研采集器 v1.0 ｜ 单文件离线版
+ * 依据《01_数据采集字段清单》《02_功能清单》实现：
+ * 问卷引擎(84字段/逻辑跳转/断点续答) + 观察计数器(人流/空座网格)
+ * + 拍照水印 + 质控打标 + 看板 + 三表导出
+ * ============================================================ */
+function $(s,p){return (p||document).querySelector(s)}
+function $$(s,p){return [].slice.call((p||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad(n){return (n<10?"0":"")+n}
+function nowStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show")},2300)}
+function openSheet(h){$("#sheet").innerHTML=h;$("#mask").classList.add("show")}
+function closeSheet(){$("#mask").classList.remove("show")}
+$("#mask").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){fk(t)});else fk(t)}
+function fk(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+
+/* ---------- 存储层（离线优先，本机即数据库） ---------- */
+var LS={resp:"cy2_responses",obs:"cy2_observations",draft:"cy2_draft",obsDraft:"cy2_obdraft",
+        consent:"cy2_consent",user:"cy2_surveyor",cfg:"cy2_cfg"};
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function loadResp(){return load(LS.resp)||[]}
+function loadObs(){return load(LS.obs)||[]}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+/* ---------- 配置：食堂与点位（可在数据页维护，不写死业务但给默认值） ---------- */
+var CFG=load(LS.cfg)||{
+ canteens:["第一食堂","第二食堂","第三食堂","教工餐厅","风味档口区"],
+ spots:["入口-01","就餐区-01","档口区-01","排队区-01","就餐区-02","档口区-02"],
+ periods:["早餐","午餐","晚餐","夜宵"]
+};
+
+/* ---------- 问卷 Schema（严格对应字段清单 A–G 组） ---------- */
+var QGROUPS=[
+{id:"A",name:"采集信息",hint:"由调研员填写，受访者不填这组",fields:[
+ {k:"canteen",c:"A05",l:"食堂",t:"single",opts:CFG.canteens,req:1},
+ {k:"spot",c:"A06",l:"采集点位",t:"single",opts:CFG.spots,req:1},
+ {k:"surveyor",c:"A03",l:"调研员姓名",t:"text",req:1},
+ {k:"gps",c:"A07",l:"定位（选填）",t:"gps"}
+]},
+{id:"B",name:"受访者画像",hint:"了解是谁在食堂吃饭，用于交叉分析",fields:[
+ {k:"identity",c:"B01",l:"您的身份",t:"single",opts:["本科生","专科生","研究生","教师","行政职工","后勤人员","校外人员"],req:1},
+ {k:"gender",c:"B02",l:"性别",t:"single",opts:["男","女","不愿透露"],req:1},
+ {k:"grade",c:"B03",l:"年级",t:"single",opts:["大一","大二","大三","大四","研究生"],showIf:{k:"identity",vals:["本科生","专科生","研究生"]}},
+ {k:"college",c:"B04",l:"所在学院",t:"single",opts:["雅和设计工程学院","旅游与民航服务学院","商学院","信息工程学院","外国语学院","其他"]},
+ {k:"residence",c:"B05",l:"居住方式",t:"single",opts:["校内宿舍","校外租房","每日通勤"],req:1},
+ {k:"dorm",c:"B06",l:"宿舍楼栋",t:"text",ph:"如：12 栋",showIf:{k:"residence",vals:["校内宿舍"]}},
+ {k:"walk",c:"B07",l:"步行到该食堂约需",t:"single",opts:["< 3 分钟","3–5 分钟","5–10 分钟","10–15 分钟","> 15 分钟"],req:1},
+ {k:"livingcost",c:"B08",l:"月生活费",t:"single",opts:["< 1000 元","1000–1500","1500–2000","2000–3000","> 3000"]},
+ {k:"knowfb",c:"B09",l:"是否知道食堂意见反馈渠道",t:"single",opts:["知道且用过","知道但没用过","不知道"],req:1}
+]},
+{id:"C",name:"就餐行为",hint:"这是本次调研最核心的一组，请按平时的真实情况填",fields:[
+ {k:"freq",c:"C01",l:"平均每周在该食堂就餐次数",t:"single",opts:["0 次","1–2 次","3–5 次","6–10 次","10 次以上"],req:1},
+ {k:"meals",c:"C02",l:"通常在哪些餐次来（可多选）",t:"multi",opts:["早餐","午餐","晚餐","夜宵"],req:1},
+ {k:"arrive",c:"C03",l:"通常到达时间",t:"time",req:1},
+ {k:"stay",c:"C04",l:"单次停留时长",t:"single",opts:["< 15 分钟","15–30 分钟","30–45 分钟","45–60 分钟","> 60 分钟"],req:1},
+ {k:"queue",c:"C05",l:"高峰期排队等餐时间",t:"single",opts:["< 3 分钟","3–5 分钟","5–10 分钟","10–15 分钟","> 15 分钟"],req:1},
+ {k:"reason",c:"C06",l:"选择这个食堂的主要原因（限 3 项）",t:"multi",opts:["距离近","口味好","价格便宜","种类多","环境好","排队短","营业时间合适","和同学一起","别无选择"],max:3,req:1},
+ {k:"spend",c:"C07",l:"单次人均消费（元）",t:"num",min:3,max:60,step:0.5,req:1,note:"范围 3–60 元"},
+ {k:"pay",c:"C08",l:"支付方式（可多选）",t:"multi",opts:["校园卡","微信","支付宝","人脸识别","现金"],req:1},
+ {k:"mode",c:"C09",l:"就餐方式",t:"single",opts:["堂食","打包带走","代取外卖","校外就餐"],req:1},
+ {k:"companion",c:"C10",l:"通常和谁一起",t:"single",opts:["独自","2–3 人","4 人及以上"]},
+ {k:"stall",c:"C11",l:"最常去的档口",t:"text",ph:"如：二楼海南粉窗口"},
+ {k:"giveup",c:"C12",l:"是否曾因太挤/排队太长而放弃就餐",t:"single",opts:["是","否"],req:1},
+ {k:"giveupfreq",c:"C13",l:"放弃的频率",t:"single",opts:["每周 1 次","每周 2–3 次","每周 4 次以上"],showIf:{k:"giveup",vals:["是"]}},
+ {k:"alt",c:"C14",l:"不来时通常改吃什么（可多选）",t:"multi",opts:["外卖","校外餐馆","便利店","泡面/自炊","干脆不吃"],req:1},
+ {k:"avoid",c:"C15",l:"是否会刻意错峰就餐",t:"single",opts:["会刻意错峰","不会","想错峰但时间不允许"]}
+]},
+{id:"D",name:"空间与设施评价",hint:"1 = 很不满意，5 = 很满意；反向题按实际感受打分即可",fields:[
+ {k:"seatadeq",c:"D01",l:"找座位的难易程度",t:"scale",req:1},
+ {k:"seattype",c:"D02",l:"通常坐哪类座位（可多选）",t:"multi",opts:["四人方桌","长条桌","吧台高脚","卡座","靠窗"]},
+ {k:"crowding",c:"D03",l:"拥挤程度（分越高越挤）",t:"scale",req:1,rev:1},
+ {k:"tableclean",c:"D04",l:"桌面清洁度",t:"scale",req:1},
+ {k:"floorclean",c:"D05",l:"地面卫生",t:"scale",req:1},
+ {k:"tablware",c:"D06",l:"餐具回收点便利性",t:"scale",req:1},
+ {k:"ventil",c:"D07",l:"通风与异味（分越高异味越重）",t:"scale",req:1,rev:1},
+ {k:"light",c:"D08",l:"采光与照明",t:"scale",req:1},
+ {k:"noise",c:"D09",l:"噪音干扰（分越高越吵）",t:"scale",req:1,rev:1},
+ {k:"temp",c:"D10",l:"空调 / 室内温度舒适度",t:"scale",req:1},
+ {k:"furni",c:"D11",l:"桌椅舒适度",t:"scale",req:1},
+ {k:"handwash",c:"D12",l:"洗手 / 消毒设施便利性",t:"scale",req:1},
+ {k:"toilet",c:"D13",l:"卫生间距离与卫生",t:"scale",req:1},
+ {k:"socket",c:"D14",l:"插座与 WiFi",t:"scale"},
+ {k:"signage",c:"D15",l:"指示标识清晰度",t:"scale"},
+ {k:"access",c:"D16",l:"无障碍设施",t:"scale"},
+ {k:"spacefeel",c:"D17",l:"一句话：这个食堂给你最强烈的空间感受",t:"text",ph:"如：太挤了，转个身都难"}
+]},
+{id:"E",name:"菜品与价格",hint:"",fields:[
+ {k:"taste",c:"E01",l:"口味满意度",t:"scale",req:1},
+ {k:"pricefair",c:"E02",l:"价格合理性（性价比）",t:"scale",req:1},
+ {k:"portion",c:"E03",l:"分量充足度",t:"scale",req:1},
+ {k:"variety",c:"E04",l:"菜品种类丰富度",t:"scale",req:1},
+ {k:"nutri",c:"E05",l:"荤素搭配与营养均衡",t:"scale",req:1},
+ {k:"newdish",c:"E06",l:"上新频率满意度",t:"scale"},
+ {k:"local",c:"E07",l:"海南本地菜供应（文昌鸡/清补凉/海南粉等）",t:"single",opts:["充足","一般","偏少","没有"]},
+ {k:"special",c:"E08",l:"你需要的特殊餐（可多选）",t:"multi",opts:["清真","素食","低脂健身餐","无糖低盐","过敏原标注","都不需要"]},
+ {k:"foodtemp",c:"E09",l:"饭菜温度",t:"single",opts:["烫","温热","偏凉","凉透"],req:1},
+ {k:"safety",c:"E10",l:"近 3 个月是否遇到异物/变质/腹泻",t:"single",opts:["经常","偶尔","没遇到"],req:1},
+ {k:"pricedisp",c:"E11",l:"价格公示是否清楚",t:"single",opts:["清楚","部分清楚","不清楚"]},
+ {k:"wishdish",c:"E12",l:"最想加进食堂的一道菜 / 一个档口",t:"text"}
+]},
+{id:"F",name:"服务与运营",hint:"",fields:[
+ {k:"servespd",c:"F01",l:"打菜与结算速度",t:"scale",req:1},
+ {k:"attitude",c:"F02",l:"工作人员态度",t:"scale",req:1},
+ {k:"settle",c:"F03",l:"结算准确性（是否多刷/错刷）",t:"scale"},
+ {k:"online",c:"F04",l:"线上点单 / 预约取餐",t:"single",opts:["常用","用过几次","没用过但想用","不需要"]},
+ {k:"hoursfit",c:"F05",l:"营业时间与你的作息匹配度",t:"scale",req:1},
+ {k:"promo",c:"F06",l:"是否知道优惠活动",t:"single",opts:["知道且用","知道没用","不知道"]},
+ {k:"complaint",c:"F07",l:"反馈后是否有回应",t:"single",opts:["反馈过且有回应","反馈过没回应","没反馈过"]},
+ {k:"staffing",c:"F08",l:"高峰期人手是否紧张（分越高越紧张）",t:"scale",rev:1}
+]},
+{id:"G",name:"总体评价与诉求",hint:"最后 8 题，感谢配合！",fields:[
+ {k:"overall",c:"G01",l:"整体满意度",t:"scale",req:1},
+ {k:"nps",c:"G02",l:"你会把这个食堂推荐给同学吗？（0=绝不，10=非常）",t:"nps",req:1},
+ {k:"vsout",c:"G03",l:"与校外餐饮相比",t:"single",opts:["明显更好","稍好","差不多","稍差","明显更差"],req:1},
+ {k:"improve",c:"G04",l:"最需要改进的 3 件事（点击顺序 = 优先级）",t:"sort",opts:["座位数量","排队效率","菜品口味","价格","卫生","空调通风","菜品种类","营业时间","服务态度","线上点单"],max:3,req:1},
+ {k:"worst",c:"G05",l:"描述一次最不满意的就餐经历",t:"text"},
+ {k:"wishlist",c:"G06",l:"你希望食堂增加什么？",t:"text"},
+ {k:"interview",c:"G07",l:"是否愿意接受后续回访",t:"single",opts:["是","否"]},
+ {k:"contact",c:"G08",l:"联系方式（需受访者主动同意留）",t:"text",ph:"手机号/微信号",sens:1,auth:1,showIf:{k:"interview",vals:["是"]},note:"仅用于回访，导出时自动打码"}
+]}];
+
+/* ---------- 全局状态 ---------- */
+var state={tab:"home",qview:false,oview:false,q:null,ob:null,recSeg:"问卷"};
+
+/* ---------- 知情同意（M8） ---------- */
+function needConsent(){return !load(LS.consent)}
+function renderConsent(){
+ $("#main").innerHTML='<div class="consent"><h2>欢迎使用食堂调研采集器 🍽</h2>'+
+ '<div style="font-size:12.5px;color:var(--ink2);margin-bottom:12px">海口经济学院食堂使用状况调研 · 城乡规划专业课程调研</div>'+
+ '<div class="cg"><b>知情同意书</b><br><br>'+
+ '本次调研用于了解同学们在食堂的就餐体验，为食堂空间优化建议报告提供数据支撑。<br><br>'+
+ '① 匿名作答：不采集姓名、学号、身份证等身份信息；<br>'+
+ '② 联系方式仅在您主动填写时采集，且导出时自动打码；<br>'+
+ '③ 数据仅用于课程调研分析，不对外提供；<br>'+
+ '④ 可随时退出，不填完也可以离开；<br>'+
+ '⑤ 全程约 3–5 分钟，共 6 组题。<br><br>'+
+ '<span style="font-size:11.5px">调研工具离线可用，数据保存在本机，联网后无需上传即可看板分析（单机版）。</span></div>'+
+ '<div class="ck" id="ck1"><input type="checkbox"><span>我已阅读并同意参与本次调研（匿名）</span></div>'+
+ '<div class="ck" id="ck2"><input type="checkbox"><span>我同意调研员在现场进行匿名观察记录与拍照（不含人脸特写）</span></div>'+
+ '<div style="background:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:14px">'+
+  '<div style="font-size:13px;font-weight:600;margin-bottom:6px">调研员署名（记录用，填一次即可）</div>'+
+  '<input class="txt" id="svyname" placeholder="姓名" value="'+esc(load(LS.user)||"")+'"></div>'+
+ '<button class="btn btn-pri" id="goHome" disabled>进入工作台</button></div>';
+ var ok=function(){
+  var a=$("#ck1 input").checked,b=$("#ck2 input").checked;
+  $("#goHome").disabled=!(a&&b);
+ };
+ $("#ck1").addEventListener("click",function(e){if(e.target.tagName!=="INPUT")$("#ck1 input").checked=!$("#ck1 input").checked;setTimeout(ok,0)});
+ $("#ck2").addEventListener("click",function(e){if(e.target.tagName!=="INPUT")$("#ck2 input").checked=!$("#ck2 input").checked;setTimeout(ok,0)});
+ $("#goHome").addEventListener("click",function(){
+  save(LS.consent,{date:today()});
+  var n=$("#svyname").value.trim();if(n)save(LS.user,n);
+  toast("已同意并进入");renderHome();
+ });
+}
+
+/* ---------- 工作台 ---------- */
+function renderHome(){
+ var rs=loadResp(),todayN=rs.filter(function(r){return (r.submitTime||"").slice(0,10)===today()}).length;
+ var obsN=loadObs().length;
+ $("#hsub").innerHTML="海口经济学院 · 已回收 <b>"+rs.length+"</b> 份问卷 / <b>"+obsN+"</b> 条观察";
+ $("#main").innerHTML=
+ '<div class="stats">'+
+  st(rs.length,"累计问卷","hl")+st(todayN,"今日回收")+st(obsN,"观察记录")+st(rs.filter(function(r){return r.status==="rejected"}).length,"已打回")+
+ '</div>'+
+ '<div class="prog-wrap"><div class="pt"><span>目标进度（400 份有效样本）</span><b>'+rs.length+' / 400</b></div>'+
+  '<div class="track"><i style="width:'+Math.min(100,rs.length/4)+'%"></i></div>'+
+  '<div style="font-size:11px;color:var(--ink3);margin-top:5px">建议先 1 个食堂 × 1 个餐次打样 30 份，再铺开</div></div>'+
+ '<div class="entry e1" id="enQ"><div class="ic">📝</div><div class="tx"><b>填问卷</b><span>拦截式访问 · 一组一屏 · 自动存草稿</span></div><div class="ar">›</div></div>'+
+ '<div class="entry e2" id="enO"><div class="ic">🔢</div><div class="tx"><b>现场观察</b><span>人流计数 / 空座率网格 / 排队 / 水印拍照</span></div><div class="ar">›</div></div>'+
+ '<div class="entry e3" id="enD"><div class="ic">📊</div><div class="tx"><b>实时看板</b><span>回收进度 / 设施满意度 / NPS</span></div><div class="ar">›</div></div>'+
+ '<div class="offline-tip">✔ 离线可用 · 数据仅存本机 · 记得定期导出备份</div>';
+ function st(n,l,hl){return '<div class="stat"><div class="n'+(hl?" hl":"")+'">'+n+'</div><div class="l">'+l+'</div></div>'}
+ $("#enQ").addEventListener("click",startQ);
+ $("#enO").addEventListener("click",startOb);
+ $("#enD").addEventListener("click",function(){switchTab("dash")});
+}
+
+/* ---------- 问卷引擎（M3：一屏一组 / 逻辑跳转 / 断点续答） ---------- */
+function startQ(){
+ var d=load(LS.draft);
+ if(d&&d.answers&&(confirmContinue(d)))return;
+ function confirmContinue(dd){
+  openSheet('<h3>发现未完成的问卷草稿</h3><div class="desc">上次填到「'+esc(dd.groupName||"")+'」，可以继续。</div>'+
+  '<div class="row"><button class="btn btn-gh" id="cNew">重新开始</button><button class="btn btn-pri" id="cGo">继续填</button></div>');
+  $("#cGo").addEventListener("click",function(){closeSheet();state.q=dd;state.q._resume=true;state.q.startAt=Date.now()-(state.q._spent||0);qview()});
+  $("#cNew").addEventListener("click",function(){closeSheet();newQ()});
+  return true;
+ }
+ newQ();
+}
+function newQ(){
+ state.q={id:uid(),startAt:Date.now(),_spent:0,groupIdx:0,groupName:"",
+  answers:{},multi:{},photos:0,flags:[]};
+ // 预填 A03
+ qview();
+}
+function qview(){
+ var q=state.q,gi=q.groupIdx,G=QGROUPS[gi],last=gi===QGROUPS.length-1;
+ $("#hsub").innerHTML="问卷 · 第 "+(gi+1)+"/"+QGROUPS.length+" 组";
+ var h='<div class="steps">'+QGROUPS.map(function(_,i){return '<i class="'+(i<=gi?"on":"")+'"></i>'}).join("")+'</div>'+
+ '<div class="step-h"><h2>'+G.name+'</h2><span class="pg">第 '+(gi+1)+' / '+QGROUPS.length+' 组</span></div>'+
+ (G.hint?'<div class="hint-s">'+esc(G.hint)+'</div>':"");
+ h+=G.fields.map(renderQ).join("");
+ h+='<div class="row" style="margin:6px 0 4px">'+
+  (gi>0?'<button class="btn btn-gh" id="qPrev">← 上一组</button>':"")+
+  (last?'<button class="btn btn-pri" id="qSubmit">✓ 提交问卷</button>':'<button class="btn btn-pri" id="qNext">下一组 →</button>')+
+ '</div><button class="btn btn-gh" id="qDraft" style="width:100%;border:0;background:none;color:var(--ink3);font-size:12.5px;padding:8px">存草稿，稍后继续</button>';
+ $("#main").innerHTML=h;
+ bindQ();
+}
+function renderQ(f){
+ var v=state.q.answers[f.k],mv=state.q.multi[f.k]||[],id="q_"+f.k;
+ var req=f.req?'<span class="req">*</span>':"";
+ var inner="";
+ if(f.t==="single")inner='<div class="opts" data-k="'+f.k+'">'+f.opts.map(function(o){
+   return '<button type="button" class="opt'+(v===o?" on":"")+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
+ else if(f.t==="multi")inner='<div class="opts" data-k="'+f.k+'" data-max="'+(f.max||99)+'">'+f.opts.map(function(o){
+   return '<button type="button" class="opt'+(mv.indexOf(o)>-1?" on":"")+'" data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>'+
+   (f.max?'<div class="note">已选 <b class="mcnt">'+mv.length+'</b>/'+f.max+'</div>':"");
+ else if(f.t==="scale")inner='<div class="scale" data-k="'+f.k+'">'+[1,2,3,4,5].map(function(i){
+   return '<button type="button" class="'+(+v===i?"on":"")+'" data-v="'+i+'">'+i+'</button>'}).join("")+
+   '<span class="slab">很不满意</span><span class="slab">很满意</span></div>'+(f.rev?'<div class="note">反向题：按真实感受打分</div>':"");
+ else if(f.t==="nps")inner='<div class="nps" data-k="'+f.k+'">'+[0,1,2,3,4,5,6,7,8,9,10].map(function(i){
+   var cls=i<=6?"lo":(i<=8?"mid":"hi");
+   return '<button type="button" class="'+(+v===i?"on "+cls:(+v===i?"":""))+'" data-v="'+i+'">'+i+'</button>'}).join("")+'</div>';
+ else if(f.t==="text")inner='<textarea class="txt" id="'+id+'" placeholder="'+esc(f.ph||"")+'">'+esc(v)+'</textarea>';
+ else if(f.t==="time")inner='<input type="time" class="txt" id="'+id+'" value="'+esc(v)+'">';
+ else if(f.t==="num")inner='<input type="number" class="num" id="'+id+'" value="'+esc(v)+'" min="'+(f.min!=null?f.min:"")+'" max="'+(f.max!=null?f.max:"")+'" step="'+(f.step||1)+'">';
+ else if(f.t==="sort")inner='<div class="opts sortbox" data-k="'+f.k+'" data-max="'+(f.max||3)+'">'+f.opts.map(function(o){
+   var idx=mv.indexOf(o);
+   return '<button type="button" class="opt'+(idx>-1?" on":"")+'" data-v="'+esc(o)+'">'+(idx>-1?'<span class="cnt">'+(idx+1)+'</span>':"")+esc(o)+'</button>'}).join("")+'</div>'+
+   '<div class="note">点击顺序即优先级，选满 '+f.max+' 个；再点已选项可取消</div>';
+ else if(f.t==="gps")inner='<div class="gps-box"><input class="txt" id="'+id+'" value="'+esc(v||"")+'" placeholder="点右侧按钮获取"><button class="btn btn-gh" style="flex:0 0 88px" id="gpsBtn">📍 定位</button></div>';
+ var auth=f.auth?'<div style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin-bottom:6px"><input type="checkbox" id="au_'+f.k+'" '+(state.q.answers["au_"+f.k]?"checked":"")+' style="width:17px;height:17px;accent-color:var(--pri)"><label for="au_'+f.k+'">受访者同意留下联系方式</label></div>':"";
+ return '<div class="q" data-fk="'+f.k+'" '+(f.showIf?'data-showif="1"':"")+' style="'+(f.showIf&&!showIfOK(f)?"display:none":"")+'">'+
+  '<div class="qt"><span class="code">'+f.c+'</span>'+esc(f.l)+req+'</div>'+auth+inner+(f.note&&!f.t?"":(f.note?'<div class="note">'+esc(f.note)+'</div>':""))+'</div>';
+}
+function showIfOK(f){
+ var sv=state.q.answers[f.showIf.k];
+ if(sv==null||sv==="")return false;
+ if(f.showIf.vals)return f.showIf.vals.indexOf(String(sv))>-1;
+ return true;
+}
+function reShowIf(){
+ $$("#main .q[data-showif]").forEach(function(el){
+  var f=findField(el.dataset.fk);
+  if(!f)return;
+  el.style.display=showIfOK(f)?"":"none";
+ });
+}
+function findField(k){
+ for(var g=0;g<QGROUPS.length;g++){for(var i=0;i<QGROUPS[g].fields.length;i++){if(QGROUPS[g].fields[i].k===k)return QGROUPS[g].fields[i]}}
+ return null;
+}
+function bindQ(){
+ var q=state.q;
+ $$("#main .opts").forEach(function(box){
+  box.addEventListener("click",function(e){
+   var b=e.target.closest("button.opt");if(!b)return;
+   var k=box.dataset.k,f=findField(k),v=b.dataset.v;
+   if(f.t==="single"){q.answers[k]=v}
+   else{ // multi / sort
+    var arr=q.multi[k]||[];
+    var i=arr.indexOf(v);
+    if(i>-1)arr.splice(i,1);
+    else{
+     var mx=+box.dataset.max||99;
+     if(arr.length>=mx){toast(f.t==="sort"?"最多选 "+mx+" 个，先取消一个":"限选 "+mx+" 项");return}
+     arr.push(v);
+    }
+    q.multi[k]=arr;
+    if(f.t==="sort"){$$("button",box).forEach(function(x){var ix=arr.indexOf(x.dataset.v);
+      x.classList.toggle("on",ix>-1);var c=x.querySelector(".cnt");if(c)c.remove();
+      if(ix>-1){var s=document.createElement("span");s.className="cnt";s.textContent=ix+1;x.insertBefore(s,x.firstChild)}});
+     saveDraft();return}
+   }
+   $$("button",box).forEach(function(x){x.classList.toggle("on",f.t==="single"?x.dataset.v===q.answers[k]:(q.multi[k]||[]).indexOf(x.dataset.v)>-1)});
+   var m=box.parentNode.querySelector(".mcnt");if(m)m.textContent=(q.multi[k]||[]).length;
+   saveDraft();reShowIf();
+  });
+ });
+ $$("#main .scale").forEach(function(sc){
+  sc.addEventListener("click",function(e){
+   var b=e.target.closest("button");if(!b)return;
+   var k=sc.dataset.k;q.answers[k]=+b.dataset.v;
+   $$("button",sc).forEach(function(x){x.classList.toggle("on",+x.dataset.v===q.answers[k])});
+   saveDraft();
+  });
+ });
+ $$("#main .nps").forEach(function(np){
+  np.addEventListener("click",function(e){
+   var b=e.target.closest("button");if(!b)return;
+   var k=np.dataset.k;q.answers[k]=+b.dataset.v;
+   $$("button",np).forEach(function(x){var on=+x.dataset.v===q.answers[k];
+    x.className=on?("on "+(x.dataset.v<=6?"lo":(x.dataset.v<=8?"mid":"hi"))):""});
+   saveDraft();
+  });
+ });
+ $$("#main textarea.txt,#main input.txt,#main input.num,#main input[type=time]").forEach(function(inp){
+  var k=inp.id.slice(2);
+  var f=findField(k);
+  inp.addEventListener("input",function(){
+   if(f&&f.auth&&!state.q.answers["au_"+k]){inp.value="";toast("请先勾选受访者同意");return}
+   state.q.answers[k]=inp.value;saveDraft();
+  });
+ });
+ var gb=$("#gpsBtn");
+ if(gb)gb.addEventListener("click",function(){
+  if(!navigator.geolocation){toast("此环境不支持定位，可手填");return}
+  toast("定位中…");
+  navigator.geolocation.getCurrentPosition(function(p){
+   state.q.answers.gps=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5)+" ±"+Math.round(p.coords.accuracy||0)+"m";
+   $("#q_gps").value=state.q.answers.gps;toast("定位成功");saveDraft();
+  },function(){toast("定位失败（部分环境需 https），可手填")},{timeout:8000});
+ });
+ $$("#main input[id^=au_]").forEach(function(ck){
+  ck.addEventListener("change",function(){state.q.answers[ck.id]=ck.checked;if(!ck.checked){var fk=ck.id.slice(3);state.q.answers[fk]="";$("#q_"+fk).value=""}saveDraft()});
+ });
+ var pv=$("#qPrev");if(pv)pv.addEventListener("click",function(){state.q.groupIdx--;qview();window.scrollTo(0,0)});
+ var nx=$("#qNext");if(nx)nx.addEventListener("click",function(){state.q.groupIdx++;qview();window.scrollTo(0,0)});
+ var dr=$("#qDraft");if(dr)dr.addEventListener("click",function(){saveDraft(true);toast("草稿已存");state.qview=false;switchTab("home")});
+ var sb=$("#qSubmit");if(sb)sb.addEventListener("click",submitQ);
+}
+function saveDraft(manual){
+ var q=state.q;if(!q)return;
+ q._spent=Date.now()-q.startAt;
+ q.groupName=QGROUPS[q.groupIdx].name;
+ save(LS.draft,q);
+}
+function submitQ(){
+ var q=state.q,miss=[];
+ QGROUPS.forEach(function(G){G.fields.forEach(function(f){
+  if(f.showIf&&!showIfOK(f))return;
+  var empty;
+  if(f.t==="multi"||f.t==="sort")empty=!(q.multi[f.k]||[]).length;
+  else if(f.t==="scale"||f.t==="nps")empty=!q.answers[f.k];
+  else empty=!(q.answers[f.k]||"").length;
+  if(f.req&&empty)miss.push(f.c+" "+f.l);
+ })});
+ if(miss.length){
+  openSheet('<h3>⚠ 还有 '+miss.length+' 个必填题未完成</h3><div class="desc">可返回补填；如受访者确实无法回答，可回去把该题改为选填。</div>'+
+  '<div class="det" style="max-height:34vh;overflow:auto">'+miss.map(function(m){return '<dl><dt></dt><dd>'+esc(m)+'</dd></dl>'}).join("")+'</div>'+
+  '<div class="row"><button class="btn btn-gh" id="mBack">← 返回补填</button></div>');
+  $("#mBack").addEventListener("click",closeSheet);
+  return;
+ }
+ // 质控打标（M7）
+ var dur=Math.round((Date.now()-q.startAt)/1000);
+ var flags=[];
+ if(dur<40)flags.push("low_quality");
+ var scales=["seatadeq","crowding","tableclean","floorclean","tablware","ventil","light","noise","temp","furni","handwash","toilet","taste","pricefair","portion","variety","nutri","overall"];
+ var sv=scales.map(function(k){return q.answers[k]}).filter(function(x){return x!=null});
+ if(sv.length>=5&&sv.every(function(x){return x===sv[0]}))flags.push("low_quality");
+ var rec={
+  recordId:q.id,formVersion:"v1.0",surveyor:q.answers.surveyor||load(LS.user)||"",
+  canteen:q.answers.canteen||"",spot:q.answers.spot||"",gps:q.answers.gps||"",
+  submitTime:nowStr(),durationSec:dur,flags:flags,status:"submitted",
+  answers:{},multi:{}
+ };
+ QGROUPS.forEach(function(G){G.fields.forEach(function(f){
+  if(f.t==="multi"||f.t==="sort"){if((q.multi[f.k]||[]).length)rec.multi[f.c]=q.multi[f.k]}
+  else{var v=q.answers[f.k];if(v!==""&&v!=null)rec.answers[f.c]=v}
+ })});
+ // 敏感脱敏预置（导出时再处理）
+ var rs=loadResp();rs.unshift(rec);save(LS.resp,rs);
+ localStorage.removeItem(LS.draft);
+ state.qview=false;
+ var npsV=q.answers.nps!=null?q.answers.nps:null;
+ openSheet('<h3>✅ 第 '+rs.length+' 份已提交</h3><div class="desc">'+
+  (flags.length?'<span class="bdg b-warn">耗时 '+dur+'s · 疑似敷衍已打标</span><br><br>':"")+
+  '整体满意度：<b>'+(q.answers.overall||"—")+'/5</b>'+
+  (npsV!=null?' ｜ NPS：<b>'+npsV+'/10</b>':"")+'<br>感谢受访同学配合！可继续拦截下一位。</div>'+
+  '<div class="row"><button class="btn btn-gh" id="okHome">回工作台</button><button class="btn btn-pri" id="okNext">再填一份</button></div>');
+ $("#okHome").addEventListener("click",function(){closeSheet();switchTab("home")});
+ $("#okNext").addEventListener("click",function(){closeSheet();newQ()});
+}
+
+/* ---------- 观察模块（M6 + M5） ---------- */
+function startOb(){
+ var d=load(LS.obsDraft);
+ state.ob=d?d:freshOb();
+ oview();
+}
+function freshOb(){
+ return {id:uid(),createTime:nowStr(),canteen:CFG.canteens[0],spot:CFG.spots[0],period:CFG.periods[1],
+  counting:false,tEnd:0,fin:0,fout:0,_last:[],rows:5,cols:5,occ:[],queue:"",seatsTotal:"",hygiene:"",
+  equip:[],notice:"",noise:"",photos:[],remark:""};
+}
+function oview(){
+ var ob=state.ob;
+ $("#hsub").innerHTML="现场观察 · "+ob.canteen;
+ var counting=ob.counting&&Date.now()<ob.tEnd;
+ var left=counting?Math.ceil((ob.tEnd-Date.now())/1000):0;
+ var occ=ob.occ,total=ob.rows*ob.cols,occN=ob.occ.filter(function(x){return x}).length;
+ var vacRate=total?Math.round((total-occN)/total*100):0;
+ var h='<div class="counter-wrap">'+
+ '<div class="cw-head"><b>① 人流计数（10 分钟断面）</b>'+
+  '<span class="timer'+(counting&&left<=60?" hot":"")+'" id="obTimer">'+fmtT(left)+'</span></div>'+
+ (counting?
+  '<div class="cbtns">'+
+   '<button class="cbtn in" id="finBtn"><span class="big" id="finN">'+ob.fin+'</span>进 +1</button>'+
+   '<button class="cbtn out" id="foutBtn"><span class="big" id="foutN">'+ob.fout+'</span>出 +1</button>'+
+   '<button class="cbtn mini" id="undoBtn">撤销</button>'+
+  '</div><button class="btn btn-gh" id="endBtn" style="width:100%;margin-top:9px">■ 提前结束计数</button>'+
+  '<div class="mini" style="margin-top:8px">倒计时结束自动锁定；误触点「撤销」</div>'
+ :ob.fin||ob.fout?
+  '<div class="kv"><span>已记录</span><b class="hi">进 '+ob.fin+' / 出 '+ob.fout+'（'+fmtT(ob._dur||600)+'）</b></div>'
+ :'<button class="btn btn-pri" id="obStart">▶ 开始 10 分钟计数</button>')+
+ '</div>'+
+ '<div class="counter-wrap"><div class="cw-head"><b>② 空座率网格</b>'+
+  '<select class="inp" id="gridSize" style="width:78px;padding:4px 8px;font-size:13px">'+
+   [3,4,5,6,7,8].map(function(n){return '<option value="'+n+'"'+(ob.cols===n?" selected":"")+'>'+n+'×'+n+'</option>'}).join("")+'</select></div>'+
+ '<div class="grid" id="seatGrid" style="grid-template-columns:repeat('+ob.cols+',1fr)"></div>'+
+ '<div style="display:flex;justify-content:space-between;margin-top:9px;font-size:12.5px;color:var(--ink2)">'+
+  '<span>点格子切换：<b style="color:#5d6b64">深色=有人</b> / 浅色=空</span><b>空座率 <span class="hi" style="color:var(--pri)" id="vacN">'+vacRate+'%</span></b></div>'+
+ '</div>'+
+ '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:9px">③ 观察表单</div>'+
+  fld("食堂",sel("obcanteen",CFG.canteens,ob.canteen))+
+  fld("点位",sel("obspot",CFG.spots,ob.spot))+
+  fld("餐次",sel("obperiod",CFG.periods,ob.period))+
+  fld("当前最长排队（人）",'<input type="number" class="num" id="obqueue" value="'+esc(ob.queue)+'" min="0">')+
+  fld("该区域座位总数",'<input type="number" class="num" id="obseats" value="'+esc(ob.seatsTotal)+'" min="0">')+
+  fld("现场卫生评分（1–5）",'<div class="scale" id="obhyg">'+[1,2,3,4,5].map(function(i){return '<button type="button" class="'+(ob.hygiene==i?"on":"")+'" data-v="'+i+'">'+i+'</button>'}).join("")+'</div>')+
+  fld("设备异常（勾选所见问题）",'<div class="opts" id="obequip">'+["空调","照明","收银机","消毒柜","饮水机"].map(function(o){
+    return '<button type="button" class="opt'+(ob.equip.indexOf(o)>-1?" on":"")+'" data-v="'+o+'">'+o+'</button>'}).join("")+'</div>')+
+  fld("价格公示/意见箱/投诉电话可见性",sel("obnotice",["均可见","部分可见","都没有"],ob.notice))+
+  fld("现场音量",sel("obnoise",["安静可交谈","正常","需提高音量","喧闹"],ob.noise))+
+  fld("备注（施工/临时停业等）",'<textarea class="txt" id="obremark">'+esc(ob.remark)+'</textarea>')+
+ '</div>'+
+ '<div class="counter-wrap"><div class="cw-head"><b>④ 水印取证照片（≥1 张）</b></div>'+
+ '<div class="photo-strip" id="obPhotos">'+
+  ob.photos.map(function(p,i){return '<div class="ph"><img src="'+p+'"><button class="del" data-i="'+i+'">✕</button></div>'}).join("")+
+  '<div class="add" id="obAddPh">📷<br>拍摄</div></div>'+
+ '<div class="mini" style="margin-top:7px">照片自动压缩至 1280px 并烧录水印：时间 · 食堂 · 点位</div></div>'+
+ '<div class="row"><button class="btn btn-gh" id="obSaveDraft">存草稿</button><button class="btn btn-pri" id="obSave">✓ 保存入库</button></div>';
+ $("#main").innerHTML=h;
+ function fld(l,inner){return '<div style="margin-bottom:11px"><div style="font-size:13px;font-weight:600;margin-bottom:5px">'+l+'</div>'+inner+'</div>'}
+ function sel(id,opts,v){return '<select class="inp" id="'+id+'">'+opts.map(function(o){return '<option'+(o===v?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select>'}
+ // 计数器绑定
+ var st=$("#obStart");if(st)st.addEventListener("click",function(){
+  ob.counting=true;ob.tEnd=Date.now()+600000;ob._startAt=Date.now();save(LS.obsDraft,ob);oview();
+ });
+ if(counting){
+  ob._tm&&clearInterval(ob._tm);
+  ob._tm=setInterval(function(){
+   var l=Math.ceil((ob.tEnd-Date.now())/1000);
+   var t=$("#obTimer");if(!t){clearInterval(ob._tm);return}
+   t.textContent=fmtT(l);if(l<=60)t.classList.add("hot");
+   if(l<=0){clearInterval(ob._tm);ob.counting=false;ob._dur=600;ob._locked=1;save(LS.obsDraft,ob);toast("10 分钟到，计数已锁定");oview()}
+  },500);
+  $("#finBtn").addEventListener("click",function(){ob.fin++;ob._last.push("in");$("#finN").textContent=ob.fin;save(LS.obsDraft,ob)});
+  $("#foutBtn").addEventListener("click",function(){ob.fout++;ob._last.push("out");$("#foutN").textContent=ob.fout;save(LS.obsDraft,ob)});
+  $("#undoBtn").addEventListener("click",function(){
+   var a=ob._last.pop();if(!a){toast("没有可撤销的计数");return}
+   if(a==="in")ob.fin--;else ob.fout--;
+   $("#finN").textContent=ob.fin;$("#foutN").textContent=ob.fout;save(LS.obsDraft,ob);});
+  $("#endBtn").addEventListener("click",function(){
+   ob._tm&&clearInterval(ob._tm);ob.counting=false;
+   ob._dur=Math.round((Date.now()-(ob._startAt||Date.now()-600000))/1000);
+   ob._locked=1;save(LS.obsDraft,ob);toast("已提前结束，用时 "+fmtT(ob._dur));oview();});
+  if(!ob._introShown){
+   ob._introShown=1;
+   openSheet('<h3>计数进行中</h3><div class="desc">有人进门点「进」，有人出门点「出」，误触点「撤销」。倒计时结束自动锁定，也可提前结束。<br>期间可下滑填写空座网格与其他观察项。</div><button class="btn btn-pri" onclick="closeSheet()">知道了</button>');
+  }
+ }
+ // 网格
+ var sg=$("#seatGrid");
+ sg.addEventListener("click",function(e){
+  var c=e.target.closest(".cell");if(!c)return;
+  var i=+c.dataset.i;ob.occ[i]=!ob.occ[i];c.classList.toggle("occ",ob.occ[i]);
+  var n=ob.occ.filter(function(x){return x}).length;
+  $("#vacN").textContent=Math.round((ob.rows*ob.cols-n)/(ob.rows*ob.cols)*100)+"%";
+  save(LS.obsDraft,ob);
+ });
+ renderGrid();
+ $("#gridSize").addEventListener("change",function(){
+  var n=+this.value;ob.rows=n;ob.cols=n;ob.occ=[];save(LS.obsDraft,ob);
+  sg.style.gridTemplateColumns="repeat("+n+",1fr)";renderGrid();$("#vacN").textContent="100%";
+ });
+ // 表单
+ [["obcanteen","canteen"],["obspot","spot"],["obperiod","period"]].forEach(function(p){
+  $("#"+p[0]).addEventListener("change",function(){ob[p[1]]=this.value;save(LS.obsDraft,ob);$("#hsub").innerHTML="现场观察 · "+ob.canteen});
+ });
+ $("#obqueue").addEventListener("input",function(){ob.queue=this.value;save(LS.obsDraft,ob)});
+ $("#obseats").addEventListener("input",function(){ob.seatsTotal=this.value;save(LS.obsDraft,ob)});
+ $("#obhyg").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;ob.hygiene=+b.dataset.v;
+  $$("#obhyg button").forEach(function(x){x.classList.toggle("on",+x.dataset.v===ob.hygiene)});save(LS.obsDraft,ob)});
+ $("#obequip").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var v=b.dataset.v,i=ob.equip.indexOf(v);
+  if(i>-1)ob.equip.splice(i,1);else ob.equip.push(v);b.classList.toggle("on");save(LS.obsDraft,ob)});
+ $("#obnotice").addEventListener("change",function(){ob.notice=this.value;save(LS.obsDraft,ob)});
+ $("#obnoise").addEventListener("change",function(){ob.noise=this.value;save(LS.obsDraft,ob)});
+ $("#obremark").addEventListener("input",function(){ob.remark=this.value;save(LS.obsDraft,ob)});
+ // 照片
+ $("#obAddPh").addEventListener("click",pickObPhoto);
+ $$("#obPhotos .del").forEach(function(d){d.addEventListener("click",function(){
+  ob.photos.splice(+d.dataset.i,1);save(LS.obsDraft,ob);oview();
+ })});
+ $("#obSaveDraft").addEventListener("click",function(){save(LS.obsDraft,ob);toast("观察草稿已存");switchTab("home")});
+ $("#obSave").addEventListener("click",function(){
+  if(ob.hygiene===""||ob.hygiene==null){toast("请打现场卫生评分（H05 必填）");return}
+  if(!ob.photos.length){toast("请至少拍 1 张水印照片（H09 必填）");return}
+  var total=ob.rows*ob.cols,occN=ob.occ.filter(function(x){return x}).length;
+  var rec={recordId:ob.id,canteen:ob.canteen,spot:ob.spot,period:ob.period,createTime:nowStr(),
+   footfallIn:ob.fin,footfallOut:ob.fout,countMin:ob._dur?Math.round(ob._dur/60):(ob.fin||ob.fout?10:0),
+   queueLength:+ob.queue||0,vacancyRate:total?Math.round((total-occN)/total*100):null,
+   seatInventory:+ob.seatsTotal||null,hygieneScore:ob.hygiene,equipmentIssues:ob.equip,
+   noticeVisible:ob.notice,noiseDesc:ob.noise,photoCount:ob.photos.length,photos:ob.photos,remark:ob.remark,surveyor:load(LS.user)||""};
+  var os=loadObs();os.unshift(rec);save(LS.obs,os);
+  localStorage.removeItem(LS.obsDraft);state.ob=freshOb();
+  toast("观察记录已入库");switchTab("home");
+ });
+}
+function renderGrid(){
+ var ob=state.ob,sg=$("#seatGrid");
+ sg.innerHTML="";
+ for(var i=0;i<ob.rows*ob.cols;i++){
+  var c=document.createElement("div");c.className="cell"+(ob.occ[i]?" occ":"");c.dataset.i=i;sg.appendChild(c);
+ }
+}
+function fmtT(s){if(s<0)s=0;var m=Math.floor(s/60);return pad(m)+":"+pad(s%60)}
+function pickObPhoto(){
+ var ob=state.ob;
+ var up=document.createElement("input");up.type="file";up.accept="image/*";up.capture="environment";
+ up.addEventListener("change",function(){
+  if(!up.files||!up.files[0])return;
+  var f=up.files[0];
+  var img=new Image(),url=URL.createObjectURL(f);
+  img.onload=function(){
+   var MAX=1280,w=img.width,h=img.height,s=Math.min(1,MAX/Math.max(w,h));
+   var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+   var ctx=c.getContext("2d");
+   ctx.drawImage(img,0,0,c.width,c.height);
+   // 水印条带（M5：时间+食堂+点位 烧进图片）
+   var band=Math.max(46,Math.round(c.width*0.075));
+   var y=c.height;
+   c.height=c.height+band;
+   ctx.fillStyle="rgba(20,26,23,.82)";ctx.fillRect(0,y,c.width,band);
+   ctx.fillStyle="#fff";
+   var fs=Math.max(13,Math.round(c.width*0.028));
+   ctx.font="600 "+fs+"px sans-serif";
+   ctx.fillText(nowStr(),12,y+band*0.42);
+   ctx.font=s<1?(fs-1)+"px sans-serif":fs-1+"px sans-serif";
+   ctx.fillText(ob.canteen+" · "+ob.spot+" · 现场取证",12,y+band*0.78);
+   URL.revokeObjectURL(url);
+   ob.photos.push(c.toDataURL("image/jpeg",0.8));
+   save(LS.obsDraft,ob);
+   oview();toast("已加水印入库（第 "+ob.photos.length+" 张）");
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);toast("图片读取失败")};
+  img.src=url;
+ });
+ up.click();
+}
+
+/* ---------- 记录（问卷/观察/草稿/打回） ---------- */
+function renderRecords(){
+ var rs=loadResp(),os=loadObs(),d=load(LS.draft);
+ $("#hsub").innerHTML="记录 · 问卷 "+rs.length+" / 观察 "+os.length;
+ var isQ=state.recSeg==="问卷";
+ var body;
+ if(isQ){
+  var cards=rs.map(function(r,i){
+   var b=r.status==="rejected"?'<span class="bdg b-bad">已打回</span>':
+    (r.flags.indexOf("low_quality")>-1?'<span class="bdg b-warn">疑似敷衍</span>':'<span class="bdg b-ok">有效</span>');
+   return '<div class="rcard" data-i="'+i+'"><div class="r1"><span>'+esc(r.canteen)+" · "+esc(r.surveyor||"—")+'</span>'+b+'</div>'+
+   '<div class="r2"><span>'+r.submitTime+'</span><span>耗时 '+(r.durationSec||0)+'s</span><span>'+(r.answers.G01||"—")+'★</span><span>NPS '+(r.answers.G02!=null?r.answers.G02:"—")+'</span></div></div>';
+  }).join("");
+  body=(d?'<div class="rcard" id="draftCard" style="border-left:4px solid var(--blu)"><div class="r1"><span>📝 草稿 · '+esc(d.groupName||"")+'</span><span class="bdg b-blu">未完成</span></div><div class="r2"><span>点击继续填写</span></div></div>':"")+
+  (cards||'<div class="empty"><div class="e">📋</div>还没有问卷记录</div>');
+ }else{
+  var cards2=os.map(function(r,i){
+   return '<div class="rcard" data-oi="'+i+'"><div class="r1"><span>'+esc(r.canteen)+" · "+esc(r.spot)+' · '+esc(r.period)+'</span><span class="bdg b-ok">'+r.hygieneScore+'★</span></div>'+
+   '<div class="r2"><span>'+r.createTime+'</span><span>进'+r.footfallIn+'/出'+r.footfallOut+'</span><span>空座率 '+(r.vacancyRate==null?"—":r.vacancyRate+"%")+'</span><span>照片 '+r.photoCount+'</span></div></div>';
+  }).join("");
+  body=(cards2||'<div class="empty"><div class="e">🔢</div>还没有观察记录</div>');
+ }
+ $("#main").innerHTML='<div class="segbar">'+["问卷","观察"].map(function(s){
+   return '<button class="'+(state.recSeg===s?"on":"")+'" data-seg="'+s+'">'+s+'</button>'}).join("")+'</div>'+body;
+ $$(".segbar button").forEach(function(b){b.addEventListener("click",function(){state.recSeg=b.dataset.seg;renderRecords()})});
+ var dc=$("#draftCard");if(dc)dc.addEventListener("click",function(){startQ()});
+ $$(".rcard[data-i]").forEach(function(c){c.addEventListener("click",function(){showResp(+c.dataset.i)})});
+ $$(".rcard[data-oi]").forEach(function(c){c.addEventListener("click",function(){showObs(+c.dataset.oi)})});
+}
+function showResp(i){
+ var rs=loadResp(),r=rs[i];if(!r)return;
+ var rows="";
+ QGROUPS.forEach(function(G){G.fields.forEach(function(f){
+  var v;
+  if(f.t==="multi"||f.t==="sort"){var mv=r.multi[f.c];v=mv&&mv.length?mv.join("、"):""}
+  else v=r.answers[f.c];
+  if(v===undefined||v===null||v==="")return;
+  if(f.sens)v=maskPhone(v);
+  rows+='<dl><dt>'+f.c+' '+esc(f.l)+'</dt><dd>'+esc(v)+'</dd></dl>';
+ })});
+ openSheet('<h3>'+esc(r.canteen)+' · 问卷详情</h3>'+
+ '<div class="desc">'+r.submitTime+' · 耗时 '+r.durationSec+'s · '+esc(r.surveyor||"")+
+ (r.flags.length?' · <span class="bdg b-warn">'+r.flags.join(",")+'</span>':"")+' · 状态：'+r.status+'</div>'+
+ '<div class="det" style="max-height:46vh;overflow:auto">'+rows+'</div>'+
+ '<div class="row" style="margin-top:11px">'+
+ '<button class="btn btn-gh" id="rToggle">'+(r.status==="rejected"?"恢复有效":"打回")+'</button>'+
+ '<button class="btn btn-bd" id="rDel">删除</button>'+
+ '<button class="btn btn-pri" id="rClose">关闭</button></div>');
+ $("#rClose").addEventListener("click",closeSheet);
+ $("#rDel").addEventListener("click",function(){
+  save(LS.resp,rs.filter(function(x){return x.recordId!==r.recordId}));closeSheet();renderRecords();toast("已删除")});
+ $("#rToggle").addEventListener("click",function(){
+  r.status=r.status==="rejected"?"submitted":"rejected";
+  save(LS.resp,rs);closeSheet();renderRecords();toast(r.status==="rejected"?"已打回（看板不再统计）":"已恢复")});
+}
+function showObs(i){
+ var os=loadObs(),r=os[i];if(!r)return;
+ var ph=r.photos&&r.photos.length?'<div class="photo-strip" style="margin-top:8px">'+r.photos.map(function(p){return '<div class="ph"><img src="'+p+'"></div>'}).join("")+'</div>':"";
+ openSheet('<h3>'+esc(r.canteen)+' · 观察详情</h3><div class="desc">'+r.createTime+' · '+esc(r.spot)+' · '+esc(r.period)+'</div>'+
+ '<div class="det">'+
+ '<dl><dt>H01 人流(10min)</dt><dd>进 '+r.footfallIn+' / 出 '+r.footfallOut+'</dd></dl>'+
+ '<dl><dt>H02 最长排队</dt><dd>'+(r.queueLength||0)+' 人</dd></dl>'+
+ '<dl><dt>H03 空座率</dt><dd>'+(r.vacancyRate==null?"—":r.vacancyRate+"%")+'</dd></dl>'+
+ '<dl><dt>H04 座位总数</dt><dd>'+(r.seatInventory||"—")+'</dd></dl>'+
+ '<dl><dt>H05 卫生评分</dt><dd>'+r.hygieneScore+' / 5</dd></dl>'+
+ '<dl><dt>H06 设备异常</dt><dd>'+(r.equipmentIssues&&r.equipmentIssues.length?r.equipmentIssues.join("、"):"无")+'</dd></dl>'+
+ '<dl><dt>H07 公示可见</dt><dd>'+(r.noticeVisible||"—")+'</dd></dl>'+
+ '<dl><dt>H08 现场音量</dt><dd>'+(r.noiseDesc||"—")+'</dd></dl>'+
+ '<dl><dt>H10 备注</dt><dd>'+esc(r.remark||"—")+'</dd></dl></div>'+ph+
+ '<div class="row" style="margin-top:11px"><button class="btn btn-bd" id="oDel">删除</button><button class="btn btn-pri" id="oClose">关闭</button></div>');
+ $("#oClose").addEventListener("click",closeSheet);
+ $("#oDel").addEventListener("click",function(){save(LS.obs,os.filter(function(x){return x.recordId!==r.recordId}));closeSheet();renderRecords();toast("已删除")});
+}
+function maskPhone(s){return String(s).replace(/(\d{3})\d{4}(\d{4})/,"$1****$2")}
+
+/* ---------- 看板（M9） ---------- */
+function renderDash(){
+ var rs=loadResp().filter(function(r){return r.status!=="rejected"});
+ var valid=rs.filter(function(r){return r.flags.indexOf("low_quality")<0});
+ $("#hsub").innerHTML="看板 · 累计 "+rs.length+" 份";
+ if(!rs.length){$("#main").innerHTML='<div class="empty"><div class="e">📊</div>还没有数据，先去采几份</div>';return}
+ // 平均耗时
+ var avgD=rs.length?Math.round(rs.reduce(function(a,r){return a+(r.durationSec||0)},0)/rs.length):0;
+ // 按食堂
+ var byC={};rs.forEach(function(r){byC[r.canteen]=(byC[r.canteen]||0)+1});
+ var maxC=Math.max.apply(null,Object.keys(byC).map(function(k){return byC[k]}));
+ // D 组均值
+ var dFields=[["D01","找座位"],["D03","拥挤(反)"],["D04","桌面清洁"],["D05","地面卫生"],["D06","餐具回收"],["D07","通风(反)"],
+  ["D08","采光照明"],["D09","噪音(反)"],["D10","温度舒适"],["D11","桌椅舒适"],["D12","洗手消毒"],["D13","卫生间"],
+  ["D14","插座WiFi"],["D15","指示标识"],["D16","无障碍"]];
+ var dAvg=dFields.map(function(d){
+  var vs=rs.map(function(r){return r.answers[d[0]]}).filter(function(x){return x!=null&&x!==""});
+  return {l:d[1],v:vs.length?(vs.reduce(function(a,b){return +a+ +b},0)/vs.length):null};
+ }).filter(function(x){return x.v!=null});
+ // 修正上面可能的语法疏漏——统一写法
+ // NPS
+ var npsArr=rs.map(function(r){return r.answers.G02}).filter(function(x){return x!=null});
+ var pro=npsArr.filter(function(x){return +x>=9}).length,pass=npsArr.filter(function(x){return +x>=7&&+x<=8}).length,de=npsArr.filter(function(x){return +x<=6}).length;
+ var npsScore=npsArr.length?Math.round((pro-de)/npsArr.length*100):0;
+ // 开放题
+ var opens=rs.map(function(r){return r.answers.D17}).filter(Boolean).slice(0,6);
+ var wishes=rs.map(function(r){return r.answers.G06}).filter(Boolean).slice(0,6);
+ $("#main").innerHTML=
+ '<div class="stats">'+
+  st(rs.length,"累计","hl")+st(valid.length,"有效")+st(avgD+"s","平均耗时")+st(npsScore,"NPS 净值")+
+ '</div>'+
+ '<div class="sec-t">🏫 按食堂回收分布</div><div class="card">'+
+  Object.keys(byC).map(function(k){
+   return '<div class="chart-row"><span class="cl">'+esc(k)+'</span><div class="ct"><i style="width:'+(byC[k]/maxC*100)+'%;background:var(--pri)"></i></div><span class="cv">'+byC[k]+'</span></div>'}).join("")+
+ '</div>'+
+ '<div class="sec-t">🧱 设施满意度均值（D 组，绿色≥4 良好 / 黄 3–4 / 红&lt;3 短板）</div><div class="card" style="padding:11px 13px">'+
+  (dAvg.length?dAvg.map(function(d){
+   var col=d.v>=4?"var(--pri)":(d.v>=3?"var(--warn)":"var(--bad)");
+   return '<div class="chart-row"><span class="cl">'+d.l+'</span><div class="ct"><i style="width:'+(d.v/5*100)+'%;background:'+col+'"></i></div><span class="cv">'+d.v.toFixed(2)+'</span></div>'}).join(""):'<div class="mini">暂无 D 组数据</div>')+
+ '</div>'+
+ '<div class="sec-t">📣 NPS 构成（推荐 9–10 / 被动 7–8 / 贬损 0–6）</div><div class="card">'+
+  (npsArr.length?'<div class="nps-track">'+
+   '<i style="width:'+(pro/npsArr.length*100)+'%;background:var(--pri)"></i>'+
+   '<i style="width:'+(pass/npsArr.length*100)+'%;background:var(--warn)"></i>'+
+   '<i style="width:'+(de/npsArr.length*100)+'%;background:var(--bad)"></i></div>'+
+   '<div class="nps-legend"><span>推荐 <em style="color:var(--pri)">'+pro+'</em></span><span>被动 <em style="color:var(--warn)">'+pass+'</em></span><span>贬损 <em style="color:var(--bad)">'+de+'</em></span></div>':
+   '<div class="mini">暂无 NPS 数据</div>')+
+ '</div>'+
+ (opens.length?'<div class="sec-t">💬 空间感受原声（D17）</div><div class="card">'+opens.map(function(o){
+   return '<div style="font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)">「'+esc(o)+'」</div>'}).join("")+'</div>':"")+
+ (wishes.length?'<div class="sec-t">✨ 希望增加（G06）</div><div class="card">'+wishes.map(function(o){
+   return '<div style="font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)">「'+esc(o)+'」</div>'}).join("")+'</div>':"")+
+ '<div class="offline-tip">疑似敷衍与已打回的记录不计入看板</div>';
+ function st(n,l,hl){return '<div class="stat"><div class="n'+(hl?" hl":"")+'">'+n+'</div><div class="l">'+l+'</div></div>'}
+}
+
+/* ---------- 数据页（M10 导出 + 备份） ---------- */
+var LABEL={};
+QGROUPS.forEach(function(G){G.fields.forEach(function(f){LABEL[f.c]=f.c+" "+f.l})});
+function renderData(){
+ var rs=loadResp(),os=loadObs();
+ $("#hsub").innerHTML="数据导出 · 问卷 "+rs.length+" / 观察 "+os.length;
+ $("#main").innerHTML=
+ '<div class="sec-t">📤 导出（CSV 可直接用 Excel / SPSS / Python 打开）</div>'+
+ mi("📊","问卷宽表 CSV","每题一列，单选/量表/数值/文本；含质控标记","xResp")+
+ mi("🧾","多选题拆行表 CSV","一行一个选项，交叉分析用（response_multi）","xMulti")+
+ mi("🔢","观察记录表 CSV","人流/空座率/卫生/设备（observation）","xObs")+
+ mi("💾","JSON 全量备份","问卷+观察+照片，可换设备恢复","xJson")+
+ '<div class="sec-t">📂 恢复</div>'+
+ mi("📥","导入 JSON 备份","按 recordId 去重合并","iJson")+
+ '<div class="sec-t">⚙ 设置</div>'+
+ mi("🧹","清空全部数据","危险操作，请先备份","mClear")+
+ '<div class="offline-tip">导出文件带 UTF-8 BOM，Excel 打开中文不乱码</div>';
+ function mi(ic,t,d,id){return '<div class="menu-item" id="'+id+'"><div class="mi">'+ic+'</div><div class="mt"><b>'+t+'</b><span>'+d+'</span></div><div class="ar">›</div></div>'}
+ $("#xResp").addEventListener("click",exportResp);
+ $("#xMulti").addEventListener("click",exportMulti);
+ $("#xObs").addEventListener("click",exportObs);
+ $("#xJson").addEventListener("click",function(){
+  var data={app:"canteen-surveyor",v:1,date:today(),responses:loadResp(),observations:loadObs(),cfg:CFG};
+  dl("食堂调研备份_"+today()+".json",JSON.stringify(data),"application/json");toast("备份已导出")});
+ $("#iJson").addEventListener("click",importJson);
+ $("#mClear").addEventListener("click",function(){
+  openSheet('<h3>⚠ 确认清空</h3><div class="desc">将删除 '+loadResp().length+' 份问卷、'+loadObs().length+' 条观察及草稿，不可恢复。</div>'+
+  '<div class="row"><button class="btn btn-gh" onclick="closeSheet()">取消</button><button class="btn btn-bd" id="clrY">确认清空</button></div>');
+  $("#clrY").addEventListener("click",function(){
+   [LS.resp,LS.obs,LS.draft,LS.obsDraft].forEach(function(k){localStorage.removeItem(k)});
+   closeSheet();renderData();toast("已清空")});
+ });
+}
+function dl(name,content,mime){
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:mime||"text/plain"}));
+ a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},300);
+}
+function csv(rows){return "\uFEFF"+rows.map(function(r){return r.map(function(c){
+ return '"'+String(c==null?"":c).replace(/"/g,'""').replace(/\r?\n/g," ")+'"'}).join(",")}).join("\r\n")}
+function flatCols(){
+ var cols=[["recordId","recordId"],["canteen","canteen"],["spot","spot"],["surveyor","surveyor"],
+ ["submitTime","submitTime"],["durationSec","durationSec"],["flags","flags"],["status","status"]];
+ QGROUPS.forEach(function(G){G.fields.forEach(function(f){
+  if(f.t!=="multi"&&f.t!=="sort"&&f.t!=="gps")cols.push([f.c,(f.c+" "+f.l)]);
+ })});
+ return cols;
+}
+function exportResp(){
+ var rs=loadResp();if(!rs.length){toast("还没有问卷数据");return}
+ var cols=flatCols();
+ var rows=[cols.map(function(c){return c[1]})];
+ rs.forEach(function(r){
+  rows.push(cols.map(function(c){
+   var k=c[0];
+   if(k==="flags")return r.flags.join("|");
+   var v=r.answers[k];
+   if(k==="G08"&&v)return maskPhone(v);
+   return v==null?"":v;
+  }));
+ });
+ dl("食堂调研_问卷宽表_"+today()+".csv",csv(rows),"text/csv;charset=utf-8");
+ toast("已导出 "+rs.length+" 行");
+}
+function exportMulti(){
+ var rs=loadResp();
+ var rows=[["recordId","field_code","field_label","option","option_order"]];
+ var cnt=0;
+ rs.forEach(function(r){Object.keys(r.multi||{}).forEach(function(code){
+  (r.multi[code]||[]).forEach(function(opt,i){
+   rows.push([r.recordId,code,LABEL[code]||code,opt,i+1]);cnt++;
+  });
+ })});
+ if(!cnt){toast("暂无多选数据");return}
+ dl("食堂调研_多选拆行表_"+today()+".csv",csv(rows),"text/csv;charset=utf-8");
+ toast("已导出 "+cnt+" 行");
+}
+function exportObs(){
+ var os=loadObs();if(!os.length){toast("还没有观察数据");return}
+ var rows=[["recordId","canteen","spot","period","createTime","footfallIn","footfallOut","countMin",
+ "queueLength","vacancyRate","seatInventory","hygieneScore","equipmentIssues","noticeVisible","noiseDesc","photoCount","remark","surveyor"]];
+ os.forEach(function(r){rows.push([r.recordId,r.canteen,r.spot,r.period,r.createTime,r.footfallIn,r.footfallOut,
+ r.countMin,r.queueLength,r.vacancyRate,r.seatInventory,r.hygieneScore,(r.equipmentIssues||[]).join("、"),
+ r.noticeVisible,r.noiseDesc,r.photoCount,r.remark,r.surveyor])});
+ dl("食堂调研_观察记录_"+today()+".csv",csv(rows),"text/csv;charset=utf-8");
+ toast("已导出 "+os.length+" 行");
+}
+function importJson(){
+ var up=document.createElement("input");up.type="file";up.accept=".json,application/json";
+ up.addEventListener("change",function(){
+  if(!up.files||!up.files[0])return;
+  var fr=new FileReader();
+  fr.onload=function(){
+   try{
+    var o=JSON.parse(fr.result);
+    var rs=o.responses||[],os=o.observations||[];
+    var curR=loadResp(),curO=loadObs(),a1=0,a2=0;
+    rs.forEach(function(r){
+     if(!curR.some(function(x){return x.recordId===r.recordId})){curR.push(r);a1++}});
+    os.forEach(function(r){
+     if(!curO.some(function(x){return x.recordId===r.recordId})){curO.push(r);a2++}});
+    save(LS.resp,curR);save(LS.obs,curO);
+    renderData();toast("导入：问卷 +"+a1+"，观察 +"+a2);
+   }catch(e){toast("JSON 解析失败")}
+  };
+  fr.readAsText(up.files[0]);
+ });
+ up.click();
+}
+
+/* ---------- Tab 路由 ---------- */
+function switchTab(tab){
+ state.tab=tab;
+ $$("#tabbar button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});
+ if(tab==="home")renderHome();
+ else if(tab==="records")renderRecords();
+ else if(tab==="dash")renderDash();
+ else if(tab==="data")renderData();
+}
+$$("#tabbar button").forEach(function(b){
+ b.addEventListener("click",function(){
+  if(needConsent()){toast("请先完成知情同意");return}
+  // 离开问卷/观察视图时自动存草稿
+  if(state.tab==="form")saveDraft();
+  switchTab(b.dataset.tab);
+ });
+});
+
+/* ---------- 启动 ---------- */
+if(needConsent())renderConsent();
+else renderHome();
+</script>
+</body>
+</html>

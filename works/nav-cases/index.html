@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html data-page-node-id="Qd6tO2Vd95w43AOhbeTh02" lang="zh-CN">
+<head data-page-node-id="qNRRHbvCQpBgZjUjQMaa42">
+<script data-page-node-id="M3ERTwZcafhqkszmCEDM5J" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="ggjOjbbb8UPSfSUuctefaV" charset="UTF-8">
+<meta data-page-node-id="bDSe6boexxzFPGqQUHLI7Q" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="3AERV4vhhVWqMHCbxJSYFG" data-pnid-children="Vr0J7Lk2IiwaZimKfX7l9y">三维校园 / 大场景 · 案例与开源项目导航</title>
+<style data-page-node-id="e2KjZOvfzMDcybZE3qTu3w" data-pnid-children="vwu8GuhxrcjfKyl0vUp2oD">
+  :root{
+    --bg:#f7f5f1;
+    --card:#ffffff;
+    --ink:#1f2328;
+    --ink-2:#5a6068;
+    --ink-3:#8b9099;
+    --line:#e6e1d9;
+    --accent:#c2562b;
+    --accent-soft:#fbf0ea;
+    --teal:#1f6f6b;
+    --teal-soft:#e9f2f1;
+    --ok:#2f8a5f;
+    --warn:#b8862b;
+    --shadow:0 1px 2px rgba(31,35,40,.04),0 6px 18px rgba(31,35,40,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 32px 96px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:44px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.18em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:5px 12px;border-radius:4px;margin-bottom:18px;
+  }
+  h1{font-size:34px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  h1 span{color:var(--ink-3);font-weight:400}
+  .lede{margin-top:14px;color:var(--ink-2);font-size:15px;max-width:760px}
+  .stats{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .stat small{color:var(--ink-3);font-size:12px;letter-spacing:.06em}
+
+  /* ---------- section ---------- */
+  section{margin-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .sec-no{font-size:12px;color:var(--ink-3);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .sec-note{color:var(--ink-3);font-size:13px;margin-bottom:22px}
+
+  /* ---------- card grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px 18px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;transition:.18s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(31,35,40,.05),0 14px 30px rgba(31,35,40,.08);border-color:#d8d1c6}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card h3{font-size:16px;font-weight:650;line-height:1.45}
+  .badge{
+    flex:none;font-size:11px;line-height:1;padding:5px 8px;border-radius:20px;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+  }
+  .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .b-ok{background:#eef7f1;color:var(--ok)}
+  .b-mid{background:#fdf6e7;color:var(--warn)}
+  .b-code{background:#f1f2f4;color:var(--ink-2)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+  .tag{
+    font-size:11px;color:var(--teal);background:var(--teal-soft);
+    padding:3px 8px;border-radius:4px;letter-spacing:.02em;
+  }
+  .why{font-size:13.5px;color:var(--ink-2);flex:1}
+  .why b{color:var(--ink);font-weight:600}
+  .go{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    font-size:13px;color:var(--accent);text-decoration:none;font-weight:600;
+    border-bottom:1px solid transparent;transition:.15s;align-self:flex-start;
+  }
+  .go:hover{border-bottom-color:var(--accent)}
+  .go::after{content:"↗";font-size:12px}
+
+  /* ---------- list rows (开源清单) ---------- */
+  .rows{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .row{
+    display:grid;grid-template-columns:minmax(190px,1.1fr) minmax(120px,.8fr) 1.9fr;
+    gap:20px;padding:15px 22px;border-bottom:1px solid var(--line);
+    align-items:baseline;text-decoration:none;color:inherit;transition:background .14s;
+  }
+  .row:last-child{border-bottom:none}
+  .row:hover{background:#fbfaf8}
+  .row .name{font-size:14px;font-weight:620}
+  .row .name small{display:block;color:var(--ink-3);font-weight:400;font-size:11.5px;letter-spacing:.02em}
+  .row .cat{font-size:11.5px;color:var(--teal);background:var(--teal-soft);padding:3px 8px;border-radius:4px;justify-self:start;white-space:nowrap}
+  .row .desc{font-size:13px;color:var(--ink-2)}
+  .row .desc em{font-style:normal;color:var(--accent);font-weight:600}
+
+  /* ---------- route compare ---------- */
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .route{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .route::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+  .r1::before{background:var(--teal)}
+  .r2::before{background:var(--accent)}
+  .r3::before{background:var(--warn)}
+  .route h4{font-size:15px;font-weight:680;margin-bottom:4px}
+  .route .least{font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;margin-bottom:14px}
+  .route ul{list-style:none;font-size:13px;color:var(--ink-2)}
+  .route li{padding:5px 0;border-bottom:1px dashed #efece5;display:flex;gap:8px}
+  .route li:last-child{border-bottom:none}
+  .route li span{flex:none;color:var(--ink-3);font-size:12px;min-width:52px}
+  .route .verdict{margin-top:14px;font-size:12.5px;color:var(--ink);background:#faf8f4;border-radius:6px;padding:9px 11px;line-height:1.6}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;line-height:1.9}
+  footer b{color:var(--ink-2);font-weight:600}
+
+  @media (max-width:820px){
+    .wrap{padding:36px 18px 64px}
+    h1{font-size:26px}
+    .grid{grid-template-columns:1fr}
+    .routes{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:6px;padding:14px 18px}
+  }
+</style>
+</head>
+<body data-page-node-id="gmQ1sylw9zQbhcCxDOIwr2">
+<div data-page-node-id="jc99Ok7wjY7bZFI5FOiJAm" class="wrap">
+
+  <header data-page-node-id="Kfwe9SxICucew0HJtL7Agg">
+    <div data-page-node-id="y93L3dDcB7sNozur2bHOKy" class="kicker"><!--pnid:E7cr7z6KzvX9yR54XukVCW-->CASE INDEX · 2026.11</div>
+    <h1 data-page-node-id="i1Odvru6nUgEhC0FqKdGrb"><!--pnid:8679nuIchtTy4RI7ytH87H-->三维校园 / 大场景<br data-page-node-id="jg8POWerObtdJ49QW0GyZQ"><span data-page-node-id="VaVXUlAR7VEfkDyxomJt9S"><!--pnid:EFNoaU3oIRPTowJlLmO95r-->能打开的案例 + 能抄的开源项目</span></h1>
+    <p data-page-node-id="PPNzXXtZcfHEhbuHQGiHY1" class="lede"><!--pnid:nE94rohN4ZI2SLk7T4hqWc-->
+      全部链接现场核过一遍。标「可直连」的直接点开；标「需代理」的是 GitHub Pages / Cloudflare Workers / 境外服务，
+      国内直连时通时断——但仓库代码照样能 clone，本地跑起来完全没问题。
+    </p>
+    <div data-page-node-id="lWBsoaNXd3JmVJjN1NK1xn" class="stats">
+      <div data-page-node-id="RoZpK2Gk9RNwxOfQO6J5Lz" class="stat"><b data-page-node-id="POubxDIjP2T73YReR0gH09" id="s1"><!--pnid:NuHXvUIUfaiT6Y5vNdHHA2-->9</b><small data-page-node-id="5I4as1Qdr954brPPiBh1yO"><!--pnid:2GaH8N71ht3wf5uZivYe50-->校园三维案例</small></div>
+      <div data-page-node-id="gFBK7LMqTYnzq0PlzfepQq" class="stat"><b data-page-node-id="wBHGDB9lbP8Ki2bINVYPDg"><!--pnid:SxOOGcpGikmr9DgH1BJi96-->10</b><small data-page-node-id="vvPFvHKvDxbU8tTC7OgcQp"><!--pnid:GO16DdbQQDsRyC3zKKvTMx-->城市级大场景</small></div>
+      <div data-page-node-id="SZvZs6Hyt5UrHFZtQSX5OF" class="stat"><b data-page-node-id="OZnNWVYgGKBwwcTQmDFqoJ"><!--pnid:a6RIwNWFfDpo1r26RfM23a-->22</b><small data-page-node-id="8PSee2NtVAco4hEujW7411"><!--pnid:RolSmczIhFpzQSlni3qCXo-->开源仓库</small></div>
+      <div data-page-node-id="ub3t1e2JPSj66IwfGFsWrL" class="stat"><b data-page-node-id="FFIHqHTmV3pV6XwX1aNK9c"><!--pnid:LrAkZZJ526PTcvYZI6xgEn-->3</b><small data-page-node-id="pU9Mo3TRgHng5ApZvivkqK"><!--pnid:mWgRDmA8WSCQ17uJfEULl9-->技术路线</small></div>
+    </div>
+  </header>
+
+  <!--pnid:yilpwDwmOI1XsOwAzZEzpM--><!-- ================= 1 ================= -->
+  <section data-page-node-id="dtjIwAzJany5XPwtOqnCIK">
+    <div data-page-node-id="TT0iNcPs6m9rhj63oJNYKm" class="sec-head"><span data-page-node-id="tlTzIr4sRwRLXTB1hR5l8J" class="sec-no"><!--pnid:e4K8dA2DrOnhMcJamg1C4g-->01</span><h2 data-page-node-id="qZvKYXvvP7zMNmJ3udmCdU"><!--pnid:37DVnru6wfuX51yEau53ai-->校园三维 · 能直接打开</h2></div>
+    <p data-page-node-id="keyI4Smwban83PfAps9smM" class="sec-note"><!--pnid:rbanRFXj3mMseHw90yu7kk-->按「离你需求最近」排序。前三个是学生 / 个人作品，代码短、结构清楚，最适合拿来改。</p>
+
+    <div data-page-node-id="V9j3HHfZADR2zpzHcdbU8A" class="grid">
+
+      <div data-page-node-id="eC7PLdVQxfMNQvyepabHwQ" class="card">
+        <div data-page-node-id="ff1MtzWrjAZZ1XS5PUk5np" class="card-top">
+          <h3 data-page-node-id="DeDDJ6mcAV4sKXcfN7u9U6"><!--pnid:KQrFitOj6gdovTJb7M3J77-->广西大学三维校园地图</h3>
+          <span data-page-node-id="1edMZKvhI8MdNCP1xXQ5dj" class="badge b-ok"><!--pnid:eQffGBbExkBdRxEfcnO2Rp-->可直连</span>
+        </div>
+        <div data-page-node-id="tYKGbw1hCe5qf32hnzDVbc" class="stack"><span data-page-node-id="VqJ7M9Ffg1oRDe4IkNOGYS" class="tag"><!--pnid:4iDKaXtHKDV4ZixHhAqdce-->Three.js</span><span data-page-node-id="RvCL9wUFhZFTgWgmLALSJE" class="tag"><!--pnid:mwd6sG7yCI46YeoWYgX8U7-->React</span><span data-page-node-id="ugdl709SMYbluVSBBYNV1B" class="tag"><!--pnid:dK8TLKJpiKTJOQ9tvwroB2-->Blender</span><span data-page-node-id="0ZW8zJbM7LaQMHzrKeiSYW" class="tag"><!--pnid:X8pODAmDLD9lNRJsUu1FKb-->OSM</span><span data-page-node-id="QNxk92jr7YsCPSQ6loxkM7" class="tag"><!--pnid:S4H6b5ZexG0T8oGq0HMuJi-->MIT</span></div>
+        <p data-page-node-id="PyZVJ5GVRB9mRiyrLcFKb9" class="why"><!--pnid:Nm6Mz1Bnk67LgirpoNPPcD-->目前最值得对标的一个。<b data-page-node-id="mW2PEGOP7S9wKV7KwSmesF"><!--pnid:6XC5lHUDYmzzeFQFc9aQCT-->底图用 OSM 建筑轮廓，重点楼（图书馆、南门、体育馆）在 Blender 里单独精模</b><!--pnid:ULkeDqq5aJs11QQyzUbrwa-->，其余走简化体块——这正是校园项目最经济的做法。还有清晨/白天/黄昏/夜晚四套光照、视角链接分享、导出带 OSM 署名的 PNG。</p>
+        <a data-page-node-id="jaV0YrecTqXVsXmrU5SP2V" class="go" href="https://wcqqq1214.github.io/gxu-campus-3d/" rel="noopener" target="_blank"><!--pnid:P1pzdLlKFkNu9RAsimBqHB-->在线游览</a>
+      </div>
+
+      <div data-page-node-id="ybgJ4Dk7us6pFiD88YRI4D" class="card">
+        <div data-page-node-id="naZFKW5nOxFc3oFSALr7V6" class="card-top">
+          <h3 data-page-node-id="xJMWJJkb0eP8o3rJjwQbuU"><!--pnid:yjA0obN0i4z3lBkO09M2hQ-->广工漫游 · 大学城校园地图</h3>
+          <span data-page-node-id="C8xpOo8qz69labxG6EVgQ6" class="badge b-mid"><!--pnid:HambCPVhfnEVQQg3yMM2OY-->需代理</span>
+        </div>
+        <div data-page-node-id="ZpWOhMspZBivV1z6oi6r7u" class="stack"><span data-page-node-id="8yyq13TKXSlIyZG69YyFtT" class="tag"><!--pnid:RmfBdAUCunCxE3iXjJG7LT-->Three.js</span><span data-page-node-id="4gAyfUUWMGXr2GGH3wu69r" class="tag"><!--pnid:gsgSffwh4vS2SSm9Hs2ioL-->参数化建模</span><span data-page-node-id="2T7GaeY3LSCnFNIFal2oGj" class="tag"><!--pnid:TtNug8r2JVsCYJ50ZGCyjU-->本地服务</span></div>
+        <p data-page-node-id="Cp0So8y9No0XzWnmXNQ3Cb" class="why"><!--pnid:yRPwHZvMNS6bXZuxQXQoaO-->96 个地点、教学区/生活东区/生活西区完整路网。<b data-page-node-id="8vM86WCq4ToXQaMSmf0mVZ"><!--pnid:RE0dULCq2kwUM4b9hAoKre-->建筑是"一套函数生成一类楼"</b><!--pnid:C0T2XgB8aweP5MkegcIUSM-->——改参数就换一栋，不用一栋栋建。还有双击 .cmd 启动本地服务的思路，交付给老师演示很省事。</p>
+        <a data-page-node-id="tTleTHPSBJDQOfXeT1WHRP" class="go" href="https://github.com/Xuezhenggdut/gdut-campus-atlas" rel="noopener" target="_blank"><!--pnid:JLduJr1JlNSuCVCOrzxq3R-->GitHub 仓库</a>
+      </div>
+
+      <div data-page-node-id="Td68UZZkB1psHpNqzkhTHs" class="card">
+        <div data-page-node-id="FbqXg6ElBmoYXSFfLNCF5L" class="card-top">
+          <h3 data-page-node-id="OERWoO6ONq7NsDTnwXkVwU"><!--pnid:XQr6EEIKv179JYpZQVwjx8-->校园 3D 数据大屏（单文件）</h3>
+          <span data-page-node-id="6Qs4zsAlwOE2gwRXwBKexA" class="badge b-mid"><!--pnid:HZEUz4W1Lrhe3oBPG7NJte-->时通时断</span>
+        </div>
+        <div data-page-node-id="xeD9lNOpKJxUCNkIJvmpSi" class="stack"><span data-page-node-id="PkKVEYqsOzOgu1vzqNjgKk" class="tag"><!--pnid:ydPFYWwJUGh7Yg1s5L0TJl-->Three.js</span><span data-page-node-id="CkvUvdBKGIffUtrndKzZMQ" class="tag"><!--pnid:7EsBVrGfLzCzQSr79w30fA-->单文件</span><span data-page-node-id="vqA32A4w7l5E0ztgihUzKC" class="tag"><!--pnid:60e7kwAx3ipHC5rEV8o8Zy-->图表叠加</span><span data-page-node-id="l9hDX8HYJq5b8tmGhNvacw" class="tag"><!--pnid:sJLRbeGXPYY2n4iEzxZqjB-->MIT</span></div>
+        <p data-page-node-id="Qxsi0e5gJDFYahBgcUblL4" class="why"><!--pnid:J8cbdkk3cDrIKSKm156EV6-->一个 index.html，零构建、双击就开。等距俯瞰视角 + 左侧毛玻璃图表浮层（折线/柱状/环形），<b data-page-node-id="qPG0UdZQLdLp8oHousjRQL"><!--pnid:1iiLMRuPNJq2EMaO1Ofu24-->昼夜切换、日照滑块、自动巡航、悬停显示楼名</b><!--pnid:l8j0GBqvyiqEJloovcHW4d-->。整场没有一张外部贴图，全靠 Canvas 现画——汇报演示零网络风险。</p>
+        <a data-page-node-id="9s0JyLD8URW10LTVdXkkOS" class="go" href="https://fanhuayishiy.github.io/ai-demo/campus-3d-dashboard/" rel="noopener" target="_blank"><!--pnid:4kfYVkEzOfo9ItGsNksDsP-->在线预览</a>
+      </div>
+
+      <div data-page-node-id="G6zlCLLDIfVAYTSpzmISKB" class="card">
+        <div data-page-node-id="3YCVyf5cFdbzCrUAG8DfdQ" class="card-top">
+          <h3 data-page-node-id="KkIf4WtoXJJpP6upfM9T98"><!--pnid:47MpbSrEzHuDTCqhMAOUlp-->Uludag University 校园漫游</h3>
+          <span data-page-node-id="k5lOoo6ENxXTNAe1LPQ4YF" class="badge b-code"><!--pnid:Wjm2jCBW4lYymsWE2RHo3l-->看仓库</span>
+        </div>
+        <div data-page-node-id="uXrWeiUfq8jFcnPY0dDlTu" class="stack"><span data-page-node-id="rhz8v24XaKT6tTPo6ZnM3D" class="tag"><!--pnid:8dCem0cZn2TGoa7ExuQAKP-->Three.js</span><span data-page-node-id="7gRrl24R5glHQLu4woVvHV" class="tag"><!--pnid:8T06mH35pToVaBKYRi3zNV-->第一人称</span><span data-page-node-id="YDzO2KKL8H1nzUAu8659oT" class="tag"><!--pnid:lcdCGpRcZnIr1CmX39ZUya-->地形生成</span><span data-page-node-id="4zOZolmZshX64zvjk8QYWW" class="tag"><!--pnid:NfZoKA3hMnEceQKPLpY5XS-->MIT</span></div>
+        <p data-page-node-id="9IusdseAlvR9r9DBnLnn41" class="why"><!--pnid:IPgDkwrpBQEGjDktAW39HL-->41KB 单个 HTML，走位 + 惯性与摩擦、远山用 5 层 fBm 噪声生成地形。<b data-page-node-id="VCoP8I4ZxVGpIZ26KDencL"><!--pnid:DpP6D3BgWHdgMJ9L6Y1gHB-->最值得抄的是"把远景地形一起做进同一构图"</b><!--pnid:iHDsU9vNieLoO6JyQGiEUv-->——校园不再是孤岛，背后有山有雾，画面立刻高级。还有 700 棵树 4 个 draw call 的实例化写法。</p>
+        <a data-page-node-id="HuWDVFBKqvFJzJIt0Ev6d1" class="go" href="https://github.com/umutseve4/uludag-campus-tour-webgl" rel="noopener" target="_blank"><!--pnid:N4rw2RamQvNdz4SvwMdAA9-->GitHub 仓库</a>
+      </div>
+
+      <div data-page-node-id="rlr9Ob92oHILFr1DzLUI8m" class="card">
+        <div data-page-node-id="nl2WOej46MDHUyvpFjItsS" class="card-top">
+          <h3 data-page-node-id="eqkl10p6YNQanEjpFZNIFx"><!--pnid:6rDZmh5KCp3AehbyBOPL4z-->大连理工大学「3D 校园」</h3>
+          <span data-page-node-id="dVvim0aTsap6blzlrRMFnt" class="badge b-ok"><!--pnid:k2VRijeYNJSxZ7J3mObx7J-->可直连</span>
+        </div>
+        <div data-page-node-id="VnfNJUQIi2VmD4wBVYkcRK" class="stack"><span data-page-node-id="2bBFfwPxXy93GpiGGYwucK" class="tag"><!--pnid:k4DWwi4w71zeBSWmEOrmsv-->B/S 架构</span><span data-page-node-id="RCB6JUbo3XNkGxFVx4ajoh" class="tag"><!--pnid:4Zbu7EEQAsnqDRjcfVjbgx-->3D GIS</span><span data-page-node-id="oA75Mw9QRwcuSIMWi8szfO" class="tag"><!--pnid:IV2KEeYl3HeIBl0ATv7QjG-->国内高校落地</span></div>
+        <p data-page-node-id="tri5z9VFBq3LQ9QcdRdJFv" class="why"><!--pnid:dIB279CVQqoaXXgZK0FMTB-->2016 年上线的国内老牌案例，一校两地三区。<b data-page-node-id="di2Jf6mxroei42JaAzVFMs"><!--pnid:rE8C6r81cY4otoTh5r0WLZ-->三维/二维/卫星三图切换、建筑悬停高亮、模糊搜索 + 起点终点路径导航</b><!--pnid:613H2IDdhvNi5ga2gEXsN4-->。功能清单可以直接当你的需求清单用。</p>
+        <a data-page-node-id="XY7VgnKntjIEJKvuVOHCd6" class="go" href="http://map.dlut.edu.cn/" rel="noopener" target="_blank"><!--pnid:SuR9JVHPASJb28lbYDNAtZ-->打开看看</a>
+      </div>
+
+      <div data-page-node-id="yUxqcXitpH1gfblbsQPhvX" class="card">
+        <div data-page-node-id="TCadIBT4XRgNKIuNEClNWz" class="card-top">
+          <h3 data-page-node-id="uGNSBIldr8u8K2pemjh2Y1"><!--pnid:qd3GvEyciNBEdhMbneUK0k-->超维新视界（咸阳师范 · 省级大创）</h3>
+          <span data-page-node-id="32dwwShf7m6FRAmQ0ers5h" class="badge b-code"><!--pnid:boi8UOWB0SEwxvQJumDmuG-->看仓库</span>
+        </div>
+        <div data-page-node-id="2EgjPwzCufmeawnvUJAjma" class="stack"><span data-page-node-id="GkOM4u7NgU0J8gH2VfJ0Uu" class="tag"><!--pnid:0HmvEJsumFTZGFap6moxyH-->Three.js 全景</span><span data-page-node-id="vXQLhCUsF6KBJoGbzULfCg" class="tag"><!--pnid:g1DPTHKblsJv94tv2i6s24-->SpringBoot</span><span data-page-node-id="p7azJtqgQok5QLIu57yw93" class="tag"><!--pnid:SQlmxAHlEWgkc8qIMOpk36-->RAG 问答</span><span data-page-node-id="B16MXNyLzWHdJw7kpTyzrY" class="tag"><!--pnid:vMtw2fywhIE30TH8sNbQRi-->MIT</span></div>
+        <p data-page-node-id="gJ60wcq8u8dXT7V1v9MAPD" class="why"><!--pnid:39IiCMEsvyy4ZFQQb5QnbP-->本科大创做到发论文（《价值工程》2026 年第 4 期）。<b data-page-node-id="P16tGG18jLabFYMgm7eGBG"><!--pnid:Z8AeAQ17UiiOH2T9XfkOmP-->关键决策：放弃三维重建，改用实拍全景球 + 标签跳转 + 行进视频过渡</b><!--pnid:AvkgnFRIQuf3iI18EViWaz-->，成本低一个数量级，4 核 4G 服务器扛得住。你如果有无人机/手机素材，这条路最现实。</p>
+        <a data-page-node-id="seHmJ2pthOfOzfsdc8lGvg" class="go" href="https://github.com/xs2580/hyper-vision-campus" rel="noopener" target="_blank"><!--pnid:GDF8H7J3d8YBoJkdCBja2i-->GitHub 仓库</a>
+      </div>
+
+      <div data-page-node-id="frk5MQd8NT6KsHr9xwLGu1" class="card">
+        <div data-page-node-id="V2m76nJzrebrH5B7YUxcaw" class="card-top">
+          <h3 data-page-node-id="4GMuTgH5vFBgusFRXtvfgF"><!--pnid:HCYzhemMBdv9NUMRgkZjeB-->高校三维校园商业案例集</h3>
+          <span data-page-node-id="mOIxgCbvh70uQsUwZt5hqn" class="badge b-ok"><!--pnid:3fbD8eEyjhRq3MKwKoDJbq-->可直连</span>
+        </div>
+        <div data-page-node-id="jCsCEXaazCbOUIeIzFPdCP" class="stack"><span data-page-node-id="VoB5kDozhrGYQpBStscBK2" class="tag"><!--pnid:oNn0z4uf7nzkiUcuHnX5Ma-->清华</span><span data-page-node-id="cVPjjcaqHzk4ZoAM1t7XOZ" class="tag"><!--pnid:MwQvqsKPQxBUIFH6h7oeQc-->中科大</span><span data-page-node-id="ktLiYZiZEuMIzKcC6np66W" class="tag"><!--pnid:5AVyZlmElJwUfwo3yGoYNu-->哈工大</span><span data-page-node-id="uq86k22SjVltCzuifBQ0PP" class="tag"><!--pnid:JJTc0pzdjCWjMiEOZ4hZIB-->同济</span><span data-page-node-id="YJYdU6YTRzAYPhusVmUw7n" class="tag"><!--pnid:0BkT65IVF1Czl89BvIBVjS-->南航</span></div>
+        <p data-page-node-id="op12h0ZdAJW6Y4wQuGFLJy" class="why"><!--pnid:iqNaDUiVFI15ZVrN5YheE7-->迅邦科技的产品线，把国内高校三维校园的<b data-page-node-id="byRA1YUKmNIH6oXuWkOLtY"><!--pnid:5DlYJQhqjdpVC6srqTDHCJ-->功能标配</b><!--pnid:2N3fVkUUlstclG5YcwjEUv-->列全了：校园一张图、迎新导引、停车导览、楼宇运营、能源与消防专题。<b data-page-node-id="8Em1UqRwqadA20K7Zyg6KU"><!--pnid:8iIaOMH6MIscUrWhZO9V7q-->看功能别抄实现</b><!--pnid:twBqdZofui0q76kAU85BLu-->——它是闭源的，但对写方案文本、画功能架构图极有用。</p>
+        <a data-page-node-id="C5dADERpH1ETOrXUSwOXcn" class="go" href="https://www.you800.com/" rel="noopener" target="_blank"><!--pnid:45lM8beLX0sAaQuAm5HxB4-->案例页</a>
+      </div>
+
+      <div data-page-node-id="sxg9pYZWb11EEyEdXVkHnr" class="card">
+        <div data-page-node-id="Sn59Tszj9p7Wst3C5pd7n1" class="card-top">
+          <h3 data-page-node-id="8qpqXxWa5DKxJ8wK4wMAYa"><!--pnid:HPXSQ0ZTicufEYB1Wxx68y-->燕山大学 3D Map（720 全景）</h3>
+          <span data-page-node-id="baIFPwQlTvtIfPYSOOa7Sz" class="badge b-ok"><!--pnid:E2djvaP6jT2YYoGNmkScQY-->可直连</span>
+        </div>
+        <div data-page-node-id="6SBviz9cCUTPoqT1Jw80LQ" class="stack"><span data-page-node-id="PLk0MRM9Gs3ZEkvRR1HAxq" class="tag"><!--pnid:rpaUQjE5qXiObdNZDmOKJJ-->720yun</span><span data-page-node-id="24J3r8GLDyaH41dzCTqZQm" class="tag"><!--pnid:FMOfY8okbL1JyQ8aEqbVUi-->全景漫游</span></div>
+        <p data-page-node-id="n9i1hWELq188hsPVxIe7mT" class="why"><!--pnid:0O4NckVpEfnXJnCNgHnU2v-->直接用了 720yun 的「中国高校全景漫游」方案。<b data-page-node-id="5sYqAaKZCGsyt18UodssgC"><!--pnid:SoAKGF17NApR2E6PaEpeR2-->说明一件事：全景方案在国内高校已经是成熟商品</b><!--pnid:3bC14Vir3ARn9sTAURYsys-->，一个人两天能出成品，适合先做出来占位、再慢慢升级成体块模型。</p>
+        <a data-page-node-id="jKFFVpBhNN4Sf0B4IAQMoY" class="go" href="https://ysu.cucas.cn/3d_map" rel="noopener" target="_blank"><!--pnid:aJz22B1c75mwbmYmfFgb66-->打开看看</a>
+      </div>
+
+      <div data-page-node-id="mhUK8AqpvomZkIAYRJUCm6" class="card">
+        <div data-page-node-id="wP1H9tIYagOFNpMV5DTIEZ" class="card-top">
+          <h3 data-page-node-id="YtWUXwwVluzag0F78RSYAl"><!--pnid:kfB54bccUCre4Ahy4Xfp8O-->Google Photorealistic 3D Tiles</h3>
+          <span data-page-node-id="WTRWrejgwZHSmROT885qqZ" class="badge b-mid"><!--pnid:0tffA6FTfNgRoIMqsYP5Tu-->仅作参考</span>
+        </div>
+        <div data-page-node-id="yogaHuFbqhBbBFCQffPDFF" class="stack"><span data-page-node-id="IuY3OPW9zhhZaE6OtnOg0m" class="tag"><!--pnid:hBsp9Hf0JFOAcxVSw551GC-->实景三维</span><span data-page-node-id="UWmajSIIZNm5VK8YukJP9B" class="tag"><!--pnid:9T2EPOhnbX0FE64Mp2cJyC-->效果天花板</span></div>
+        <p data-page-node-id="7bx4S8RGEbsLViEz9RmNMR" class="why"><!--pnid:f7gMev8BoSE22aNvJzql34-->不看实现看效果：<b data-page-node-id="i3Ia90n5KQonLGu1eVPnd2"><!--pnid:CglqocHo3rSAH88OkOzqNX-->这就是"大场景真实感"目前的上限</b><!--pnid:jPN76KV6pLGMNcAPqxN06Z-->，整座城市带贴图带光照。国内网络打不开、数据合规也不能直接用，但你做汇报时可以拿它当"效果对标图"论证目标。</p>
+        <a data-page-node-id="r7craKoOdHzOTM0BAdQxVT" class="go" href="https://developers.google.com/maps/documentation/tile/3d-tiles" rel="noopener" target="_blank"><!--pnid:hk3K6cR5hqtlngdx323ZXC-->官方文档</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!--pnid:iCPjLLnKQfgN43EAbudis9--><!-- ================= 2 ================= -->
+  <section data-page-node-id="izEaN3WPBoymDguGHFm6FJ">
+    <div data-page-node-id="u2sSPcBRa9rAFkXXFnaUE5" class="sec-head"><span data-page-node-id="RAhw072dlxQwPpxxHSyg8j" class="sec-no"><!--pnid:Nja8vz5vmDUI58Vm5LPwKk-->02</span><h2 data-page-node-id="5XS0baxK0ZC0hwIzpHQnfj"><!--pnid:9LXZWYdwZlNL6q6LHuFUhR-->大场景 · 城市级，打开就能飞</h2></div>
+    <p data-page-node-id="8RWNd9v2o47BwF8VYzmNh7" class="sec-note"><!--pnid:8gMdPFUl0FfCRj364WDvJ3-->这些不是"建好一个模型"，而是"给你一整个城市"。看清楚它们怎么组织 LOD、怎么流式加载，比抄代码重要。</p>
+
+    <div data-page-node-id="TImaA7xtkdG9R3zFFF0QOf" class="grid">
+
+      <div data-page-node-id="bXdNwxxTVltbwPK9ZjLUkI" class="card">
+        <div data-page-node-id="83FnpAO3fwljiUifIciVRx" class="card-top">
+          <h3 data-page-node-id="tcoCLNRXPndcEK7ghBpiio"><!--pnid:2QeqryTTqOpisFxheUmNCo-->Streets GL</h3>
+          <span data-page-node-id="29SSs5bOieGoNGmtejfkGX" class="badge b-ok"><!--pnid:gcrJzIzI463nan72JhRStp-->可直连</span>
+        </div>
+        <div data-page-node-id="3iYkkDrHfsmB9uuaMnfliW" class="stack"><span data-page-node-id="xQLgCyuM0t4UoST6jODwEJ" class="tag"><!--pnid:lnU5tE3MNfYQ080BvOihC7-->WebGL2 自研</span><span data-page-node-id="F9lSJixAEB3sj2U5OwUgG4" class="tag"><!--pnid:hlxxcolPu6POzt0xwOE3le-->OSM 实时挤出</span><span data-page-node-id="g1CkHA55xNBMx42voO74wZ" class="tag"><!--pnid:ZSj6oopZpws9OutTao11CU-->PBR / SSAO / TAA</span><span data-page-node-id="haUY0VeT5rEDD0A8HmgnAv" class="tag"><!--pnid:qCjiJEpmfwPHvUhmqVpgf0-->MIT</span></div>
+        <p data-page-node-id="PVayxBOai4tZJAv0YMxlRG" class="why"><b data-page-node-id="f6yeJTyVwLHGvRPPSOBRtQ"><!--pnid:OVuWVn0GLu53ZIx2klDAlb-->一个人的项目，做出了 AAA 级管线。</b><!--pnid:0Ws63DnZAg39AHLJZ7AZfw-->没有任何人建模——楼全是 OSM 的 building:levels 和 roof:shape 标签现场挤出来的，拖动时间滑块，整座城重新打光。搜曼哈顿试试。学它的 render graph 思路，比学 three.js 语法值钱。</p>
+        <a data-page-node-id="ROLjkctHJaBHmehaU5gkWM" class="go" href="https://streets.gl/" rel="noopener" target="_blank"><!--pnid:7H53Q8a1a8FKyfvSIUSo6I-->打开地球</a>
+      </div>
+
+      <div data-page-node-id="tGqzWpalZS7WsjcTpp7HDW" class="card">
+        <div data-page-node-id="Sc1P0ZLrMQMxKe6P5lxGQY" class="card-top">
+          <h3 data-page-node-id="SvfSyqOPLqZyQqlW1rfxdj"><!--pnid:QzTFF9bZ3nvxdc0lt1cZsR-->3D BAG · 荷兰全国建筑</h3>
+          <span data-page-node-id="UZbF2BE6DCMTugwAc6MuMa" class="badge b-ok"><!--pnid:hBuJVk7iHiE9PdlRvQYTFK-->可直连</span>
+        </div>
+        <div data-page-node-id="ZQb6XVb5q3oMhCJVJ4LLEQ" class="stack"><span data-page-node-id="6SmmclRkdZTaIiSYT1VNks" class="tag"><!--pnid:Z3vF89xQDJmjZcdFExWNdw-->3D Tiles</span><span data-page-node-id="pC5oFFxmz8sEu9mqyOHOUo" class="tag"><!--pnid:twLM1TaBT6yXQEiHi6ssVA-->全国级数据</span><span data-page-node-id="SgM0qDtU1SZzE7sWuYSyWr" class="tag"><!--pnid:Pr4WmokCVY1zHEhKMuMcVV-->开放数据</span></div>
+        <p data-page-node-id="8zPRSbbTcN1ehVPE1ksIsw" class="why"><b data-page-node-id="K6BjakB6ZL2u0GlafKDTnt"><!--pnid:595AsE2zL7MLecQM6ce3h0-->"一个国家所有建筑"该怎么组织成能在浏览器里飞的格式</b><!--pnid:9b8BTWiZFSHyZSgqUVgtY7-->——这是最常被引用的 3D Tiles 开放数据集。你的校园其实是一个缩小版：分区块、分级 LOD、按视锥加载，逻辑一样。</p>
+        <a data-page-node-id="qVg16nqCOE594oC69HaKQ4" class="go" href="https://3dbag.nl/en/viewer" rel="noopener" target="_blank"><!--pnid:Br7LQLw9PduQBVTXyR7fKE-->打开看看</a>
+      </div>
+
+      <div data-page-node-id="ClvCMgjwJa9IihGKLFnRB9" class="card">
+        <div data-page-node-id="atIrGh3Tv3T9m7f9U2baxs" class="card-top">
+          <h3 data-page-node-id="qW9SAYDgKkysVVGPQRGnS5"><!--pnid:1CpSG9boNDBRJLcgbxXlkw-->F4 Map</h3>
+          <span data-page-node-id="5vJGMYnCxcoYL0Sc9UfiuV" class="badge b-ok"><!--pnid:iS17YveLnaPB6paOioomq1-->可直连</span>
+        </div>
+        <div data-page-node-id="v6G1p91ogtK2CqfvAlBvtk" class="stack"><span data-page-node-id="1z7HcLIqwAZVOWNqy70g8s" class="tag"><!--pnid:P4632ztt5FflvSRybJ4S1I-->OSM 3D</span><span data-page-node-id="t2wl07BqNhZivTd9w9fWfT" class="tag"><!--pnid:3e37GGcQAfs2Yv5Sw51m5b-->天气/昼夜</span><span data-page-node-id="aMukmZbSUGQb6rLDzlnkbi" class="tag"><!--pnid:REeIQXEkkKeKmV53vGaC5Q-->车船动画</span></div>
+        <p data-page-node-id="M8G8LjAckr2vYRh4KcVWto" class="why"><!--pnid:jO7Hi9MJ54AWz3lgWkF8wF-->OSM 三维渲染的老玩家。<b data-page-node-id="NkcFUnasOh9fsWK56OtSp8"><!--pnid:uHwT24EcDd0YH1usOH8aUk-->氛围堆得最狠：晴天、下雨、下雪、正午到深夜、汽车和船在水面上跑。</b><!--pnid:WPPPzA9c5JBKCXWLaMw09v-->适合看他怎么用"氛围"掩盖模型粗糙——这招对体块白模特别有用。</p>
+        <a data-page-node-id="LN4b7Vl8XHeHzlTtYaMJjc" class="go" href="https://www.f4map.com/" rel="noopener" target="_blank"><!--pnid:CSlWyDctmjDapTWFS0DGf3-->打开看看</a>
+      </div>
+
+      <div data-page-node-id="iolWolsfn2rXta3KXbhW6j" class="card">
+        <div data-page-node-id="JUMhXOLFtmYqspsWBJ3zqD" class="card-top">
+          <h3 data-page-node-id="kjCb7mkNePmx7KVWJmKyvQ"><!--pnid:MG9gYDHULYZHIcJPaNn0eq-->Virtual City Map · 柏林</h3>
+          <span data-page-node-id="Jw8KtMUywoA0OuoUKliP4J" class="badge b-ok"><!--pnid:ypYEKsj3YUbZN8GvwbWppE-->可直连</span>
+        </div>
+        <div data-page-node-id="Pr2xH5woZ517K0jKsnFTlU" class="stack"><span data-page-node-id="3PHI8qOj7gSMMzZ3fijro3" class="tag"><!--pnid:zoN7bA2dxeIXDLmgNq8X6r-->CityGML LOD</span><span data-page-node-id="baaXXjSh8qqJ23GFHXzcSV" class="tag"><!--pnid:rRSrkwEbCDhtJf2d6BO9Ps-->城市白模</span></div>
+        <p data-page-node-id="jWTsrcsau48llQB08FCA2D" class="why"><!--pnid:LZgdmEfiRs2Qwzkq7qk8LC-->柏林、不莱梅、赫尔辛基、Soest 四城。<b data-page-node-id="nDpU9QdrON17HhBXta184G"><!--pnid:JIRFySghUSiRv8jSLnAtBp-->标准 LOD2 城市白模的最佳视觉参照</b><!--pnid:NqLcfVlXEUtjGsKyDrTWkn-->——每一栋楼都是简单几何体，但没有一栋看着像玩具，靠的是高度准确、屋顶形态、以及统一的光照与雾。</p>
+        <a data-page-node-id="OEYiIH0DkUiPxv811DJg9Y" class="go" href="https://berlin.virtualcitymap.de/" rel="noopener" target="_blank"><!--pnid:QVlDLr9kugpp01qhcIF6N4-->打开柏林</a>
+      </div>
+
+      <div data-page-node-id="wM3wbPgFzAsqLRgYTQ9kkH" class="card">
+        <div data-page-node-id="Bk7mZTrgVPETpDStkjBrF7" class="card-top">
+          <h3 data-page-node-id="MSdDmdvPeCL4QdiHdg0RAT"><!--pnid:bWf1HIrkw6D9NwF2fjqcLL-->Cesium Sandcastle</h3>
+          <span data-page-node-id="LAoIrO8S45xC6694mXovde" class="badge b-ok"><!--pnid:7M0s4ibEqTHLtpZIzFUmpb-->可直连</span>
+        </div>
+        <div data-page-node-id="91hMDjiybG7xWIdpo1Dlbm" class="stack"><span data-page-node-id="Ny5Z7FGkBInB3l3Srg6iiu" class="tag"><!--pnid:lSuweyAcURAiZKE0NP3QPD-->CesiumJS</span><span data-page-node-id="hn1LLu2mNjSSUx0GKjUv9V" class="tag"><!--pnid:51npJKG5shmp7epVhmNNXc-->3D Tiles</span><span data-page-node-id="5SYsiRazHoISwgo5wfpk3S" class="tag"><!--pnid:mc333dWPLLSEzxbE183I26-->示例库</span></div>
+        <p data-page-node-id="Otj6E4HBssKG6QwuSOLElw" class="why"><!--pnid:tzORwBn0BCXrD8L5Bb5s8R-->官方在线沙盒，左边改代码右边立刻出画面。<b data-page-node-id="D50bz6YeOUD1JEzqhVFVS1"><!--pnid:uMuZIwR7ywps1ksXurGWcY-->做倾斜摄影/大场景必逛</b><!--pnid:LqYIHGDp4oURWH5I0TWMzS-->：3D Tiles 加载、样式化、拾取、相机飞行、裁剪全有现成示例，复制就能跑。卡住的时候 90% 的答案在这里。</p>
+        <a data-page-node-id="3nNQPs47Acc8r2zc6dSYjc" class="go" href="https://sandcastle.cesium.com/" rel="noopener" target="_blank"><!--pnid:rqdwCcNKsxUG6sIFkoEzD9-->进沙盒</a>
+      </div>
+
+      <div data-page-node-id="OPhTikyLHSR12dHHu1qJJX" class="card">
+        <div data-page-node-id="TDwl5Exk4ZeStV1J8BCRJg" class="card-top">
+          <h3 data-page-node-id="EwJB9uJyZWvHudxgTjMmP1"><!--pnid:9ESUiCiVoyVREeenX9u06o-->Mars3D 功能示例</h3>
+          <span data-page-node-id="qUj943fK62fTMeXVkIl84F" class="badge b-ok"><!--pnid:9gouTyXOA7ntuo5YXlnHdP-->可直连</span>
+        </div>
+        <div data-page-node-id="036axylUeCJEcboOIlRrD8" class="stack"><span data-page-node-id="M8sklZSE0YXjNjs3yCO3dV" class="tag"><!--pnid:fQtOW83OZ8Xq8QKDlwahvP-->Cesium 封装</span><span data-page-node-id="ZsrnkJiU6T0M3bD9hh1O8Z" class="tag"><!--pnid:ZtJGfplMsTnyMZtCNkikMQ-->国产</span><span data-page-node-id="gawT8PJ2S7j7wsLwVwOdx2" class="tag"><!--pnid:0JZlgNtOj7nABUrvHKTAWI-->智慧园区</span></div>
+        <p data-page-node-id="jaO15yUjXYE7qfgVlwzSQ6" class="why"><b data-page-node-id="jz6GasSUJz1OVUF8V24M6b"><!--pnid:2poDpzNeAYgsLR2kX3DSxz-->国内做三维 GIS 项目最省事的起点</b><!--pnid:VIwla7NeHgdgQ040W24x9U-->：Cesium 之上加了一层中文 API 和 UI，官网示例能直连打开。智慧园区、电子沙盘、综合态势三个 demo 基本就是校园项目的模板。</p>
+        <a data-page-node-id="QrDBm8zoIzrWX5A6wzxdGq" class="go" href="http://mars3d.cn/example.html" rel="noopener" target="_blank"><!--pnid:Wngh8s5tydUJUtb8DMG1hS-->示例列表</a>
+      </div>
+
+      <div data-page-node-id="YoLaGLJczFllDs5ZmfuiN1" class="card">
+        <div data-page-node-id="D42PQAZgy1ZMzB4c4O9BOZ" class="card-top">
+          <h3 data-page-node-id="UaEKwjrIIzam8N3WW4qHk9"><!--pnid:ZghJlPG17BPE49kqnCbmqB-->SuperMap iClient3D</h3>
+          <span data-page-node-id="zQJIfbmIXXwjTZkXU9CAus" class="badge b-ok"><!--pnid:FDoDsybgevLOOpPjZneDjZ-->可直连</span>
+        </div>
+        <div data-page-node-id="vzZwvEpY5hGWtoCKSoU3fB" class="stack"><span data-page-node-id="pER4uqqvejJCzh1hJV3asw" class="tag"><!--pnid:QnuP9odWb1Yf6OGQ2toKir-->国产 GIS</span><span data-page-node-id="06cdvJXpScTM78qwFGW0zw" class="tag"><!--pnid:xRlxVrskasue7uX0bzLgY2-->在线编辑器</span></div>
+        <p data-page-node-id="eBePBG9uXhe1kslgicm8Fc" class="why"><!--pnid:wIuueiPql1ZR1onok9yLCA-->超图的三维在线示例，<b data-page-node-id="ZtuS0eV5GhB6hiPcUbVbdM"><!--pnid:kiWxI5j7kK97hA2TTTQDAx-->带可视化编辑器</b><!--pnid:xzSOPMpbgPPBJXwQ2uJLyv-->。国内高校做数字孪生校园，很多就是这套。如果你要写"技术选型"章节，Cesium 系和国产 GIS 系这两条线都得提一句。</p>
+        <a data-page-node-id="biFcpPrMd5BXxri3vVM44e" class="go" href="https://iclient.supermap.io/examples/cesium/editor.html" rel="noopener" target="_blank"><!--pnid:WCUVLf7UiI3B5V6m4RN48a-->打开示例</a>
+      </div>
+
+      <div data-page-node-id="IzMxXgUWRbmGCXefUP38UY" class="card">
+        <div data-page-node-id="IOfpfzQnANvqnvVgLXUjzi" class="card-top">
+          <h3 data-page-node-id="1IQAPTHpOW6YSDRvB1q5CI"><!--pnid:q3v9BJPTpyxUjg6OhUamSG-->three-cesium-examples / ThreeHub</h3>
+          <span data-page-node-id="7fQfe2znfYkbPFsYjvuywo" class="badge b-ok"><!--pnid:LxTvKltkRBRZYDHCscOGU7-->可直连</span>
+        </div>
+        <div data-page-node-id="G3xqEjEksdeSFSudkIBBgh" class="stack"><span data-page-node-id="r7CkOpp6da7uJv0ft0SCv0" class="tag"><!--pnid:4GgCrDsQ03fqzE7GnyWdD0-->Three.js</span><span data-page-node-id="du60h244hwLNF9evUDvNog" class="tag"><!--pnid:drT3XEZSeznYDb42Iia6rv-->Cesium</span><span data-page-node-id="dk4eMZf0KLGS7hFzrT86pT" class="tag"><!--pnid:5lUIqCv0RF9pyBpwFpNk5w-->效果源码</span></div>
+        <p data-page-node-id="BIU1j63IQILMvCXVT4eHXU" class="why"><!--pnid:hkXLK52yce0GTuW9prlbOS-->国内维护的一组可视化特效案例库，<b data-page-node-id="hj9li3T1JNDpe2iGBx8jVm"><!--pnid:6vGQMaf4PbOKQ1uWrcMoMs-->每个效果都能在线跑、能看到源码</b><!--pnid:vNCgjQd24dH0DOy6HKnJGM-->：智慧城市光效、扫描、飞线、粒子、大屏边框。做汇报想加点"科技感"，从这里挑，别自己写 shader。</p>
+        <a data-page-node-id="rLNPpcziMYQZr1wNSZkKdV" class="go" href="https://threehub.cn/" rel="noopener" target="_blank"><!--pnid:31QIBfCB6hIMtLdBLPO9sL-->进案例库</a>
+      </div>
+
+      <div data-page-node-id="IaiB5UGVQKPQlv2SqKAQ3d" class="card">
+        <div data-page-node-id="3yAYuAZ3WIylrTecxle5EU" class="card-top">
+          <h3 data-page-node-id="Xh6UdnMYMR0RXEZiO1ifp2"><!--pnid:IKO59KyjeQnMxQpt46MT3j-->天地图（官方底图）</h3>
+          <span data-page-node-id="hXmS3ZgEEPXttMGo183N7a" class="badge b-ok"><!--pnid:klobVywL62zpaddSkS4mc4-->可直连</span>
+        </div>
+        <div data-page-node-id="FDG7VQVvZJtNyJE1BRgEd3" class="stack"><span data-page-node-id="HAEjjlXhjEmp7BuCIKInEv" class="tag"><!--pnid:W9O2Pbfoj0398SgZJcaRCh-->国家平台</span><span data-page-node-id="PrzeOe3b7VFughuiFIQNUZ" class="tag"><!--pnid:BMQXyWqMk43ts6yI9aB0sw-->合规底图</span><span data-page-node-id="d3e2UfQrA3NoWUsShemL0Q" class="tag"><!--pnid:6LdUAw2esgx5M0jII2xBKG-->API</span></div>
+        <p data-page-node-id="PGPSeTncWLkf2EUJBMnvv3" class="why"><b data-page-node-id="HCMnbVnhOlOen81K80njOg"><!--pnid:2fjEK58VKailjUt80goC0f-->做国内项目该用的底图。</b><!--pnid:eeIL1Fy1uYwqLQB0cipzSB-->影像、矢量、地形都有，有开放 API。用高德/百度截图当底图只能自己看，一旦要公开发布或放进作品集网站，就该换到官方源，省掉后面所有麻烦。</p>
+        <a data-page-node-id="oaoYLFL69HgDYAXke47Ozi" class="go" href="https://www.tianditu.gov.cn/" rel="noopener" target="_blank"><!--pnid:EfeVHZTiIZGeULqq22yG19-->官网</a>
+      </div>
+
+      <div data-page-node-id="p81wZscdsfujjBEiLs0OhA" class="card">
+        <div data-page-node-id="vEHUg4pSshTmdtj60m5ZCi" class="card-top">
+          <h3 data-page-node-id="SJgXRq609Q7kygZBSHl5b8"><!--pnid:CBSKx7kpvFBFvAnT2W1NQ7-->OSM Buildings</h3>
+          <span data-page-node-id="XOULqWA0doWvz7EWnhGiXE" class="badge b-mid"><!--pnid:SrysRVBHEftSWfJwncIqQg-->有反爬</span>
+        </div>
+        <div data-page-node-id="OD75Qz0euq0M9Qjr4mjdHN" class="stack"><span data-page-node-id="D0TtP4q5FqBnglUI6Eb1iv" class="tag"><!--pnid:Y5Jzf59skhhWwQigUIXkUL-->OSM</span><span data-page-node-id="KtlNpiovFf8iPUSxQsYgrF" class="tag"><!--pnid:r5P7sWJ4TFhyLrwjvLMRPY-->极简白模</span></div>
+        <p data-page-node-id="2zbVbVuXc20Pq2D73XiI5H" class="why"><!--pnid:54nDz0cql9HURCX7rr8Yex-->只画轮廓和高度，没有任何特效，<b data-page-node-id="7HCDENQ3A8DhW2qecFMJtJ"><!--pnid:1MpY22RL2Hxmy1byMoBHjZ-->是"最克制的三维地图"</b><!--pnid:enwY06f4oKCOfUEk7snUwU-->。有意思的是它现在转成了数据平台——说明纯展示不赚钱。对你的启示：项目价值在"数据+分析"，不在渲染多漂亮。</p>
+        <a data-page-node-id="EXDbZaJVwjw53aBGjuFnl8" class="go" href="https://www.osmbuildings.org/" rel="noopener" target="_blank"><!--pnid:XtUVdNjr0tB2nXAcykJABK-->官网</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!--pnid:nNxU2BrF3nvPxb83RFxkaO--><!-- ================= 3 ================= -->
+  <section data-page-node-id="4kNhLFy5YgdFkfNsCBCRrW">
+    <div data-page-node-id="sSKMclw7dujTceHEcz8EwB" class="sec-head"><span data-page-node-id="s5rbCYiZWm56dXXPyRLWLX" class="sec-no"><!--pnid:tTUDFNHqI8rFExDGzhPTim-->03</span><h2 data-page-node-id="cZ1Yyyt6zNgnlU2Ise2W83"><!--pnid:g2MVUfnnqXbkmfiIWxRBnH-->开源项目 · 渲染与引擎层</h2></div>
+    <p data-page-node-id="QwouYPccHsd5JyxBOAE3hu" class="sec-note"><!--pnid:CMDCiY7VbGLMiWEtUm6CVd-->决定你"用什么看"。Cesium 系管地理大场景，Three.js 系管精细单体和自由度。</p>
+    <div data-page-node-id="ccvIhldmTNsVRST03JhsZP" class="rows">
+      <a data-page-node-id="QrU26ecDtqTsmAWy2WYRzK" class="row" href="https://github.com/CesiumGS/cesium" rel="noopener" target="_blank">
+        <div data-page-node-id="eWv5yXjoIfLzK006YQHMar" class="name"><!--pnid:DGcSrTOI58YNs8jWxMDoxH-->CesiumJS<small data-page-node-id="9bvSA1pDXqbSnhRhY5i8Cl"><!--pnid:19Qwv9UEMIc2i6PXR3EP6z-->CesiumGS · Apache-2.0</small></div>
+        <div data-page-node-id="uSd9m9LkrbRCwqcks0M7Uq" class="cat"><!--pnid:snHIa6GqArTQ5lKKuBQvvT-->三维地球</div>
+        <div data-page-node-id="ltW7L3lmHqGiyyMie4PDTB" class="desc"><!--pnid:naJ8GCi6k7NS0C8nD54TwI-->3D Tiles 的提出者与最完整实现。地形、影像、倾斜摄影、BIM、飞行漫游全包。<em data-page-node-id="zTFEj6cq2TPmzzElFtodZD"><!--pnid:NQ2s1VIV6MwfDTGWMpothV-->做"大场景"绕不开它。</em></div>
+      </a>
+      <a data-page-node-id="KFl4sPhwDVEvgYV2qByxqt" class="row" href="https://github.com/NASA-AMMOS/3DTilesRendererJS" rel="noopener" target="_blank">
+        <div data-page-node-id="AGe8dnK1MoxcCcHjMlrfyN" class="name"><!--pnid:PwRzFjww6Rv6qbxkhtvXnz-->3DTilesRendererJS<small data-page-node-id="UknOKdaKCHW8bFZ1vhnpfm"><!--pnid:dyBRi8frmS5msERm9cwWCa-->NASA-AMMOS</small></div>
+        <div data-page-node-id="tSltEdKu6ACMBE0Aniwym7" class="cat"><!--pnid:OoGLYIG6XUcQ6ytlbyVkS6-->three.js 加载器</div>
+        <div data-page-node-id="1ogqNdh465tWhbFSg4uLph" class="desc"><!--pnid:q8yOy0lbnd9MK6KuHpAloR-->NASA 维护，在 three.js 里加载 3D Tiles，不用把整套 Cesium 拖进来。<em data-page-node-id="y0bMvjZo40I1EbEFUTufRR"><!--pnid:rj1BQ5KOK0Zi80ltQMWA2E-->已有 three.js 校园场景想接实景模型的答案。</em></div>
+      </a>
+      <a data-page-node-id="EBYVjXGTqK1ExIjR3eYEIg" class="row" href="https://github.com/nytimes/three-loader-3dtiles" rel="noopener" target="_blank">
+        <div data-page-node-id="6k3TzygLoyUnW0CcvFB7B9" class="name"><!--pnid:YNPIdRTidbTssSmzslAIKR-->three-loader-3dtiles<small data-page-node-id="Spi18pi1AY7Qd2qWsJsuAQ"><!--pnid:jlcSlKgz73cBO6IFSbQK22-->New York Times</small></div>
+        <div data-page-node-id="kIUNgF8fdlHTRgDKSB6k3j" class="cat"><!--pnid:k4X9b4zbl9y0jAWu8soKHv-->three.js 加载器</div>
+        <div data-page-node-id="9uUR3Vd5s6OFuVlDUIWSqP" class="desc"><!--pnid:0Z2l3HZy1Ij4T2yzLrBQqo-->把 3D Tiles 包装成标准 three.js loader，用法和其他 loader 一致，上手几乎零成本。</div>
+      </a>
+      <a data-page-node-id="xeXDS6mkdUDdFhGaYwRROf" class="row" href="https://github.com/ebeaufay/3DTilesViewer" rel="noopener" target="_blank">
+        <div data-page-node-id="AA6qO16k2XfagiIawaQi4c" class="name"><!--pnid:IOmSBud7e4yk68wiMceGrE-->3DTilesViewer<small data-page-node-id="CrnkFssCN0lxn3JwRkFBOf"><!--pnid:WRWZR3tL4AHprmSLySe4NL-->ebeaufay</small></div>
+        <div data-page-node-id="6ZRxb4WqEzyOLHsqTZZ3wY" class="cat"><!--pnid:3UjdpHoiSPUpC9PXqCM5g5-->轻量查看器</div>
+        <div data-page-node-id="9vfckXA9bdIuXLIW63NKV0" class="desc"><!--pnid:EYHY1mlS95XiBLvAkwn4f4-->代码量小、结构干净，没有多余的架构。<em data-page-node-id="uH8kH1mh1Tplqq6jD4nusw"><!--pnid:YZy4sl9Way86BPLKfhnzaH-->想搞懂 3D Tiles 到底怎么流式加载，从这读起最快。</em></div>
+      </a>
+      <a data-page-node-id="vMY286oVrCuVgZSbNlnAXG" class="row" href="https://github.com/StrandedKitty/streets-gl" rel="noopener" target="_blank">
+        <div data-page-node-id="D1uuMYGr6PFTcpRMlrXsBK" class="name"><!--pnid:gHfnUDebyO53t0zLHSsUZR-->streets-gl<small data-page-node-id="ezYez7wFG6wQcBPjt6ffkJ"><!--pnid:oSBKzvhwzKdSjMi6ydB4X3-->StrandedKitty · MIT</small></div>
+        <div data-page-node-id="tAHlkcemFXvzmgHl9374Za" class="cat"><!--pnid:pw2CmJ72z5Oua8oqJ8FE2v-->OSM 渲染器</div>
+        <div data-page-node-id="JIamxDIzPDDThxWb4HeAG9" class="desc"><!--pnid:QFd0ghjBK3gD9k1H9rXtwo-->上面那个 streets.gl 的源码。自研 WebGL2 渲染器 + render graph，模块可拆出来单独用。</div>
+      </a>
+      <a data-page-node-id="r00KrAaGFnWrCMUz7GD5AI" class="row" href="https://deck.gl/docs/api-reference/geo-layers/tile-3d-layer" rel="noopener" target="_blank">
+        <div data-page-node-id="1wZxbgUz50lwchmk7kl4zU" class="name"><!--pnid:jofpdOWEDMM8ODF3iJn89M-->deck.gl · Tile3DLayer<small data-page-node-id="hdHq0m9rDsxjRh787EtqQZ"><!--pnid:NY4qjNUxzD5yz06ABf5kbm-->vis.gl</small></div>
+        <div data-page-node-id="40Jyws5AdeZWGLXaJjbdlb" class="cat"><!--pnid:QkUUxWSl9FKx72bbgNsLah-->数据可视化</div>
+        <div data-page-node-id="SLkcMmNUrpwbFUsJGppRk1" class="desc"><!--pnid:OWwFzpKBU5B9GIVYUsFB1E-->适合"三维场景 + 大数据叠加分析"，热力、轨迹、聚合都很强。<em data-page-node-id="fVmwCYkMzkZKpdGtoDo7Gj"><!--pnid:AG2Jf3BjiIVSB19vk5o83w-->要做人流/能耗分析图层就用它。</em></div>
+      </a>
+      <a data-page-node-id="WzkWIIHsRP0ZGhaUjmzoZW" class="row" href="https://github.com/3dcitydb/3dcitydb-web-map" rel="noopener" target="_blank">
+        <div data-page-node-id="YT2P76hre2027xipwjikNr" class="name"><!--pnid:WL9UDTJVy4oWY89uY5CH6U-->3DCityDB Web Map<small data-page-node-id="a14gudi0Y6kHEArWKVbKlQ"><!--pnid:fjA4HyjvdDEwsnrWLOeN3e-->3dcitydb</small></div>
+        <div data-page-node-id="Fdldjxan52AC4jRKrqGBpI" class="cat"><!--pnid:mOKIgydT6GTDYIlZ5YQlT7-->CityGML 查看器</div>
+        <div data-page-node-id="fH2e2pLUDw7VJBDQNGQiKy" class="desc"><!--pnid:2UuchNWvrb3rWSjeYujyYm-->基于 Cesium 的专用查看器，配 3D City Database 用。<em data-page-node-id="CpOMZOpererGNW3Gqp9w6M"><!--pnid:p4AmnbjArFFaNBDDvpbyEj-->规划专业搞 LOD 分级标准时该看的一套。</em></div>
+      </a>
+      <a data-page-node-id="rKhHJIO1Ch3yjfMsoopLwD" class="row" href="https://www.itowns-project.org/" rel="noopener" target="_blank">
+        <div data-page-node-id="PB6WAcAg44eMfW9FqNZ6un" class="name"><!--pnid:MltqyBVEYfS1hqyalO0OHB-->iTowns<small data-page-node-id="KzBi4mwHm1j99W98wucxx5"><!--pnid:PsjR7HxKNbJ6SjYbq3T1Id-->法国 IGN</small></div>
+        <div data-page-node-id="NRae6bjvBKuBCvo44Yj3rE" class="cat"><!--pnid:ay23yU6D8hMeRXt2vXcSld-->地理三维</div>
+        <div data-page-node-id="xScdmCzXc66ofOjlxErLYI" class="desc"><!--pnid:lCQIlOZAqkkEPwraEUjCER-->法国国家地理机构主导，学术与政府项目用得多。对地理数据格式的支持比通用引擎严谨。</div>
+      </a>
+    </div>
+  </section>
+
+  <!--pnid:vTPX62VJKKGy460pBFCWBe--><!-- ================= 4 ================= -->
+  <section data-page-node-id="rSWb4mwoCb33C4Ckfl49XT">
+    <div data-page-node-id="aKS7cPqWeSLEp6M6BrlGam" class="sec-head"><span data-page-node-id="agX63t4pft6L7JvbJq4SHu" class="sec-no"><!--pnid:JuSsaqaIkUQ3Czn7NXsdl4-->04</span><h2 data-page-node-id="BipYX4Xpkm9L4N7RbNDDQm"><!--pnid:Ri7B2I35w5IQHpkTqcHrbo-->开源项目 · 数据与转换层</h2></div>
+    <p data-page-node-id="fEqyps8CDa7glSuAbMyIQS" class="sec-note"><!--pnid:EIEEfSmtppHDNMOZgdUyTX-->决定你"怎么把模型变成网页能飞的格式"。这一层最容易卡住人，也最没人讲。</p>
+    <div data-page-node-id="rWevJ2Ik7cwZdNc8jsQ1Ld" class="rows">
+      <a data-page-node-id="mjFTrBfLY1VuraQoDmCWDC" class="row" href="https://github.com/fanvanzh/3dtiles" rel="noopener" target="_blank">
+        <div data-page-node-id="ARyjc2ruh3AAAgQ7y0hr6k" class="name"><!--pnid:KnxW2ESPYVv39jbdt5TpM9-->3dtiles<small data-page-node-id="fFbYLGl4FaV41tkmvwEkqI"><!--pnid:nyzHya0xCU7mHzArXicMfJ-->fanvanzh</small></div>
+        <div data-page-node-id="E1qQbKz4DgZOkU050RSNFw" class="cat"><!--pnid:EX5M6ICodkFYWllAdn7Izp-->OSGB → 3D Tiles</div>
+        <div data-page-node-id="2hodycKlFD9xGIhnH3WlBl" class="desc"><!--pnid:hM6dEbC95WvDYg1o78c5N0-->国内处理倾斜摄影数据的<em data-page-node-id="AT6MidRYvuXIudjn8dAnG5"><!--pnid:Bdf3nMUfMv6PTCrjV4Ly5S-->事实标准工具</em><!--pnid:Skl1rw9O7lZJjrrpwEenfL-->：OSGB、Shapefile、FBX 一键转 3D Tiles。做无人机实景建模必备。</div>
+      </a>
+      <a data-page-node-id="x7IKmtgjrf5FY3ICqOBSgP" class="row" href="https://github.com/VCityTeam/py3dtilers" rel="noopener" target="_blank">
+        <div data-page-node-id="S1xvM5IqwQzSglIQrlpPPc" class="name"><!--pnid:z7e3nUgcrSQSr0nPLF68pZ-->py3dtilers<small data-page-node-id="xhoDin3brVdLolAot78MuP"><!--pnid:rMQUqCw6YixMrxZFY8J8sV-->VCityTeam · 里昂大学</small></div>
+        <div data-page-node-id="p5Ga2Ir7B5bWc4T9mNryk1" class="cat"><!--pnid:dYPvr3PsuKpKfafTwYJFN3-->多格式 → 3D Tiles</div>
+        <div data-page-node-id="YHi3IEygvbCfXSAGQD2OJQ" class="desc"><!--pnid:TbxCiTJ5vz97mZ389QdMMA-->OBJ、GeoJSON、CityGML 都能切瓦片。Python 栈，改起来比 C++ 舒服。<em data-page-node-id="ydKVJk8DHH7jvh1le2wJHF"><!--pnid:29nF13mKpflXZwjxjZF8Sq-->校园白模切片首选。</em></div>
+      </a>
+      <a data-page-node-id="PdjY1J2b3ZHXYk4rPvLQbJ" class="row" href="https://github.com/CesiumGS/3d-tiles-tools" rel="noopener" target="_blank">
+        <div data-page-node-id="rSsiN7w35mx3ZRnSVgTR9e" class="name"><!--pnid:NhsiDTUhsl07Bx4kIbInM2-->3d-tiles-tools<small data-page-node-id="MtaMPZ7MOZgMJHUnAZr1HE"><!--pnid:G6Xi4ZDIzV62aNM4miHV2C-->CesiumGS</small></div>
+        <div data-page-node-id="d9DufFefUM05XY1wNHwogA" class="cat"><!--pnid:mKNHZrVt2pzEdrBK7gl7qb-->转换 / 优化</div>
+        <div data-page-node-id="0VaKlQNjyXfConmbODSrRx" class="desc"><!--pnid:THtWqQqXTsKzHUG8Yv7PzX-->官方命令行工具集：格式转换、数据优化、压缩、内容分析。数据"加载慢、卡"的时候先跑它。</div>
+      </a>
+      <a data-page-node-id="l8rQn3Ubh4VfKwxnNxMLji" class="row" href="https://github.com/OpenDroneMap/Obj2Tiles" rel="noopener" target="_blank">
+        <div data-page-node-id="vmFWifGnXC0ubou6Dnp6C1" class="name"><!--pnid:V6gOC2FhFHgFRsg8YkUsHm-->Obj2Tiles<small data-page-node-id="zcSumyjJR6jCxSCKtsUdIB"><!--pnid:L4wOrvI0o0BqVA0Fqxg7AM-->OpenDroneMap</small></div>
+        <div data-page-node-id="0k0RQrIOyP5ZJmqy0TXc4Q" class="cat"><!--pnid:NhgdfZt6QutHKh60eUEaAb-->OBJ → 3D Tiles</div>
+        <div data-page-node-id="NaStC65UEHPF2xKIkhX0NH" class="desc"><!--pnid:ZZYypp0mFONptB3gK38pLX-->无人机建模生态的一环，和 ODM 出图流程天然衔接。</div>
+      </a>
+      <a data-page-node-id="Jk5HLNnnqkd2T3iiL91VGk" class="row" href="https://github.com/Gaia3D/mago-3d-tiler" rel="noopener" target="_blank">
+        <div data-page-node-id="gdq7Z5yO3h0gOWsDef3Ml6" class="name"><!--pnid:L6jZDusLgEi3QS0kHQYinY-->mago 3DTiler<small data-page-node-id="UbEAtMA2jrP2ANlsDUSve1"><!--pnid:BXXXVIo7WKKLqa6OVHNOZJ-->Gaia3D</small></div>
+        <div data-page-node-id="G2HTivbianva9W2eRSYIt4" class="cat"><!--pnid:PqygaoOBaUTH2kSWFy3wRa-->多格式 → 3D Tiles</div>
+        <div data-page-node-id="yDo0nJY13EjEf1uaN5pzre" class="desc"><!--pnid:f6TxlCzDQq6CVZPmaBgETV-->支持 IFC、3DS、OBJ 等，<em data-page-node-id="ZHGUI6e0tEVvRnUhZH9lTY"><!--pnid:tHCqVEv45zFmReC94pUaqr-->能直接吃 BIM 的 IFC</em><!--pnid:xTWbkttUpHkCFJnJWkz7gd-->。要接建筑专业模型就选它，文档也细。</div>
+      </a>
+      <a data-page-node-id="9X1W441IeqrPGjmY1hIoRm" class="row" href="https://github.com/Geodan/pg2b3dm" rel="noopener" target="_blank">
+        <div data-page-node-id="6TVmSzzO2MqZpAggooouyN" class="name"><!--pnid:P3eIUk1sQzZ04ZnqX63Gvt-->pg2b3dm<small data-page-node-id="MKpzaBKnqwtIsPiM7IXJwb"><!--pnid:fo6l16YXdnowv1BGjobovQ-->Geodan</small></div>
+        <div data-page-node-id="uKhz2es4V7si0gZ5XrFbWQ" class="cat"><!--pnid:gbSCuu0zGZQLyMi5P30wTd-->PostGIS → b3dm</div>
+        <div data-page-node-id="oesdaL17wooQSIgk7jt1xK" class="desc"><!--pnid:iIJkwIRAnUmydOaUkklhgI-->数据已经躺在 PostGIS 里就直接切瓦片。<em data-page-node-id="1oDem3nVsfZpxXE4Q9YNJL"><!--pnid:8kzsrpE6NxSiX7hcwDPBN1-->做"规划数据一张图"的团队常用。</em></div>
+      </a>
+      <a data-page-node-id="tIDomaVyZb4Vwq0G9kX4cq" class="row" href="https://github.com/njam/citygml-to-3dtiles" rel="noopener" target="_blank">
+        <div data-page-node-id="GlDl3JOek5F2kmnrM1WBkA" class="name"><!--pnid:mWlo12qLoDZ9ZS5B76CM0m-->citygml-to-3dtiles<small data-page-node-id="0URgq8aI4o8MYKsi3JUoTc"><!--pnid:bzqPUBy296JVF4JoI8dICD-->njam</small></div>
+        <div data-page-node-id="2xOfLxkyvZ2ZRpzhb7SUyu" class="cat"><!--pnid:OZ0C3yslR6NmsmMGeuD2qJ-->CityGML → 3D Tiles</div>
+        <div data-page-node-id="aaKaAETANb4Ys46noGGZ0F" class="desc"><!--pnid:rxM2HQDAcIojuFINLhJhCH-->轻量、快，适合快速验证。欧洲城市数据基本都是 CityGML，做国际案例对比时会碰到。</div>
+      </a>
+      <a data-page-node-id="34NRvCPfCPaAU89GHwmUAU" class="row" href="https://gitee.com/cesium_processing/blender-3d-tiler" rel="noopener" target="_blank">
+        <div data-page-node-id="ME9oVBYps2FQKa79xpsIQK" class="name"><!--pnid:Jq1Dv8QLJKCbERE5EBAWQO-->blender-3d-tiler<small data-page-node-id="fS6cwWAqHHO4vyUA40nzAl"><!--pnid:aFvnqosdigFT6pKPg22m2P-->Gitee 镜像</small></div>
+        <div data-page-node-id="tLMuhWnJaa5SRSVPMI9feY" class="cat"><!--pnid:c3v9eSAtNBPRI3CQzlETCj-->Blender 插件</div>
+        <div data-page-node-id="d0svxF2u4BNwTpwzRjuCzE" class="desc"><em data-page-node-id="uHhM0gaZrz498dk5KAo6mU"><!--pnid:zVPXkDIdQdOwGbY2ajCXOv-->在 Blender 里建完、直接切片导出 3D Tiles</em><!--pnid:ZH0yklx0tQyPdSbgJ9vIaX-->，不用导来导去。国内 Gitee 可下，不用折腾网络。</div>
+      </a>
+      <a data-page-node-id="MGvn918aHzPf9h65m5MzMG" class="row" href="https://gltf-transform.donmccurdy.com/cli.html" rel="noopener" target="_blank">
+        <div data-page-node-id="kUS92qEju8LSZnhTsTvynC" class="name"><!--pnid:AKZiFXv3WCefmXV87RbwqB-->glTF-Transform<small data-page-node-id="vKtAlcg4rL6hG78CzhCwIv"><!--pnid:6GJIpfXzFrgkGPPWMsrkjl-->Don McCurdy</small></div>
+        <div data-page-node-id="8A8HWsHxaWkbUPX4D4HEhi" class="cat"><!--pnid:nbZo3jYKbcWOHBT36Oz9Xo-->glTF 优化</div>
+        <div data-page-node-id="GMG2cs9x40JD8cIyjES0Py" class="desc"><!--pnid:6IACXSZZWVOfkZQhLdlYD2-->Draco 几何压缩 + KTX2 贴图压缩 + 格式转换。<em data-page-node-id="S9477KG7ww7tYKzPegbycC"><!--pnid:LQQ45qN0ZKG5hFg9hbTDwF-->模型 200MB 打不开？先过它一遍，常常能瘦到 1/10。</em></div>
+      </a>
+      <a data-page-node-id="dGlFo0JzGPNV9ewdnFXNdQ" class="row" href="https://github.com/assimp/assimp" rel="noopener" target="_blank">
+        <div data-page-node-id="sYHo0c3PjfeTqWJRfO7gPf" class="name"><!--pnid:bLzCtmDmL6RAYZLdjNYFow-->assimp<small data-page-node-id="xpR9Z1U4shho3Ob839f8V0"><!--pnid:qw9slxA63uwaxeLxoUnnCq-->assimp</small></div>
+        <div data-page-node-id="5Z2GSCjhyEyPCsVirdtJ3a" class="cat"><!--pnid:1KfbH320YZmagHeo9tsp2M-->格式万能桥</div>
+        <div data-page-node-id="TiOgUhHPaPtvp6PcKXmyHF" class="desc"><!--pnid:r6XdkmyuMyrNMcSfH5Vbud-->40 多种三维格式互转。SketchUp / 3ds Max 导出的怪格式，基本都能靠它救回 glTF。</div>
+      </a>
+      <a data-page-node-id="pZtrWOLyf6HQ3lOGcOpr5J" class="row" href="https://github.com/CesiumGS/cesium" rel="noopener" target="_blank">
+        <div data-page-node-id="5XMp0iZpLaZTp5VLTHYb8C" class="name"><!--pnid:4TIyDT67ZejGM29FeQKJCm-->Cesium ion<small data-page-node-id="i9R7RGuHGjdMn1lziGGYbW"><!--pnid:eZlpp9xkiWkHbp7y4DgNWR-->官方 SaaS</small></div>
+        <div data-page-node-id="cfdShaU2FUg5kv7uIWaGZv" class="cat"><!--pnid:pDLEsU4NjlI8DcFKOLx3PN-->免部署切片</div>
+        <div data-page-node-id="wy7dGLrH08FtCeO4B1mWlZ" class="desc"><!--pnid:VL52GqCk8EfyVVeKBYBixa-->不想搭环境：上传原始数据（OSGB/点云/模型），自动生成 3D Tiles，有免费额度。<em data-page-node-id="aW7QQ9PD4uQxZ7wLzBmR63"><!--pnid:XUsXKE6gBCYcLsuhPxhmO3-->赶 deadline 时用它。</em></div>
+      </a>
+      <a data-page-node-id="ITKxMorgwP5jBShI4yKI0X" class="row" href="https://github.com/bertt/awesome-quantized-mesh-tiles" rel="noopener" target="_blank">
+        <div data-page-node-id="RiUTCfJwv9x1Xjso1D1HLL" class="name"><!--pnid:S2dmfZllm1Y8vC53UALBmj-->awesome-quantized-mesh-tiles<small data-page-node-id="swFTW2oqtfPRvK3J6oBXst"><!--pnid:9Sn2Y1ciCl8YLYU1LHy1Gd-->bertt</small></div>
+        <div data-page-node-id="a9W9MKn85Zo0G2gzotsG0i" class="cat"><!--pnid:7VtDOt18YQ6F3GjCYPJ3Q6-->地形瓦片</div>
+        <div data-page-node-id="Zzl3ldLzVWfi5WeEQEOQB6" class="desc"><!--pnid:UOM3DOzGYRxzjPpWk3eWOo-->Quantized Mesh 地形格式的工具与资料合集。<em data-page-node-id="9Eo29JoSo5kjLOySJX134i"><!--pnid:D8vtIx724qVAIRhNLnLhOU-->校园里有坡地、山体时才需要看这个。</em></div>
+      </a>
+    </div>
+  </section>
+
+  <!--pnid:G8h61H3eDzgZtehtZ6Mlyg--><!-- ================= 5 ================= -->
+  <section data-page-node-id="1O7zHogpdlfU82cunkVcQk">
+    <div data-page-node-id="1Q9O2sOMJCR0rwdHVWRyKG" class="sec-head"><span data-page-node-id="h1dqp7KCuLoz2K9tnTFXOl" class="sec-no"><!--pnid:ujSNKYw8G2sZjROhuqcKI8-->05</span><h2 data-page-node-id="FpyreOPQLNpkAVuuEqkXSp"><!--pnid:LdpSfNvDMfx2d5bWDKtvDy-->三条路线，怎么选</h2></div>
+    <p data-page-node-id="eBlf9S8CwmnHaaOnNRWifU" class="sec-note"><!--pnid:8d4TKBsa04GJBUOf2I7e41-->同一个校园，三种做法。差别不在技术难度，在你手上有什么素材、要交什么形态的东西。</p>
+
+    <div data-page-node-id="OiOqlIlNrnN3By4PNmNOo7" class="routes">
+      <div data-page-node-id="sFzukjfueck3mqG3x5F4Lw" class="route r1">
+        <h4 data-page-node-id="JDhbdtkLNXULdkUE7q9A6e"><!--pnid:bVWh8eFHKaPEhmCxPTpOG4-->路线 A · 白膜体块</h4>
+        <div data-page-node-id="GkofeDxZ7t6GbaYJftbVC8" class="least"><!--pnid:Oeq1uJXJRfmG9AJEDTAKdC-->最推荐起步 / 1–2 天出东西</div>
+        <ul data-page-node-id="atf5pCx1gwgRq8dobq9kQI">
+          <li data-page-node-id="yRIr2lFoc4RsQCjXLzmI5B"><span data-page-node-id="A6L5D9KzsqTtyV54nnExqq"><!--pnid:f1ehuCMFSE4SzVd2nygJL3-->素材</span><!--pnid:zYhFfJYVdTXH8ZVlhv2Yom-->OSM 建筑轮廓 + 层数标签</li>
+          <li data-page-node-id="vM1z1O0qOuQSuYl4erkOm7"><span data-page-node-id="HSHqL4YKe5UB2AoP1nSbX3"><!--pnid:3ZCZmv97Wwzhru9oj9u6BE-->工具</span><!--pnid:hSWALAfEu76pqRQOvDW25j-->three.js 或 Mars3D</li>
+          <li data-page-node-id="bubfpKkTG2a9oIHoptqm3G"><span data-page-node-id="gigXub0u3q0eo85mwBXqY0"><!--pnid:aNvImbMyoeiVM47VcPtZZV-->精度</span><!--pnid:3QM4LF6aBehvw51Zmn9RIK-->轮廓准、屋顶简化</li>
+          <li data-page-node-id="PX1moZ7nfUdnWNWwAz8DxS"><span data-page-node-id="wWhMlxgW45XZAiheLKLtjm"><!--pnid:zQ5Ha4hNon5zgX8tg7ytJ2-->体量</span><!--pnid:WWwbNQjeNr9aGG0NgInHPt-->可控，几十栋轻松</li>
+        </ul>
+        <div data-page-node-id="vjkFxxLGcx7YN8E7xyYSSU" class="verdict"><!--pnid:MzhWHYVqrTC53Gaa7lY4dB-->对标：广西大学、广工漫游、streets.gl。规划专业最该走这条——画的是空间关系，不是建筑细节。</div>
+      </div>
+      <div data-page-node-id="QkhSJ9BWTbeLabplGgYALc" class="route r2">
+        <h4 data-page-node-id="5tadb5zWUotOOPjyl8buAc"><!--pnid:N5ESiLQfeCxQEMbTK0wwrG-->路线 B · 实景倾斜摄影</h4>
+        <div data-page-node-id="VEIlgP2HiFquQUSl7GmrSy" class="least"><!--pnid:r6LXEutBitTG4BPZ8NygaZ-->最真实 / 成本最高</div>
+        <ul data-page-node-id="d5rteMtJFhHwaBse9SYFA2">
+          <li data-page-node-id="uebe8hK5MBZ8ybJGWgAnUW"><span data-page-node-id="eMlUitrNkGgYkQYEL4Uhs0"><!--pnid:ZPVJMYb0eOFEKrcjh2tmuH-->素材</span><!--pnid:OHNGQe6S3jjvSj6etJ32Tg-->无人机环绕航拍 → OSGB</li>
+          <li data-page-node-id="wuRL4xPsuvUsqFJRnVTAkL"><span data-page-node-id="HH22Btg5qSvW0KZ3EJzRUH"><!--pnid:wGkcAYxA6ZFBVEOm5W7c0L-->工具</span><!--pnid:61Xb5i1CDXX62P9g2HRah9-->fanvanzh/3dtiles + Cesium</li>
+          <li data-page-node-id="68KOTaUly5X7oTUpwFGDYK"><span data-page-node-id="TiNP9oKDZYxBqiIFQX6psU"><!--pnid:O4RDdiBKj76Jaxj3JA5ymn-->精度</span><!--pnid:6xE9qYzO5YOfolN1HRaTvw-->厘米级、带真实贴图</li>
+          <li data-page-node-id="cDqAZT8l66pYK4xn17rkhC"><span data-page-node-id="DfllpxK6RwoIyhU5Z6EwaK"><!--pnid:8YTFIPFeR5UnuVr1fDhP81-->体量</span><!--pnid:5l2HBYX3o4JaTn7rbIYSdT-->GB 级，必须切瓦片</li>
+        </ul>
+        <div data-page-node-id="lVYKoNHYPl4GVqVLBKmoX7" class="verdict"><!--pnid:nMa22vbz268mnXrZDRY5zs-->对标：3D BAG、Virtual City Map、Google 实景。要无人机、要算力、要人陪你飞，谨慎。</div>
+      </div>
+      <div data-page-node-id="mG5SMnpzAEOimLHyIwHUGd" class="route r3">
+        <h4 data-page-node-id="i14jU4wDOdoLBNAwjkXtdF"><!--pnid:0QcqxWJDPXd2ypboGf3aVZ-->路线 C · 全景漫游</h4>
+        <div data-page-node-id="Zj1yja26qUwvwhgO4nAOZe" class="least"><!--pnid:LORfaymeGTR0cTYbTIQGZV-->最省事 / 半天出成品</div>
+        <ul data-page-node-id="vjKltypxBrSvbo9NuUJq54">
+          <li data-page-node-id="J0VnYeEnZomPPwqvEq7GP4"><span data-page-node-id="0uTwtQXNSPyKaAPb775p2R"><!--pnid:Tvy0qAODbh6Mh82lU4o6mF-->素材</span><!--pnid:qJcXpbaLCwl8gHSV5l4BLY-->手机或全景相机拍点</li>
+          <li data-page-node-id="oZMD9aBWKlGNn5VfSLW9hJ"><span data-page-node-id="XvA71jXvVIWoaVb5TvSuoz"><!--pnid:WkaMqhKmyrjwcqzOOSN9La-->工具</span><!--pnid:pdflctwfSDdzsLwTei0zvZ-->720yun / Pannellum</li>
+          <li data-page-node-id="mHkAF08VJpSSQr6nlbs5DF"><span data-page-node-id="UygSOfkcaj7TBnYeg0bQyH"><!--pnid:ZcLSkV6FTc1ZmJ4nxSm33g-->精度</span><!--pnid:I9taRlSY7Y93iFrjYag1XE-->真实但不可自由飞</li>
+          <li data-page-node-id="v9hZQOl2nrZVOqxknThTc4"><span data-page-node-id="OdZk4FzDpw5gYfV7cGlzTK"><!--pnid:RIT2wfW0RjFDKnFdQZJCnC-->体量</span><!--pnid:6XP8zCznjqMiwRAl0KzZXc-->几十 MB，随便发</li>
+        </ul>
+        <div data-page-node-id="Zn98mSKu7vOOfrVGtV3Gue" class="verdict"><!--pnid:bAS3OIvPESwbKwBMf3rV1v-->对标：燕山大学、超维新视界。适合"我要先有个能看的东西发给老师"，再迭代成体块。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-page-node-id="kbCpBQzwfPZyFGzhAlX5w8">
+    <b data-page-node-id="2CKl1yWoCXpsUqmr27Jeup"><!--pnid:erlbKc0qcG1aiz4vGaC7l3-->链接状态说明</b><!--pnid:yhbz0JwVWhzzlLtyeNCW8v-->：2026-11-23 逐个 HTTP 探测。「可直连」= 当前返回 200；「需代理」= GitHub Pages / Cloudflare Workers 等境外托管，国内时通时断，但源码可正常 clone 后本地运行。<br data-page-node-id="MbDdG5LBWxyFMY1mYcB8jR">
+    <b data-page-node-id="rLdAXaDXGEMljWRONv824t"><!--pnid:1tB1vYQzeI0TH3lMRaTFCo-->使用提示</b><!--pnid:6ZksdYmeZR3rFZNznc6iY3-->：广西大学、广工、Uludag 三个仓库都自带本地启动脚本，clone 下来双击就能跑，答辩现场不依赖网络最稳。<br data-page-node-id="5vitdyx85KZwMBG5ilH6DY">
+    <b data-page-node-id="qmo0L2on3kbtRUamsHouTE"><!--pnid:9YMMxrs9Y0LUklCtVXPEZJ-->合规提示</b><!--pnid:tmmJlK8d7T5V2gsL2LD4IJ-->：涉及中国大陆范围内的底图与影像，公开发布请使用天地图等官方来源；境外三维地图服务的数据覆盖与坐标基准不适用于国内成果提交。
+  </footer>
+
+</div>
+</body>
+</html>

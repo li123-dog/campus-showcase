@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html data-page-node-id="FyzL37bcFJqeNniIfxx09p" lang="zh-CN">
+<head data-page-node-id="vMRYhKnucKrcb6a3LxIf1j">
+<script data-page-node-id="BNIuwAAmpC2Lda2pzSnGZC" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="h566TnqKNqi73mryaySK42" charset="utf-8">
+<meta data-page-node-id="WSZXL8u7z2XXr68sbIyfUS" content="width=device-width,initial-scale=1" name="viewport">
+<title data-page-node-id="dTQx0Wi93LC04lKzq3YrFh" data-pnid-children="ZpuyC4UEub9Q44IljFZPW5">potree-chtemplate 自学笔记 · 及东苑食堂一层三维落地</title>
+<style data-page-node-id="fYrXbnPQ3mRQBDoVrlUmbG" data-pnid-children="w3SJnVXU8W3gSEfkyAwio1">
+  :root{
+    --ink:#1a1c20; --ink2:#4d5359; --ink3:#858b93;
+    --line:#e2ded6; --bg:#faf9f6; --card:#fff;
+    --accent:#b4410e; --teal:#0f6e56; --amber:#8a5a0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 28px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:38px}
+  .kicker{font-size:12px;letter-spacing:2px;color:var(--ink3);margin-bottom:12px}
+  h1{font-size:30px;line-height:1.35;font-weight:600;margin:0 0 14px;letter-spacing:-.3px}
+  .sub{font-size:14.5px;color:var(--ink2);max-width:640px}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:100px;
+    color:var(--ink2);background:var(--card)}
+  .lead{margin:34px 0 0;padding:18px 22px;background:#fdf4ef;border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;font-size:15px;color:#5d3a28}
+  .lead b{color:var(--accent)}
+  h2{font-size:20px;font-weight:600;margin:52px 0 6px;letter-spacing:-.2px}
+  h2 .no{color:var(--accent);font-size:13px;margin-right:10px;letter-spacing:1px;
+    font-variant-numeric:tabular-nums}
+  h3{font-size:15px;font-weight:600;margin:26px 0 8px}
+  p{margin:10px 0;color:var(--ink2)}
+  p b,li b{color:var(--ink);font-weight:600}
+  ul,ol{margin:10px 0;padding-left:22px;color:var(--ink2)}
+  li{margin:6px 0}
+  code{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#efece6;padding:1.5px 6px;border-radius:4px;color:#7a3410}
+  pre{background:#26282c;color:#e8e6e1;padding:16px 18px;border-radius:10px;overflow:auto;
+    font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+  pre code{background:none;color:inherit;padding:0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.6px;color:var(--ink3);font-weight:600;
+    background:#f3f1ec;border-bottom:1px solid #dcd8d0}
+  td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat em{font-style:normal;font-size:11.5px;color:var(--ink3);letter-spacing:.5px;display:block}
+  .stat b{font-size:22px;font-weight:600;letter-spacing:-.5px;display:block;margin-top:2px;
+    font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--ink3)}
+  .shot{margin:16px 0 26px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .shot img{display:block;width:100%}
+  .shot figcaption{font-size:12px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);
+    background:#fbfaf7}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .note.warn{background:#fdf6e9;border-color:#ecdfc4}
+  .note.ok{background:#eff7f3;border-color:#cfe4da}
+  .note h4{margin:0 0 8px;font-size:13.5px;font-weight:600}
+  .note.warn h4{color:var(--amber)} .note.ok h4{color:var(--teal)}
+  .note p:last-child,.note ul:last-child{margin-bottom:0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.twocol{grid-template-columns:1fr}}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #e8c7b6}
+  @media print{
+    body{background:#fff} .wrap{padding:0;max-width:none}
+    pre{background:#f4f2ee;color:#222;border:1px solid #ddd}
+    h2{page-break-after:avoid} .shot,table,.note{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body data-page-node-id="gKgEXZ5om5mjnfyH6ivCJd">
+<div data-page-node-id="s3mxfLrX5Zzs2u6w3eeBx9" class="wrap">
+
+<header data-page-node-id="hwiATMpq6pDUNPwTdxZIYQ">
+  <div data-page-node-id="8wG268PwmNy2LX6hVpVUaY" class="kicker"><!--pnid:77xECpJu8TBt1cAn1SRhOU-->SELF-STUDY NOTE · 项目先导课</div>
+  <h1 data-page-node-id="3L7Qdbjq4ij1pgK5JjuAP0"><!--pnid:HaQLaveN9sCk7ctoqBReW3-->potree-chtemplate 自学笔记<br data-page-node-id="I87nzMEVAgp2qbxZFjSHfT"><!--pnid:0yTVvIoDMYXIISEtngUSZT-->以及东苑学生餐厅一层的三维落地</h1>
+  <div data-page-node-id="EruMJvQmbSsWJT1AlX7n0f" class="sub"><!--pnid:ATlOGVoNXliwIVjhVfdbCf-->一份开源三维模板的能力清单、使用路径、产出形态，以及把它移植到食堂一层图纸上的完整做法。</div>
+  <div data-page-node-id="vLzxptiBR08oSgP7oQpcLf" class="meta">
+    <span data-page-node-id="HGGdnuEkoVVWr0NmXrkWLg" class="tag"><!--pnid:Q9TGDOH7LINVPCJpakxFFK-->开源仓库 / BSD-2</span>
+    <span data-page-node-id="a9aivMsnkPjLLOiiJUWpZb" class="tag"><!--pnid:8GD5wp1uPPeJlwVjlvNOTD-->点云 + WebGL</span>
+    <span data-page-node-id="Hz9oBqVu9HjwGoQJP4DOgZ" class="tag"><!--pnid:hKrUav5DpMj33XMbK0A4Wx-->30 分钟可跑通</span>
+    <span data-page-node-id="aFP5hs1jHo2950c1gobxlo" class="tag"><!--pnid:bhOcB3p3VtxX0TTHddklt6-->2026-11-25</span>
+  </div>
+</header>
+
+<div data-page-node-id="M7tJKNsCwMeYLcE93FoNPj" class="lead">
+  <b data-page-node-id="bMRxquvRlUHcuUvEmNfn4D"><!--pnid:qHRjeiLX6E9imEcUKQnL55-->一句话结论：</b><!--pnid:741MTSlrOdqpS9pd6RBZIf-->它的价值在「交互范式」，不在「渲染引擎」。五个能力——多媒体热点、定向照片、导览动画、室内外双场景、图层分期——正好是一张「档口信息卡」的完整骨架；但它的地基是激光/摄影测量点云，没有点云就没有画面。所以这次的做法是<b data-page-node-id="QRWe2PAstEaYKYx2C8Dck8"><!--pnid:7XXqgbVswLRnYoy3CRK2sY-->拆范式、换底座</b><!--pnid:cDjQXANpuiXYewj4MCmAO8-->：交互逻辑照搬，几何用 CAD 图纸直接挤出，代价从 GB 级降到 664 KB。
+</div>
+
+<h2 data-page-node-id="Lpr6baYtima6kRzpmrA35j"><span data-page-node-id="o8JY6fnGefBvqU9sXSW50K" class="no"><!--pnid:BHb2WuzQPpYqeDTZCHJJNh-->01</span><!--pnid:s0DeICYuJC58o1zHTXnJil-->这是什么</h2>
+<p data-page-node-id="z91EcuOaA1oLiOPQU7ms3M"><!--pnid:xFxAzz4H0CCnbC2h8wChWK-->一个把<b data-page-node-id="mdpanBAfiY2aYUL5XmIPHQ"><!--pnid:Xu7Euv5BT006WEWlL5V7Dh-->测绘数据</b><!--pnid:I8ShhpsTl2c42OA2Fmsx3g-->变成<b data-page-node-id="eQwOMZfk2O2a8bdB2ZQFTe"><!--pnid:w8YhJH77LFNyRRQr4Du8ue-->可在线漫游的三维解说页</b><!--pnid:nl6QqPUh1XJyDMwAtB2jGm-->的开源模板。由米兰理工大学 <b data-page-node-id="SIN9rTk4zgJez7N971gxkC"><!--pnid:GapMJonZ0yoqwYUgyWJRWu-->LAB2R</b><!--pnid:y3kovZOcl70kJUcHgZR8p8-->（测绘与表达实验室）与 <b data-page-node-id="qG6kj6uTJlWHEIkzYkr7JV"><!--pnid:mI2MblGnxgasr36rxIMog4-->LabMGF</b><!--pnid:zM852XFYrJRIJl7ecVP8QC-->（大地测量与摄影测量实验室）在皮亚琴察校区开发，原型来自 Vizcaya 博物馆的 Kiosk 项目，案例是皮亚琴察的 <b data-page-node-id="hxAS07ABOSWG7uUxeo6KOk"><!--pnid:498ZDyBQpg1KMddBobd55J-->法尔内塞城堡</b><!--pnid:xVlqngGssnA7r6VNcc2d2w-->（16 世纪五角棱堡，现为军用仓库）。成果发表在 <i data-page-node-id="GtdLGi0QEdmbjai19mJ67R"><!--pnid:EPIEhMu6iydAbx5bvZvruD-->Heritage</i><!--pnid:FFvowScHt5UM20vF5ketPs--> 2024, 7, 517–536。</p>
+
+<table data-page-node-id="xmTz66B4N6vSiUea6r7LG1">
+  <tr data-page-node-id="JuLZZv5MytqPAvz5fV3TwO"><th data-page-node-id="WjA1kjwFM0OTyWstAtd4Qy"><!--pnid:mV1b5Bs1Tnm1Mu0hWLcCk8-->项目</th><th data-page-node-id="f3OCLJZTQAuFJNPs2uCaDZ"><!--pnid:Gy0EOVtBODvEDx7hFmDv35-->内容</th></tr>
+  <tr data-page-node-id="iVIKWsEFiGYCradrexd0CM"><td data-page-node-id="GK9Rl2J54mD2BJx3qkZzBY"><!--pnid:tmN0d7uHDcw3j57FnA1jgs-->仓库</td><td data-page-node-id="ewU7g3FTbYu5T35HFIVuD0"><!--pnid:Oew1H8TLPXLef09Hsug25b-->github.com/Tars4815/potree-chtemplate（70 次提交，2025-10 仍在更新「历史分期」界面）</td></tr>
+  <tr data-page-node-id="iLA3ia2vdkAaBRy6fYv92V"><td data-page-node-id="BRQtpDq2OCVYEomoUAuM23"><!--pnid:JjOsSadsEKEwJjw6Gx7QAv-->许可</td><td data-page-node-id="2suTrv8RIyy3zu7y8mDGMF"><!--pnid:5gUVzKyuLlumQIaMpRylY4-->BSD-2-Clause（沿用 Potree 原许可）。可修改、可商用；<b data-page-node-id="f5OPsrwLvut6jl3qiaW4Em"><!--pnid:lSvVJ6MKNnB6vEpgIRkgA0-->分发时须保留版权声明与免责声明</b></td></tr>
+  <tr data-page-node-id="uyhbnjp7hKBQ4ap5ioe521"><td data-page-node-id="Ez0eiaYMZPByQh3gzLTjnG"><!--pnid:0NYo62bs5h7PAuibywW0Lp-->技术栈</td><td data-page-node-id="c2o86lbAzo5H0N1xg17Lq6"><!--pnid:3fAUn2X0JH8TUDNvV8jyT6-->Potree（WebGL 点云渲染）＋ three.js ＋ jQuery ＋ Tween.js ＋ Bootstrap</td></tr>
+  <tr data-page-node-id="FsGwCojoBEqBSP0Wk0sbmG"><td data-page-node-id="PAB56wujwHHrNiZJKXUwl3"><!--pnid:047tk4jwZO0vSatfCzuZT0-->服务端</td><td data-page-node-id="BJLJuHJtt9StgOfDn4trOE"><!--pnid:s2Ur19gej6ecDDUUE9Ascs-->不需要后端，任何静态服务器即可（XAMPP / Apache / <code data-page-node-id="Q4yvCB4HuQla6bKgPh6M8L" data-pnid-children="sk3D1wYBhCJ8IAv8eMTWGT">python -m http.server</code><!--pnid:rwXqJqRx28pE73RkdGe76u-->）</td></tr>
+  <tr data-page-node-id="7ZhoLIKyjKT0yjSjyUd8oT"><td data-page-node-id="bW3N1vPCA1HvLMW5uFBJdr"><!--pnid:zB40PwVEaT1TyHHchydZSX-->数据前置</td><td data-page-node-id="uHKdAyfk1RjB39gRGybIL1"><!--pnid:nQmnGhJC6xcCRH4Qowl6Qb-->LAS / LAZ 点云 → PotreeConverter 转成 octree JSON；PLY 网格（分期模型）；相机标定 XML（定向照片）</td></tr>
+</table>
+
+<h2 data-page-node-id="88nTDAKOpUJnLYDx2Mr4WR"><span data-page-node-id="HVP7JV22gruPA6Atnsk0v1" class="no"><!--pnid:yFbwzWXpHulCPqc3LuCHqv-->02</span><!--pnid:rdcXCCSJwo34yTHv6z8IVB-->它能干什么：五个能力，五个文件</h2>
+<p data-page-node-id="lTwk80FSNW8BMYeXiVoiN2"><!--pnid:agdDua0ZaLDBjpL8WAqHvm-->它的架构很清楚：<b data-page-node-id="dwiPWo77uJlJ0J9JDJ0Cdt"><!--pnid:rjP8IvGByEaLTrmps4blrU-->每一类数据由一个 loader 负责</b><!--pnid:5xmbevobt5yaZT3lAk6n2i-->，主逻辑不碰内容。看懂这张表，就懂了这个项目。</p>
+
+<table data-page-node-id="ZCip9jcbxcvzfEIsaIeKbJ">
+  <tr data-page-node-id="GBUFQRZsAyCUrcP311GzCQ"><th data-page-node-id="6fARTb7KyEf1UA6m1s3wjf"><!--pnid:e1kvcrGQEMmr4Mud3Qs5gA-->能力</th><th data-page-node-id="IlwMNkXi3a4cWmEd8jyXKK"><!--pnid:QIeMQh8SQNampdn11G7FwA-->实现文件</th><th data-page-node-id="p7X3ILIZugmKuqr8fbdWso"><!--pnid:IU8ObZSF7jCaWgdVaA45TS-->用户看到的效果</th></tr>
+  <tr data-page-node-id="hpOUB5m6iEr18sSlmDEKv5"><td data-page-node-id="l38f4R4w3WIXFdK0emiChZ"><!--pnid:ke9CQ14seO6rPwnyIdz3wX-->点云浏览</td><td data-page-node-id="p0YU60o1JYJmULAmaviDQx"><code data-page-node-id="KwWlwAXnCFQC1eUeOAFPvo" data-pnid-children="ftLcbbzwTcchplIYWlWbgx">loadpointclouds.js</code></td><td data-page-node-id="Dn1U5d61bBOh78TyrfUIcK"><!--pnid:DHAmyFBOx1mZkfGdgwHwHo-->上亿点的城堡/街区，随视角流式加载，不卡</td></tr>
+  <tr data-page-node-id="KSkbWJtq9gkHNoVnTFhOUi"><td data-page-node-id="fofdUtNVCQdbmvBMu3Q1Sq"><!--pnid:NlbEN0fyEbtYGzWOfc9uxI-->多媒体热点</td><td data-page-node-id="6zDRoBC4L2htK9ZUraWxO0"><code data-page-node-id="0O5CrvEHuGIgos4fSylmt8" data-pnid-children="yGg25Qjn2H18oZDviBzFCL">loadannotations.js</code></td><td data-page-node-id="1dH14xTIAwmRmQBGyKsy01"><!--pnid:GHzC8xsFOZbItrNu3QTacj-->17 个可点圆点，点开是图、文、视频；相机自动缓转到热点前的机位</td></tr>
+  <tr data-page-node-id="MT41KEWKBdz3F9op78JDgZ"><td data-page-node-id="kQIxTTxgsdq8EXM7CLffxN"><!--pnid:EuaWdr0cEKA7zJQsW2ZGqg-->导览动画</td><td data-page-node-id="JEnVURLtrjWygL2W9ZAUWQ"><code data-page-node-id="ZrTIlE7Z39bFrHacYR8gK6" data-pnid-children="mVN4VcSsrG1id24EHjlD7U">loadanimations.js</code></td><td data-page-node-id="C3Yq8FmO8qeVAVwM9FknYd"><!--pnid:xWcueV0hKW3a9n4L5KPbsH-->一键「参观」，相机沿预设路径推进，配解说</td></tr>
+  <tr data-page-node-id="EhHz4s9pIdT8FQp218SoTn"><td data-page-node-id="Yf7Et6ILYRAJOppHcZCtQA"><!--pnid:AtQybhk2xdwcRv1IPb2xju-->定向照片</td><td data-page-node-id="q83jbN1Qoen7hRK14UIFjL"><code data-page-node-id="ipGBjXWyyj9Yfjkqj3cSpe" data-pnid-children="rnXv1yEx39twSZa5Gd2I3D">loadphotos.js</code><!--pnid:fB9jIeVZb1xYwtO6aY7cND--> + 标定 XML</td><td data-page-node-id="fb3RM9WBDUdNjzOx1y3Mug"><!--pnid:sZqtCjzoFpkAjwrHLpBzBO-->照片按拍摄时的内外方位角贴在三维上，和模型严丝合缝</td></tr>
+  <tr data-page-node-id="tYCdg9OxruPB3kqCnbs43t"><td data-page-node-id="lyzSxQsQhBSmAn7UG0UqYH"><!--pnid:YzMmLRprbE7v4pS5qWAaaD-->分期 / 图层</td><td data-page-node-id="rxWpUDQYJU1taU0FClhkm9"><code data-page-node-id="w6bmYm7zbhKMiNv7w6hdCV" data-pnid-children="sy4RqPhvZKsVnkQ33cVo8A">loadmeshes.js</code></td><td data-page-node-id="DSs0Xnod4LlRSyavEDqbdj"><!--pnid:TNIjoFfXP2lUGVJAWKUbUl-->9 个历史阶段互相切换，看城堡怎么一层层长出来</td></tr>
+  <tr data-page-node-id="aUxGgYcNBGkz2E38Dh6IGY"><td data-page-node-id="oqN5d1ooO6rk5FDR3zDlF4"><!--pnid:gHsAOGIZSIzBX6qpBlOlww-->双场景</td><td data-page-node-id="6SPLtDcWFSzpZJ8NwhbKb8"><code data-page-node-id="yAz8s5eKO5iFxMxa4XlKLo" data-pnid-children="Pw3j1Ns0mN4gVl1VKo8Iuh">index.html</code><!--pnid:o1QQndTY3cftNnbPhxthD6--> 场景切换</td><td data-page-node-id="ssR6WbTMxqdHExT7QHzvZI"><!--pnid:sZybqbfCEipYrVp1ujZaKV-->外景 ↔ 室内无缝跳转，室内有独立的导览与展品解说</td></tr>
+</table>
+
+<h2 data-page-node-id="vi4EK8gUb2rHAokgRfWYPr"><span data-page-node-id="qiAKpfqwIzJnX7PhYur4g2" class="no"><!--pnid:p4IITHnX5fcxYLwzuMClmD-->03</span><!--pnid:z8OGgRkjQLkQQbRt5MZqGX-->怎么用：四步</h2>
+
+<h3 data-page-node-id="WTjufeDTp9JJcTD43XIIGM"><!--pnid:O4frg9CPaQI7t230FXIehN-->① 准备点云</h3>
+<p data-page-node-id="ykFj1VzKDKK7KKyf6u0jtG"><!--pnid:MQqjmnai92HrmEwL38FdYH-->这是唯一的硬门槛。来源三种：<b data-page-node-id="NshF6r6xY9aLECOpVmOQwt"><!--pnid:cGTUbfNshN8ERycRgMUVb1-->地面激光扫描</b><!--pnid:U7pa6GOhMkmJ5bdKTAeB9k-->（最准，设备贵）、<b data-page-node-id="ihytwUf9a0xsLYDIeO0wsp"><!--pnid:l2ODHchOcakXmxW5YOwMO9-->无人机摄影测量</b><!--pnid:BN4rggigIzAD2tYwcH31WN-->（外景适用）、<b data-page-node-id="jVG02uRUX7ZaFZEr1m2qsz"><!--pnid:FL1mYuXyS3V3CBd3FftrWa-->手机/相机多视角重建</b><!--pnid:lZMrOpvCtlaQIgn5KKR9Es-->（Metashape / RealityCapture / COLMAP，室内弱纹理易翻车）。导出 LAS 或 LAZ。</p>
+
+<h3 data-page-node-id="75Gu9cSlj4G3JMnJwB3qIH"><!--pnid:VscrNdMn02eESLLVxAowaa-->② 转换格式</h3>
+<pre data-page-node-id="6vTTtsI4aoejq8ZhxZqfkH"><code data-page-node-id="dJcbVMzUVYp3gWLqMSjA5U" data-pnid-children="SMiyeRTJ5Ic9se4D8cbmkI"># PotreeConverter 2.x，Windows 免安装
+PotreeConverter.exe  castle.laz -o ./pointclouds/castle --overwrite</code></pre>
+<p data-page-node-id="6LpjgkFOrCC7FcAAvIPgjP"><!--pnid:CGqoCV9jtSzrMDGLoky9TT-->输出一个 <code data-page-node-id="dQx5MWSn1g9tOg4bTaAq2l" data-pnid-children="2SDK7fNEt3uAlneBu107n8">metadata.json</code><!--pnid:PVyBzjSfZvrASFnzZQUSCq--> ＋ 一堆 <code data-page-node-id="sxAPD2OgBor2Udi5Ur3b8u" data-pnid-children="NrZ9quWhQ8QRDheyICmOy9">r*.laz</code><!--pnid:KGIhn1n4SB38vdm7MYRjuK--> 瓦片。把这个目录整体放进项目的 <code data-page-node-id="fl7YEmOF7NuwLOOYvJlKAi" data-pnid-children="dJ5XtoShBRPEvzXr42cJDw">./pointclouds/</code><!--pnid:3L4G7UWDf5MJTEBqM8pEtW--> 下。</p>
+
+<h3 data-page-node-id="XsLwp9qL4PtbIJKdr4Rbui"><!--pnid:rvCS0J2Pt9W8A8jl4neeOl-->③ 改配置</h3>
+<p data-page-node-id="mzAIlJ7XEiuz3im4QRYTUV"><!--pnid:7CRo4SDvu3qD4brygCx48Q-->热点、动画、照片、网格都是 <b data-page-node-id="BICKOuyiyWjrpuVWfP9QqP"><!--pnid:aozL497lXbBqWkVPqvP3Hg-->JS 里写死的对象数组</b><!--pnid:TINBH9k8T3fII7bSxQTvlB-->，改内容就是改数组，不动渲染代码：</p>
+<pre data-page-node-id="6jUr79k5Hbf2TGyKCcft2Y"><code data-page-node-id="BQeHSbTklFYNT4gXJO6bFl" data-pnid-children="0qvbQVq9LI2kXuDKCuVrkJ">// loadannotations.js 结构示意
+{
+  title: "圣贾科莫棱堡",
+  position: [x, y, z],        // 世界坐标（点云坐标系）
+  cameraPosition: [x, y, z],  // 点开后相机停在哪里
+  cameraTarget:   [x, y, z],  // 看向哪里
+  description: "…HTML 富文本…",
+  media: [{ type: "image", src: "assets/img/01.jpg" }]
+}</code></pre>
+
+<h3 data-page-node-id="Bhuj392vni16Up6deqebYD"><!--pnid:zN3XuV5abXqfij26MDPPoq-->④ 起服务打开</h3>
+<pre data-page-node-id="0gdZtB0QWlzr7ZJoVzeHYC"><code data-page-node-id="LIYrnpg4Z1RfxfMNjLRIMh" data-pnid-children="mdMmgBKc2qTrGHfnTwREZp">cd potree-chtemplate
+python -m http.server 8000
+# 浏览器打开 http://localhost:8000</code></pre>
+<p data-page-node-id="U33HdFfjTKshrU64eSJF6T"><!--pnid:cWPeGo9swYQx76z1JDFnlH-->必须走 HTTP，不能双双击 <code data-page-node-id="ii3rGycEJEIFasWUd79fJ5" data-pnid-children="R9Xc9z7YpYdPh1PI3VJZka">index.html</code><!--pnid:eEcQTeypnZwvbQ3b35sxEp-->——点云瓦片是异步请求，<code data-page-node-id="QR7lmfcD3D8jbwj95Jf523" data-pnid-children="CZcNaAObnsBdjgftY9O2U5">file://</code><!--pnid:GMhCjCa0Nb3UYckIZQpejC--> 会被同源策略拦掉。</p>
+
+<h2 data-page-node-id="GT4O51dkYXk8R06qvjG6TS"><span data-page-node-id="LYxe1synqyFWABm5vnsbyZ" class="no"><!--pnid:qNolS0VLULGAHYd8QUPwM1-->04</span><!--pnid:QbIhDKzJ8I44UHclILgwct-->能产出什么成果</h2>
+<p data-page-node-id="Mq96w5AMcmxFBtMF5YJudm"><!--pnid:YHSKh8iddWb2fS9vnezvXd-->原生形态是<b data-page-node-id="TZ4sAq0FxxOstoBo8YkHu5"><!--pnid:H8aC9Yio2A3mikHeqV164F-->一个网页</b><!--pnid:jf065NjtBZAJyyO6WWt2OK-->：可旋转、可点击、可播放导览的三维解说页，适合挂在学校/实验室服务器上，也适合写进论文附图。它<b data-page-node-id="KyE9Qup5h30dt5Ry1GHlBC"><!--pnid:XTiRJAtLhZ1gtXk4ecSlo7-->不产出</b><!--pnid:kyL3FChLUslHy0gDeWJHHK-->模型文件、不产出图纸、不产出视频。</p>
+
+<p data-page-node-id="MwaPCHOvMeKvNZ5IWq6QXj"><!--pnid:uRw8m29G7sE1Q2XxgK0YoS-->对照这次的实际产出：</p>
+<div data-page-node-id="ZFaSVmEIdCqTP1REdyTXVh" class="grid">
+  <div data-page-node-id="e1NYzSEcJr0QTpp4QcQKdM" class="stat"><em data-page-node-id="t83HwqVO4JIDXNqhuH8y7Z"><!--pnid:JpEMshokCoR9DChvCyYInc-->交付形态</em><b data-page-node-id="H3H0xBq44VhTnFIbyTnB8k"><!--pnid:bYhTn7pOkgHD1Uim188RRL-->1 个 HTML</b><span data-page-node-id="CAPGJnjU6XyUrTE5lNksm0"><!--pnid:FQYtyo1ueOFg8bPfVOThJZ-->664 KB，双击即开</span></div>
+  <div data-page-node-id="ZUfx6LQmFL4i1TiSMmD7G0" class="stat"><em data-page-node-id="BRV7CY28chOiny3nB8Nquu"><!--pnid:QTdizlIJT1HPV89h2BsH1q-->墙段</em><b data-page-node-id="aD1gqf9QnzXb4G8zJ0iCwM"><!--pnid:1NMhYJDvC635TWnXDkAkFu-->464</b><span data-page-node-id="ntgk3M76cSQ2reLhkEH4vy"><!--pnid:70j0bJqGFt9Oaw98MxZ0Wf-->由 WALL 图层挤出</span></div>
+  <div data-page-node-id="JkWyv9rNkf6ygzWk4O03W4" class="stat"><em data-page-node-id="xzsyZDFTFwaXYAF3Ootvdu"><!--pnid:GIRg2SeJYF9p0cKC3ZQJhw-->家具设备</em><b data-page-node-id="pG4HXko33ewuOihhQTuna5"><!--pnid:4bmDs3LnNgb4t0v3dMnPiV-->338</b><span data-page-node-id="zG9v62mdaTfV70gxcvUOWT"><!--pnid:PlR6iZVol9kxsd59BPj9Pw-->块参照包围盒</span></div>
+  <div data-page-node-id="ntqwD2d0nKVuKLXRZ5PxQF" class="stat"><em data-page-node-id="P9Dig1J2XslmhIxunuGBQJ"><!--pnid:nje2tmkYBkwt8GATaaa5V1-->天花灯位</em><b data-page-node-id="S5HyptbMqSUHM4W1kVgDLT"><!--pnid:BChEo0R0Fz5AcAQ9PfrToV-->497</b><span data-page-node-id="zafYD95wHvsudUCv0vLSRU"><!--pnid:gVc92KTumB3CtuoSgAnL5g-->06 灯具定位图</span></div>
+  <div data-page-node-id="CPpt6appYGPgGkaG7xWq2b" class="stat"><em data-page-node-id="FR5aRVYy6ZxQyE8EjQW0GT"><!--pnid:BUTGSU2xFgaUIUhxn73KhV-->信息点</em><b data-page-node-id="DJudjw6uRrdbtQcjehd05k"><!--pnid:Lp3MMEGoKY070oShOak7Mq-->38</b><span data-page-node-id="udGb1nclTCvQxpR6oy3fxK"><!--pnid:KaEnsQI81uD9SlpVFrxTk1-->功能间名称 + 面积</span></div>
+  <div data-page-node-id="r1RlrMRUby4jl04M3tKuXY" class="stat"><em data-page-node-id="XYn4f50vg9nS5kwIuBhiBb"><!--pnid:TlyjhJnlZjkILVwVyfj181-->楼板</em><b data-page-node-id="FTqnR1YUKHgv370hEZfEd7"><!--pnid:zqfYetKrXaIVvbQRK1W6Lb-->2414 ㎡</b><span data-page-node-id="DLR70uuGNQNRHTeiqICciv"><!--pnid:eh44YDDcXNeUGKsBamuY0P-->图纸量算</span></div>
+</div>
+
+<figure data-page-node-id="jJzrBfLXZO2qj9OiBjybI5" class="shot">
+  <img data-page-node-id="mfmEOeZcLGpMgF6Zxz5WcS" alt="鸟瞰视图" src="预览-鸟瞰.png">
+  <figcaption data-page-node-id="lgxeXKyIxjxYfyFwalNjO5"><!--pnid:qpIUzYOTWOw9V0hrnHgEiH-->鸟瞰：轴测视角，左栏五个图层开关，橙色圆点为信息点，底部为视角/导览控制</figcaption>
+</figure>
+
+<figure data-page-node-id="6L6UINHgqAu81K6GLHCZvL" class="shot">
+  <img data-page-node-id="0pA48qCqGSUFe7ixrUSPMJ" alt="室内漫游" src="预览-室内.png">
+  <figcaption data-page-node-id="boANgS5IhMn20SRkN8K6gy"><!--pnid:l8VpkcDD1xPU2yfF9NfAZU-->室内：第一人称，眼高 1.62 m，WASD 走动、拖拽转头，吊顶与筒灯自动出现</figcaption>
+</figure>
+
+<figure data-page-node-id="wb2HLrRMwXPFyDHw1kLKLn" class="shot">
+  <img data-page-node-id="d2r2L9wpRvMRQR8j3k00Fe" alt="档口信息卡" src="预览-信息卡.png">
+  <figcaption data-page-node-id="ncNrKJEruIyLF0Ku6xWo9K"><!--pnid:G0sK8wWSOQs0SrdKPqKGSD-->信息卡：点圆点弹出，含名称 / 面积 / 分区 / 相对位置 / 同区其他空间；虚线框是留给访谈、菜单、现场照片的接口</figcaption>
+</figure>
+
+<h2 data-page-node-id="ETC4oCtEdUL99TUJtWs2fK"><span data-page-node-id="0mzYECzJozKxGUJSCng8qU" class="no"><!--pnid:HWkpG1PR14Nxs6CDgHFVP5-->05</span><!--pnid:xDDLlmDL4WVKbUL02BOwpQ-->它不能干什么</h2>
+<div data-page-node-id="T5e3MpQY2dgbLxSCepO5kQ" class="note warn">
+  <h4 data-page-node-id="0fRvmkeXkvydwjtEZweJZ4"><!--pnid:rktFZmZ2stdtzPkSWeJHuI-->四个常见误解</h4>
+  <ul data-page-node-id="TBCCj0sOlCrDMEUdpHcCUP">
+    <li data-page-node-id="gFmGy5fGmUIozWBKNIWOrJ"><b data-page-node-id="bGGFEQ6EQj1fsNmsUImOf5"><!--pnid:6iqAQbJ9cpC8lpIOlTfcrK-->它不是建模软件。</b><!--pnid:YprLE6sZwfAdWlkbWGzkgu-->不能从 CAD 图纸生成模型——它只负责「显示已有的点云」。</li>
+    <li data-page-node-id="8o7C02PklxEKTQN0VuM69a"><b data-page-node-id="Yl8odnhyDYG5H92GKy3sr4"><!--pnid:LCN8mC8RCeeYy2wkziTi5q-->它不接受 DWG / DXF / SKP / glTF 作为主场景。</b><!--pnid:1uJF6bII9WjfeezE8KlEFQ-->主场景必须是点云；网格（PLY）只能作为分期切换的叠加层。</li>
+    <li data-page-node-id="fJmCwudoZzPrDStx8Ati7n"><b data-page-node-id="N8AB4bRhT4cl067Eon3Qod"><!--pnid:H3bG5sYm63GkF8ZLl61EWh-->它没有移动端优化。</b><!--pnid:YEKr2WIn6MSW25jHsvp0cz-->jQuery + Bootstrap 的老栈，手机上双指操作、面板遮罩都比较粗糙。</li>
+    <li data-page-node-id="NKwxmsYvbHMf9iBNjR6Jmn"><b data-page-node-id="B1gtUPdJw0TA9wb00fZnS7"><!--pnid:ML8aAhT6HtN2DYeRBiB4Qx-->它没有中文本地化。</b><!--pnid:oiNEppqTEnrwTEoG3GXvHF-->字体、行高、面板宽度都按西文排的，直接塞中文会挤。</li>
+  </ul>
+</div>
+
+<h2 data-page-node-id="oDGg9Vr7Tu9Hl9DO1LQz6k"><span data-page-node-id="ScRxFmDPEBKeaNrwc3puxo" class="no"><!--pnid:BanS0uROY73wEdhoEYgXl1-->06</span><!--pnid:fxiNmeGNXWum533ucnIu1W-->东苑食堂一层是怎么做的</h2>
+<p data-page-node-id="23TCZYbwWtJEdCytc0G2CI"><!--pnid:51gPwSt5AHTXII6uCX6GEU-->手里没有点云，只有 20 份 AutoCAD 图纸。所以走的是「<b data-page-node-id="4KKcDjZmIzQQyu1SLWToQc"><!--pnid:6l8Nra1ZRpJE1IeLHkjmnf-->图纸直接重建几何</b><!--pnid:H9Q7iRHi5QwFhDnwSiUnEj-->」这条路——用它的范式，不用它的底座。</p>
+
+<h3 data-page-node-id="IKnj9LzInEh3UkU5DccgxQ"><!--pnid:PJYiNnf4TVUfTU6GdUFmGl-->处理链</h3>
+<pre data-page-node-id="IqYulWg9sN26H7KDdabe96"><code data-page-node-id="ljyiP30PiKIjyCnvwOcjzB" data-pnid-children="Ru4jnW6KMF0kBxz6m3e1EP">20 份 DWG（AutoCAD 2018 格式，本机未装 CAD）
+   │  LibreDWG 的 dwg2dxf.exe  ← 本机没有 AutoCAD/ODA，用开源转换器
+   ▼
+DXF（10 份，含 02 平面布置 / 06 灯具 / 08 铺贴 / 11 新建墙）
+   │  ezdxf 解析：取 WALL、墙、IFF-活动家具、D-厨房设备、功能间名称 等图层
+   ▼
+plan.json   墙线段 464 · 家具包围盒 338 · 灯位 497 · 功能间 38
+   │  Python 生成为单文件 HTML（three.js 内联，无外部依赖）
+   ▼
+东苑食堂一层_三维场景.html</code></pre>
+
+<h3 data-page-node-id="fwltZGEU5pnTmGpwIYIpec"><!--pnid:ZNw0OS4yYZmoPlYGRLxTfx-->关键判断</h3>
+<ul data-page-node-id="VY5fxp9UmOYBuQRNgIZfC1">
+  <li data-page-node-id="KOc2u57dVrLPaep8KmtRVl"><b data-page-node-id="QF4EsbsoO1nRZrz2PXsMAK"><!--pnid:UdEYoT7fIXtPMCfAWzK5MF-->墙用线段挤成薄墙，不用 polygonize 闭合面。</b><!--pnid:PhWiBaSKK086hhdAPQu83Y-->图纸里门洞处本来就断线，断线保留成门洞，反而正确。</li>
+  <li data-page-node-id="hAlKgAPIWyMofAekPgs6ZU"><b data-page-node-id="Kv9bjp5qN3xZ37oUeQmumo"><!--pnid:5HH0mR6BRJmgfc6VcGqQOj-->家具用块参照的包围盒。</b><!--pnid:mLt4EcQxsfBQCiDl2qQItp-->不做精细家具，只要体量和位置对，读图时就能认出「这是餐桌、这是售餐台」。</li>
+  <li data-page-node-id="JlVvrQpmbS8H5qvQWcWa4C"><b data-page-node-id="hNUOhjfefvR1C1diXPwK6B"><!--pnid:MLsu0cTisaZKzhBPLU1fVk-->功能间名称就是信息点。</b><!--pnid:u8qGdyNJC4PxKdSnK68SuF-->图纸里的 <code data-page-node-id="FarUJjDK2WdrTVcZigENIX" data-pnid-children="VQLJgXWbAo5jtyFJRsNOCd">功能间名称</code><!--pnid:5D83hP71g78WucJV5XjmoM--> 图层自带房间名与面积，直接转成 38 个热点，不用手工标注。</li>
+  <li data-page-node-id="333xug3D606XsdqtoYronB"><b data-page-node-id="qK8uuiJLBBIaUjoYSoRUY9"><!--pnid:PaP2kxP8iCP4XkddsLKWI4-->室内外双场景靠相机模式切换。</b><!--pnid:b7CP9osih1Y9JKdGdTeCIO-->鸟瞰＝轨道相机，室内＝第一人称＋眼高＋沿墙碰撞；进室内才显示吊顶与灯位，避免鸟瞰被天花板挡死。</li>
+</ul>
+
+<h2 data-page-node-id="jTBfxLuwn5L7y4cPOfzucT"><span data-page-node-id="akinGNXw3WGAQhla1bhegt" class="no"><!--pnid:Di80gVJcdnpEN3CoydY1qb-->07</span><!--pnid:6VjEVyI59gJITuruw7Tu6J-->范式对照：它的五个能力，这里怎么实现</h2>
+<table data-page-node-id="NPjq60elOcg465S6j5lQOc">
+  <tr data-page-node-id="KY5IiRvHnwt3sERU0li1v5"><th data-page-node-id="ymt4BDGviwIrnsjTQ2I0Ui"><!--pnid:OAT8F7WD3KJ802z8eOd9Vm-->potree 模板</th><th data-page-node-id="VRzk0AJUnJQAmbKf4KZlhF"><!--pnid:2E6j072tkP6EK3Gt0Ofnv3-->本项目实现</th><th data-page-node-id="rSh0hjrBCQh6w87Os5iRhS"><!--pnid:hzIndTAjyA8i7YOy5Dck3W-->差别</th></tr>
+  <tr data-page-node-id="ly1sLUPZjMvsdVKcu0xRnZ"><td data-page-node-id="BP2xLTFllbW2nfH4lDdPUd"><!--pnid:IZsCA01bGqTkU8vsMOveDU-->点云浏览</td><td data-page-node-id="p0Kip3dU31PUnK4t8ZiF90"><!--pnid:dqMXRglnbf8ma72BrciYPk-->three.js 网格 + 挤出的墙体</td><td data-page-node-id="MjLadorOOouDLalNA2mpJb"><!--pnid:8D6AG8BvqZTejOnZ42pne3-->精度不同：点云是「扫描到的」，这里是「图纸画的」</td></tr>
+  <tr data-page-node-id="5vECvkkJqJjsluKxDi19eT"><td data-page-node-id="XaN0QeCIfVYGjZFVneThg2"><!--pnid:Duv9EvPqkroCFmDLlraXIp-->多媒体热点（17）</td><td data-page-node-id="b6wJ7wFy8IrkJQ6umflgy9"><!--pnid:wMsRlHSOWQlpTtAIpwHX2N-->圆点热点（38），带脉冲光圈</td><td data-page-node-id="HWfccCKAqXY7Sc31M8K9jL"><!--pnid:pb9VZccbyNThEiKcg49xIf-->内容位预留，可接访谈音频、菜单、照片</td></tr>
+  <tr data-page-node-id="hGYZmCTJ7h2v243eHf8J0m"><td data-page-node-id="U3etQxXaF41iR6s5WiWbfX"><!--pnid:sLvqQp5homsqo8F8Q1Wli9-->导览动画</td><td data-page-node-id="Crt1Wrlt3P4yp9lPon21fc"><!--pnid:UqoBpWmmCKnOw1a3hu3cKS-->6 站自动巡场，带进度条</td><td data-page-node-id="Zp2L9q2BPrtfTFMoxGzcjc"><!--pnid:qZa1tsq42mnnNCSZPwKYpT-->这里是相机平移，不是沿路径漫游</td></tr>
+  <tr data-page-node-id="Qysy5VhJxHFyf0bTzbBTZP"><td data-page-node-id="iUiuzlyzU6XzetN7U35TWF"><!--pnid:Yw7IjGZGYZFA1PdOBxE8kr-->定向照片</td><td data-page-node-id="Y9F02wmaAhIE05XdwCchQb"><!--pnid:KPLR2ncJt1VFe0fqVKlonH-->未做</td><td data-page-node-id="D5sIEbJs2LLyfYG3T8GiHx"><!--pnid:RfBPhe0jg4d6RGvB1PpV6m-->需要现场实拍 + 标定，属于二期</td></tr>
+  <tr data-page-node-id="nU8VOOAUv5K2RgogDSV4Np"><td data-page-node-id="1S558TZVb5IpiQ7ICUFMZL"><!--pnid:4HxbS4KptZXtPWqVY1r5u8-->图层 / 分期</td><td data-page-node-id="rSI5Edtimb3YJzUzZqmfUr"><!--pnid:AZopdxObVPeZJxv9xGmHaJ-->墙体 / 家具 / 地面 / 灯位 / 名称 / 热点</td><td data-page-node-id="dd2J9K8mLx3CRp3VbP0qYR"><!--pnid:AB2OKyxJYIN1QYo9phGOxU-->它是「历史分期」，这里是「专业图层」</td></tr>
+  <tr data-page-node-id="6eJWJyoV1ofh9E421fB6W4"><td data-page-node-id="mlbx7Bnm86kA05uxABJM8U"><!--pnid:lAGc3FEcV7K1EQGn4WXe9T-->双场景</td><td data-page-node-id="L5Gvb9zFLoiRKrnj4GVsja"><!--pnid:OT6lVKwRB35WcfZyxFuLYw-->鸟瞰 ↔ 室内</td><td data-page-node-id="eh1Nw086S15FRi0v3yQufd"><!--pnid:MHxcjpRuLajsLp3K5wHmVz-->一致</td></tr>
+</table>
+
+<h2 data-page-node-id="Ai4BHEkqRxnwa5ovJIY3qD"><span data-page-node-id="CFKKRDshmsYd7w5ZHW0KCV" class="no"><!--pnid:Xfh5jqfcEsrPXLiJu998mP-->08</span><!--pnid:mXa9BYA3KIKuNpvXFgWavF-->踩坑清单</h2>
+<div data-page-node-id="l97kddCR8qAM3kTewMD9Rr" class="twocol">
+  <div data-page-node-id="D76hWXfBrhhtE4YUCJk8zv" class="note">
+    <h4 data-page-node-id="lF8A70oPUrTKKbvyoGIGy9"><!--pnid:sQ8XmROHlJOdTbx6s7C1Kx-->数据层</h4>
+    <ul data-page-node-id="n0DXDftS5OTIwJjqCYWVQO">
+      <li data-page-node-id="QfGe9FC98RiVISSuLLtuik"><!--pnid:mBbkneMUTKe2ocrMERPMz1-->块定义里带原点杂线，算包围盒会炸出 370 米的巨型方块——必须做尺寸过滤。</li>
+      <li data-page-node-id="J42162DG4ATOJkCnoq8nzD"><!--pnid:rN9CnAbx9AXDqw2zSLkzgi-->AutoCAD 2018 格式（AC1032）用 LibreDWG 转换会报大量 <code data-page-node-id="ugML04zCdE4qduGiHPpzDi" data-pnid-children="DGJsjCvzG0wlXIoVbyR4sD">Unstable Class</code><!--pnid:b3fFrAdGUNGhiyf0mjxB4L--> 警告，但几何可用。</li>
+      <li data-page-node-id="Wbrfsxy05dGRnPMf95WI5v"><!--pnid:wi2mArPGUQXW7eRYXFIpZP-->图纸坐标是几十万级的大数，必须归一化后再进 WebGL，否则深度精度崩掉。</li>
+    </ul>
+  </div>
+  <div data-page-node-id="CY6AiYBPbP9cz22UFniylZ" class="note">
+    <h4 data-page-node-id="5f3oKCAJaZ2YiwVMHwZDtN"><!--pnid:Tc30EERFGyV1p3hQuW7IBi-->呈现层</h4>
+    <ul data-page-node-id="87yuSfgDY3wXIdLjmXe9Pl">
+      <li data-page-node-id="TDdV6nAzZSgiGpgUW5fuFp"><!--pnid:51XCs6Rv0xZfb0Eky8gm4D-->标签精灵随距离缩放，否则远景糊成一片、近景挡视线。</li>
+      <li data-page-node-id="351nYAzMHow1uu7xGq7xcz"><!--pnid:1iM71r0lOs0w4sTFtHTPRP-->吊顶只在室内显示，否则鸟瞰看不到任何布局。</li>
+      <li data-page-node-id="5JndjXDYC94skzuoEnLWKH"><!--pnid:EaHFp0vCpG87yFqCBmMLOD-->单文件可以直接双击；一旦拆成外链资源，就必须起 HTTP 服务。</li>
+      <li data-page-node-id="D5PQdEJzPPJ8dTpMOxDEt2"><!--pnid:4ZfW41iPG57VovaL6u2mmi-->BSD-2 要求署名：页脚应致谢 Potree、potree-chtemplate、米兰理工 LAB2R / LabMGF。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 data-page-node-id="iXsKqK2RYabqMNz4grqvTq"><span data-page-node-id="xNGvReXd84rLlBJEZ5Cbyh" class="no"><!--pnid:pWl0d7zCd0MVtibunPmwwE-->09</span><!--pnid:jCtWlMyp2EKOkyA2kHJj5y-->下一步</h2>
+<ol data-page-node-id="IZ1LceTSKGO09ZB7LRzjdU">
+  <li data-page-node-id="QpDghwUJAzOTQbNEboI0bG"><b data-page-node-id="lCnie888gkH9VSdkQAIwwu"><!--pnid:jSPTQYUWoAVMYOTt7PswRw-->补定向照片</b><!--pnid:LvaBpxVQoBolreH1YAKmFE-->：现场拍 4–6 张、记机位，用它的 <code data-page-node-id="RUskXhzu4sT3dI75ChfgjE" data-pnid-children="wvv6f16ke4iLOpEMByU3ZB">loadphotos</code><!--pnid:vIMWSjgibp9gZOxV9lUEV8--> 思路贴回模型，这是范式里唯一还没落地的一环。</li>
+  <li data-page-node-id="r7upJtcNd03IR0QuiaGnf5"><b data-page-node-id="xNMi9TvbTMgeRHgX4tocbF"><!--pnid:5F4fJ6M5vK7WN78PywVRFU-->信息卡填内容</b><!--pnid:H1CqccyjZ1UYJlU2RUQ7YQ-->：现在 38 个热点只有名称和面积，接经营者访谈、菜单、档口照片就能直接当「档口信息卡」用。</li>
+  <li data-page-node-id="gbfaiFpntto6bdB3cQJ8VA"><b data-page-node-id="qLB7D6f3Fp2hwHMMXJIXv7"><!--pnid:jb2nditShZdkdC0ae0B6xP-->天花与铺贴</b><!--pnid:Dp77Xt3wwMIbXRphFYrYFV-->：04 天花布置图、08 地面铺贴图还没解析，补上后室内质感会明显提升。</li>
+  <li data-page-node-id="fVDSgwPpCrz3IcRtkjUS7F"><b data-page-node-id="Z07xAguhug3tQ8VWEPFAM1"><!--pnid:tho14zG5FKCcTxHKKQHWzX-->导出静态图</b><!--pnid:FMfBT5P2bJsWfTV2NNPmqZ-->：需要进汇报 PPT 时，用鸟瞰 + 室内各一张 2K 截图，比放网页链接稳妥。</li>
+</ol>
+
+<footer data-page-node-id="pm2trqDTwv03X7akZZvLt2"><!--pnid:DUJu6guukdjfHim4lZKfqJ-->
+  资料来源：github.com/Tars4815/potree-chtemplate · potree-chtemplate.readthedocs.io · Gaspari et al., <i data-page-node-id="PgLlEkWflOZdpUvyGMk9g2"><!--pnid:YW9RBtCWpsjA5vhNsDa2rt-->Heritage</i><!--pnid:9VOPELZAjRWOTer5JD1kuD--> 2024, 7, 517–536 · 东苑学生餐厅一层施工图 20 份（AutoCAD 2018）。<br data-page-node-id="vCgNJaFGX9JfU1Y2ZomKOl"><!--pnid:KyAu0O2LrUftY6M6Tzw8PO-->
+  本页由项目先导课工作流生成，2026-11-25。
+</footer>
+
+</div>
+</body>
+</html>
