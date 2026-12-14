@@ -5921,5 +5921,15 @@ window.__exportGLB = function (opt) {
 window.__downloadGLB = downloadGLB;
 window.__glbReady = true;
 </script>
+
+<!-- 移动端适配｜部署到 GitHub Pages 时追加，不影响桌面端任何表现 -->
+<style id="__mobile_adapt_css">
+@media (max-width:560px){
+  #brand{transform:scale(.70);transform-origin:top left;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #views{transform:scale(.78);transform-origin:top right}
+  #legend{display:none !important}
+  #info{transform:scale(.80);transform-origin:bottom left}
+}
+</style>
 </body>
 </html>

@@ -433,5 +433,15 @@ const D = {"slab":[[-23680.0,-17660.0],[-19480.0,-17660.0],[-19480.0,-16280.0],[
   setTimeout(()=>{var L=document.getElementById('load'); L.classList.add('hide'); setTimeout(()=>L.style.display='none',420);}, 200);
 })();
 </script>
+
+<!-- 移动端适配｜部署到 GitHub Pages 时追加，不影响桌面端任何表现 -->
+<style id="__mobile_adapt_css">
+@media (max-width:560px){
+  #title{transform:scale(.74);transform-origin:top left}
+  #panel{transform:scale(.80);transform-origin:top right}
+  /* 桌面端鼠标操作提示，触屏上无意义 */
+  #hint{display:none !important}
+}
+</style>
 </body>
 </html>
